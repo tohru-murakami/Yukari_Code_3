@@ -4,11 +4,13 @@ Yukari dapat digunakan sepenuhnya di peramban. Buka [Yukari.html](../Yukari.html
 
 ## Membuka Yukari dan mencoba contoh
 
-1. Di Mac, buka **Yukari.html** dari Finder menggunakan Chrome.
+1. Buka **Yukari.html** dari folder distribusi di peramban web.
 2. Pilih **Siapkan Data → Gunakan contoh uji**, lalu periksa ukuran tim.
 3. Pilih **Lanjut ke Pembagian Tim → Jalankan optimisasi**. Anda dapat melihat tim dan distribusi kecocokan serta mengekspor hasil dalam format CSV.
 
-Untuk data kelas sendiri, jatuhkan CSV kuesioner UTF-8 ke area unggah, atau klik area tersebut atau **Pilih berkas**. Pilih **Hapus data** untuk melepas kuesioner yang dimuat. Anda juga dapat memuat CSV nilai atau menempel ID dan nilai dari lembar kerja. Jika sudah memiliki matriks kecocokan, mulai dari **Pembagian Tim → Unggah berkas CSV**. Pengujian di Chrome pada Mac dengan jaringan nonaktif mencakup pembukaan HTML lokal, pembagian tim dengan data contoh, serta pemuatan dan penyimpanan CSV. Aplikasi memproses berkas masukan dan hasil di dalam peramban tanpa mengirimnya ke luar.
+Untuk data kelas sendiri, jatuhkan CSV kuesioner UTF-8 ke area unggah, atau klik area tersebut atau **Pilih berkas**. Pilih **Hapus data** untuk melepas kuesioner yang dimuat. Anda juga dapat memuat CSV nilai atau menempel ID dan nilai dari lembar kerja. Jika sudah memiliki matriks kecocokan, mulai dari **Pembagian Tim → Unggah berkas CSV**. Aplikasi memproses berkas masukan dan hasil di dalam peramban tanpa mengirimnya ke luar.
+
+**Catatan pengujian.** Di lingkungan virtual GitHub Actions, pembukaan berkas HTML, pembagian tim, serta impor dan ekspor CSV tanpa koneksi jaringan telah diuji di Chromium, Firefox, dan WebKit pada macOS, Windows, dan Linux. Google Chrome dan Microsoft Edge juga diuji pada Windows.
 
 Pengoperasian dasar di Safari pada iPad telah dilaporkan berjalan. Impor dan ekspor CSV, pemilihan kandidat, dan pembukaan berkas secara luring di iPad berada di luar cakupan pengujian ini.
 
@@ -59,4 +61,4 @@ Pengukuran pengembangan menggunakan Mac dengan Apple Silicon dan 10–25 mahasis
 | 24 | 36.08 | 0.35–3.52 |
 | 25 | 131.83 | 0.20–0.89 |
 
-Pencarian eksak memakan sekitar 1,81 detik untuk 20 mahasiswa dan 6,07 detik untuk 21. Batas bawaan 20 memakai sekitar lima detik sebagai patokan. Pengujian 25 mahasiswa memakan sekitar 132 detik. Tabel ini berisi hasil pengukuran pengembangan. Dalam uji terpisah pada Mac yang sama, HTML versi terbaru yang dibuka langsung di Chrome menyelesaikan pencarian eksak untuk 25 mahasiswa tersebut dalam sekitar 16 detik. Waktu pencarian berbeda menurut perangkat dan lingkungan eksekusi.
+Pencarian eksak memakan sekitar 1,81 detik untuk 20 mahasiswa dan 6,07 detik untuk 21. Batas bawaan 20 memakai sekitar lima detik sebagai patokan. Pengujian 25 mahasiswa memakan sekitar 132 detik. Tabel ini berisi hasil pengukuran pengembangan. Dalam uji terpisah pada Mac yang sama, HTML versi terbaru yang dibuka langsung di peramban web menyelesaikan pencarian eksak untuk 25 mahasiswa tersebut dalam sekitar 16 detik. Waktu pencarian berbeda menurut perangkat dan lingkungan eksekusi.

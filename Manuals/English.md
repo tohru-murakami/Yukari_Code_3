@@ -4,11 +4,13 @@ Yukari runs entirely in your browser. Open [Yukari.html](../Yukari.html) from th
 
 ## Open Yukari and try the sample
 
-1. On a Mac, open **Yukari.html** from Finder in Chrome.
+1. Open **Yukari.html** from the distribution folder in a web browser.
 2. Select **Prepare Data → Use demo sample** and check the team sizes.
 3. Select **Continue to Team Assignment → Run optimization**. You can view the teams and compatibility distributions and export the results as CSV.
 
-For your own class, drop a UTF-8 questionnaire CSV into the upload area, or select the area or **Choose file** to load it. Select **Clear data** to clear the loaded questionnaire. You can also load a grades CSV or paste IDs and scores from a spreadsheet. If you already have a compatibility matrix, start under **Team Assignment → Upload CSV files**. We verified in Chrome on a Mac that the local HTML opens, the sample can be assigned to teams, and CSV files can be loaded and saved with networking disabled. The app processes input files and results inside the browser without sending them elsewhere.
+For your own class, drop a UTF-8 questionnaire CSV into the upload area, or select the area or **Choose file** to load it. Select **Clear data** to clear the loaded questionnaire. You can also load a grades CSV or paste IDs and scores from a spreadsheet. If you already have a compatibility matrix, start under **Team Assignment → Upload CSV files**. The app processes input files and results inside the browser without sending them elsewhere.
+
+**Testing note.** We used GitHub Actions virtual environments to verify opening the HTML file, assigning teams, and importing and exporting CSV files offline in Chromium, Firefox, and WebKit on macOS, Windows, and Linux. On Windows, we also checked Google Chrome and Microsoft Edge.
 
 Basic operation has been reported in Safari on iPad. CSV import and export, switching candidates, and opening the file offline on iPad were outside this verification.
 
@@ -59,4 +61,4 @@ These development measurements used an Apple Silicon Mac, using the first 10–2
 | 24 | 36.08 | 0.35–3.52 |
 | 25 | 131.83 | 0.20–0.89 |
 
-Exact search took about 1.81 seconds for 20 students and 6.07 seconds for 21. The default limit of 20 uses roughly five seconds as a guide. The 25-student case took about 132 seconds. The table gives timings from the development benchmark. In a separate test on the same Mac, the updated HTML opened directly in Chrome completed exact search for those 25 students in about 16 seconds. Runtime varies by device and execution environment.
+Exact search took about 1.81 seconds for 20 students and 6.07 seconds for 21. The default limit of 20 uses roughly five seconds as a guide. The 25-student case took about 132 seconds. The table gives timings from the development benchmark. In a separate test on the same Mac, the updated HTML opened directly in a web browser completed exact search for those 25 students in about 16 seconds. Runtime varies by device and execution environment.

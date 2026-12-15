@@ -1,6 +1,6 @@
 # Yukari 3T
 
-Yukariはブラウザだけで使えます。まず、配布フォルダーの [Yukari.html](Yukari.html) をブラウザで直接開いてください。現在の配布版は手元のHTMLファイルを開く形式です。MacのChromeでの起動を確認済みです。
+Yukariはブラウザだけで使えます。まず、配布フォルダーの [Yukari.html](Yukari.html) をウェブブラウザで直接開いてください。
 
 - [日本語マニュアル](Manuals/日本語.md)
 - [English manual](Manuals/English.md)
@@ -14,5 +14,7 @@ Yukariはブラウザだけで使えます。まず、配布フォルダーの [
 | [Sample Data](<Sample Data/>) | 7〜15人と120人の模擬アンケート・成績、相性行列 |
 | [Developer](Developer/) | 開発者向けの資料とソース |
 
-MacのChromeで通信をオフにし、HTMLの起動、サンプルの班分け、CSVの読み込みと書き出しを確認しました。アプリは入力ファイルや班分け結果をブラウザ内で処理し、外部に送信しません。
+アプリは入力ファイルや班分け結果をブラウザ内で処理し、外部に送信しません。
+
+**動作確認の注記**　GitHub Actionsの仮想環境で、macOS・Windows・Linux上のChromium・Firefox・WebKitを使い、通信を無効にした状態でHTMLの起動、班分け、CSVの読み込み・書き出しを確認しました。WindowsではGoogle ChromeとMicrosoft Edgeでも確認しました。
 
