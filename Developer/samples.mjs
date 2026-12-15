@@ -85,6 +85,20 @@ function generate(n,seed){
     const omit=Math.round(threes.length*(.90+.10*rng()));
     for(const j of threes.slice(0,omit)) prefs[i][j]='';
   }
+  // Map the original traits to cohort quantiles, keeping similar respondents
+  // close in rank. Break ties using shuffled circle order, never the ID.
+  // Fixed shuffles preserve the six-point demonstration in small boundary cases.
+  const variant=({10:1,11:1,25:5})[n]??0;
+  for(let i=0;i<variant;i++) rng();
+  function reshape(column, cumulative){
+    const ranked=order.filter(i=>i!==neutral).sort((a,b)=>profiles[a][column]-profiles[b][column]);
+    if(variant) shuffle(ranked);
+    const scores=ids.map((_,i)=>1+cumulative.filter(p=>i>=Math.round(n*p)).length);
+    scores.splice(scores.indexOf(3),1);
+    ranked.forEach((id,i)=>{profiles[id][column]=scores[i];});
+  }
+  reshape(0,[.01,.05,.15,.60]);
+  reshape(1,[.02,.12,.54,.92]);
   const questionnaire=csv([['Questionnaire Data'],['ID','motivation','time',...ids],...ids.map((id,i)=>[id,...profiles[i],...prefs[i]])]);
   const data=core.buildMatrix(core.readQuestionnaire(questionnaire),settings,[]);
   return {questionnaire,grades,data};

@@ -38,6 +38,8 @@ test("synthetic response styles and adjacent friendships survive CSV import", ()
   for (const n of counts) {
     const raw = read("../Sample Data/Questionnaire and Grades/questionnaire_" + n + ".csv");
     const rows = core.parseCSV(raw).slice(2).filter(row => row.length > 1);
+    assert.equal(rows.filter(r => Number(r[1]) >= 4).length, n - Math.round(.15*n));
+    assert.equal(rows.filter(r => ["3","4"].includes(r[2])).length, Math.round(.92*n) - Math.round(.12*n));
     const parsed = core.readQuestionnaire(raw);
     let omitted = 0, adjacent = 0;
     for (const [i, row] of rows.entries()) {
