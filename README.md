@@ -19,7 +19,7 @@ Yukariは、実習やグループ学習の班分けを支援するアプリで�
 
 アンケートを用意する場合は「データ準備」から、相性行列をお持ちの場合は「班分け」から始めます。10人を3班にする例や、成績上位者の集中を抑える方法はマニュアルをご覧ください。
 
-**マニュアル**　[日本語](Manuals/日本語.md) · [English](Manuals/English.md) · [Bahasa Indonesia](<Manuals/Bahasa Indonesia.md>)
+**マニュアル**　[日本語](Manuals/Users_Manual_JA.md) · [English](Manuals/Users_Manual_EN.md) · [Bahasa Indonesia](<Manuals/Users_Manual_ID.md>)
 
 [アンケート設計ガイド（日本語草案）](Manuals/Questionnaire_Guide_JA.md)　教員向けの手引きと学生向けの文例
 

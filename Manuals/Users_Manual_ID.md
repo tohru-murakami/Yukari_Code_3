@@ -1,6 +1,6 @@
 # Panduan Pengguna Yukari 3
 
-[日本語](日本語.md) · [English](English.md) · [Bahasa Indonesia](<Bahasa Indonesia.md>)
+[日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
 
 ## 1. Kegunaan Yukari
 

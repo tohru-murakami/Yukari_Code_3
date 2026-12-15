@@ -17,7 +17,7 @@ The synthetic example was designed to illustrate the contrast. Results in your c
 
 Start in **Prepare Data** with a questionnaire or in **Team Assignment** with a compatibility matrix. The manual explains how to split ten students into three teams and how to discourage placing high scorers together.
 
-**Manuals** · [日本語](日本語.md) · [English](English.md) · [Bahasa Indonesia](<Bahasa Indonesia.md>)
+**Manuals** · [日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
 
 [Sample data](<../Sample Data/>) include questionnaires, grades and matrices for 10, 15, 30 and 120 students.
 

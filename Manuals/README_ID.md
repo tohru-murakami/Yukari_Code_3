@@ -17,7 +17,7 @@ Data simulasi ini dirancang agar perbedaannya mudah terlihat. Hasil di kelas And
 
 Mulailah dari **Siapkan Data** jika menggunakan kuesioner atau **Pembagian Tim** jika sudah memiliki matriks kecocokan. Panduan menjelaskan cara membagi sepuluh mahasiswa menjadi tiga tim dan mengurangi kemungkinan mahasiswa dengan nilai tertinggi berada dalam satu tim.
 
-**Panduan** · [日本語](日本語.md) · [English](English.md) · [Bahasa Indonesia](<Bahasa Indonesia.md>)
+**Panduan** · [日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
 
 [Data contoh](<../Sample Data/>) mencakup kuesioner, nilai, dan matriks untuk 10, 15, 30, dan 120 mahasiswa.
 
