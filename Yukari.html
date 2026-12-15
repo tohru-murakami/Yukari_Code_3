@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kPnWNKA56Dib3ZhEpzSwWxJW0kc0LH8tHH8KeQxU8nY='; style-src 'sha256-n4VCpIp7pcldt2PLZzvjGehrhvVZfH7VUedFKPHJyCM='; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2zO1osxisikYNQ5m0dPZn9/Aia7tNSZVFqUEpzPI6Y8='; style-src 'sha256-n4VCpIp7pcldt2PLZzvjGehrhvVZfH7VUedFKPHJyCM='; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Yukari 3 · Team Assignment</title>
 <style>:root {
   color-scheme: light;
@@ -221,8 +221,7 @@ progress.within::-moz-progress-bar { background: var(--accent); }
             <label class="check"><input type="radio" name="method" id="method-RELAX" value="RELAX"><span data-t="relax"></span></label>
             <label class="check"><input type="radio" name="method" id="method-SUM" value="SUM"><span data-t="sum"></span></label>
           </div>
-          <hr class="method-divider">
-          <label id="exact-options"><span data-t="criterion"></span><select id="criterion"><option value="MAXIMIN" data-t="maximin"></option><option value="SUM" data-t="sum"></option></select></label>
+          <hr id="method-divider" class="method-divider" hidden>
           <label id="threshold-field" class="compact" hidden><span data-t="relaxFloor"></span><input type="number" id="threshold" min="1" max="10" step="1" value="4"></label>
           <div id="heuristic-fields" class="control-grid" hidden>
             <label><span data-t="seconds"></span><input type="number" id="seconds" min="1" value="5" step="1"></label>
@@ -890,7 +889,6 @@ const messages                                           = {
   sum: ["Prioritize average compatibility", "平均相性優先", "Utamakan rata-rata kecocokan"],
   defaults: ["Settings", "初期設定", "Pengaturan"],
   autoMethod: ["Default search method", "探索方法の自動選択", "Metode pencarian awal"],
-  criterion: ["Evaluation criterion", "評価基準", "Kriteria penilaian"],
   exactDisabled: ["Exact search is limited to 25 students.", "厳密探索は25人まで利用できます。", "Pencarian eksak tersedia hingga 25 mahasiswa."],
   exactThrough: ["Preselect exact search up to", "厳密探索を自動選択する上限人数", "Batas pemilihan otomatis pencarian eksak"],
   heuristicDisabled: ["For 10 or fewer students, only exact search is available.", "10人以下では厳密探索のみ利用できます。", "Untuk 10 mahasiswa atau kurang, hanya pencarian eksak yang tersedia."],
@@ -1373,7 +1371,7 @@ const selectedMethod = () => document.querySelector                  ('input[nam
 function readSearch(data         , plan             )                {
   if (!plan?.sizes.length) return null;
   const method = selectedMethod();
-  const mode = (method === "EXACT" ? select("criterion").value : method)        ;
+  const mode = (method === "EXACT" ? "MAXIMIN" : method)        ;
   const search         = {values: data.values, sizes: plan.sizes, mode,
     threshold: input("threshold").valueAsNumber, exactThrough: method === "EXACT" ? MAX_EXACT_STUDENTS : 0,
     seconds: input("seconds").valueAsNumber,
@@ -1410,11 +1408,10 @@ function renderOptimize() {
     if (methodContext !== context) {
       methodContext = context;
       input(n <= cutoff ? "method-EXACT" : "method-MAXIMIN").checked = true;
-      select("criterion").value = "MAXIMIN";
     }
     const relaxed = selectedMethod() === "RELAX";
     const heuristic = selectedMethod() !== "EXACT";
-    visible("exact-options", !heuristic);
+    visible("method-divider", heuristic);
     visible("heuristic-fields", heuristic);
     visible("candidate-limit-help", heuristic);
     visible("threshold-field", relaxed);
@@ -1681,7 +1678,7 @@ byId("download-matrix").addEventListener("click", () => {
 });
 input("top-count").addEventListener("input", () => { topCountEdited = true; refresh(); });
 for (const id of ["grade-enabled", "grades-paste", "suppress-enabled", "suppress-pattern",
-  "promote-enabled", "promote-pattern", "source", "criterion", "threshold", "seconds", "limit"]) {
+  "promote-enabled", "promote-pattern", "source", "threshold", "seconds", "limit"]) {
   byId(id).addEventListener("input", refresh);
 }
 document.querySelectorAll('input[name="method"]').forEach(field => field.addEventListener("change", refresh));

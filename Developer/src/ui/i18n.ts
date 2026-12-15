@@ -76,7 +76,6 @@ const messages: Record<string, [string, string, string]> = {
   sum: ["Prioritize average compatibility", "平均相性優先", "Utamakan rata-rata kecocokan"],
   defaults: ["Settings", "初期設定", "Pengaturan"],
   autoMethod: ["Default search method", "探索方法の自動選択", "Metode pencarian awal"],
-  criterion: ["Evaluation criterion", "評価基準", "Kriteria penilaian"],
   exactDisabled: ["Exact search is limited to 25 students.", "厳密探索は25人まで利用できます。", "Pencarian eksak tersedia hingga 25 mahasiswa."],
   exactThrough: ["Preselect exact search up to", "厳密探索を自動選択する上限人数", "Batas pemilihan otomatis pencarian eksak"],
   heuristicDisabled: ["For 10 or fewer students, only exact search is available.", "10人以下では厳密探索のみ利用できます。", "Untuk 10 mahasiswa atau kurang, hanya pencarian eksak yang tersedia."],

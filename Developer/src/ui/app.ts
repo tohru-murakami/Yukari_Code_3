@@ -383,7 +383,7 @@ const selectedMethod = () => document.querySelector<HTMLInputElement>('input[nam
 function readSearch(data: Dataset, plan: Plan | null): Search | null {
   if (!plan?.sizes.length) return null;
   const method = selectedMethod();
-  const mode = (method === "EXACT" ? select("criterion").value : method) as Mode;
+  const mode = (method === "EXACT" ? "MAXIMIN" : method) as Mode;
   const search: Search = {values: data.values, sizes: plan.sizes, mode,
     threshold: input("threshold").valueAsNumber, exactThrough: method === "EXACT" ? MAX_EXACT_STUDENTS : 0,
     seconds: input("seconds").valueAsNumber,
@@ -420,11 +420,10 @@ function renderOptimize() {
     if (methodContext !== context) {
       methodContext = context;
       input(n <= cutoff ? "method-EXACT" : "method-MAXIMIN").checked = true;
-      select("criterion").value = "MAXIMIN";
     }
     const relaxed = selectedMethod() === "RELAX";
     const heuristic = selectedMethod() !== "EXACT";
-    visible("exact-options", !heuristic);
+    visible("method-divider", heuristic);
     visible("heuristic-fields", heuristic);
     visible("candidate-limit-help", heuristic);
     visible("threshold-field", relaxed);
@@ -691,7 +690,7 @@ byId("download-matrix").addEventListener("click", () => {
 });
 input("top-count").addEventListener("input", () => { topCountEdited = true; refresh(); });
 for (const id of ["grade-enabled", "grades-paste", "suppress-enabled", "suppress-pattern",
-  "promote-enabled", "promote-pattern", "source", "criterion", "threshold", "seconds", "limit"]) {
+  "promote-enabled", "promote-pattern", "source", "threshold", "seconds", "limit"]) {
   byId(id).addEventListener("input", refresh);
 }
 document.querySelectorAll('input[name="method"]').forEach(field => field.addEventListener("change", refresh));

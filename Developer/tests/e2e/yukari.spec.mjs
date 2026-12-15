@@ -143,6 +143,8 @@ test("search defaults and manual selection limits", async ({page})=>{
     const file=uniform(n);
     await matrix(page,{...file,name:"matrix-"+n+".csv"});
     await expect(page.locator("#optimizer-plan")).toContainText(n+" students");
+    await expect(page.locator("#search-card select")).toHaveCount(0);
+    await expect(page.locator("#method-divider")).toBeVisible({visible:n>20});
     await expect(page.locator(n<=20?"#method-EXACT":"#method-MAXIMIN")).toBeChecked();
     await expect(page.locator("#method-EXACT")).toHaveJSProperty("disabled",n>25);
     for (const method of ["MAXIMIN","RELAX","SUM"])

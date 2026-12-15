@@ -113,8 +113,7 @@
             <label class="check"><input type="radio" name="method" id="method-RELAX" value="RELAX"><span data-t="relax"></span></label>
             <label class="check"><input type="radio" name="method" id="method-SUM" value="SUM"><span data-t="sum"></span></label>
           </div>
-          <hr class="method-divider">
-          <label id="exact-options"><span data-t="criterion"></span><select id="criterion"><option value="MAXIMIN" data-t="maximin"></option><option value="SUM" data-t="sum"></option></select></label>
+          <hr id="method-divider" class="method-divider" hidden>
           <label id="threshold-field" class="compact" hidden><span data-t="relaxFloor"></span><input type="number" id="threshold" min="1" max="10" step="1" value="4"></label>
           <div id="heuristic-fields" class="control-grid" hidden>
             <label><span data-t="seconds"></span><input type="number" id="seconds" min="1" value="5" step="1"></label>
