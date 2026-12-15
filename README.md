@@ -2,6 +2,8 @@
 
 Yukariはブラウザだけで使えます。まず、配布フォルダーの [Yukari.html](Yukari.html) をウェブブラウザで直接開いてください。
 
+![Yukari 3のバナー](Images/yukari-v3-banner.png)
+
 - [日本語マニュアル](Manuals/日本語.md)
 - [English manual](Manuals/English.md)
 - [Panduan Bahasa Indonesia](<Manuals/Bahasa Indonesia.md>)
