@@ -1,0 +1,138 @@
+name: Yukari quality
+on:
+  push:
+    tags: ['v*']
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test scope
+        type: choice
+        options: [smoke, release]
+        default: smoke
+permissions:
+  contents: read
+concurrency:
+  group: yukari-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ inputs.suite || 'auto' }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: Developer
+    shell: bash
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Developer/package-lock.json
+      - run: npm ci
+      - run: mkdir -p test-output
+      - name: Type check
+        run: set -o pipefail; npm run typecheck 2>&1 | tee test-output/typecheck.log
+      - name: Core and independent oracle tests
+        run: set -o pipefail; npm test 2>&1 | tee test-output/core.log
+      - name: Build and check the distributed HTML
+        run: npm run build && git diff --exit-code -- ../Yukari.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-logs
+          path: Developer/test-output/
+          retention-days: 14
+
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Developer/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --project=chromium --grep @smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-chromium-linux
+          path: Developer/test-output/
+          retention-days: 14
+
+  browser-release:
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            install: chromium firefox webkit
+            dependencies: --with-deps
+            projects: --project=chromium --project=firefox --project=webkit
+          - os: macos-15
+            install: chromium firefox webkit
+            dependencies: ''
+            projects: --project=chromium --project=firefox --project=webkit --project=tablet
+          - os: windows-2025
+            install: chromium firefox webkit chrome msedge
+            dependencies: ''
+            projects: --project=chromium --project=firefox --project=webkit --project=chrome --project=edge
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Developer/package-lock.json
+      - run: npm ci
+      - run: npx playwright install ${{ matrix.dependencies }} ${{ matrix.install }}
+      - run: npm run test:e2e -- ${{ matrix.projects }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.os }}
+          path: Developer/test-output/
+          retention-days: 14
+
+  performance:
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: set -o pipefail; mkdir -p test-output && node tests/performance.mjs | tee test-output/performance.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-linux
+          path: Developer/test-output/
+          retention-days: 14
+
+  release-candidate:
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release'
+    needs: [core, smoke, browser-release, performance]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node build.mjs && git diff --exit-code -- ../Yukari.html && node package-release.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Yukari-${{ github.sha }}
+          path: Developer/release-output/
+          retention-days: 14

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@SCRIPT_HASH@'; style-src '@STYLE_HASH@'; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Yukari 3 · Team Assignment</title>
+<style>@STYLE@</style>
+<header class="top">
+  <div><h1>Yukari <span>3</span></h1><p data-t="local"></p></div>
+  <label class="language"><span data-t="language"></span>
+    <select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="id">Bahasa Indonesia</option></select>
+  </label>
+</header>
+<main>
+  <div class="tabs" role="tablist" aria-label="Yukari">
+    <button type="button" id="tab-prepare" role="tab" aria-controls="prepare" data-t="prepare"></button>
+    <button type="button" id="tab-optimize" role="tab" aria-controls="optimize" data-t="optimize"></button>
+  </div>
+  <section class="panel" id="prepare" role="tabpanel" aria-labelledby="tab-prepare">
+    <div class="columns">
+      <div>
+        <section class="card"><h2 data-t="questionnaire"></h2><div id="questionnaire-file"></div>
+          <div class="actions">
+            <button type="button" id="demo" data-t="demo"></button>
+            <button type="button" class="primary" id="questionnaire-action" data-t="chooseFile"></button>
+          </div>
+          <p id="questionnaire-note" class="message" aria-live="polite" hidden></p>
+        </section>
+        <section class="card" id="prepare-plan-card" hidden><h2 data-t="plan"></h2><div id="prepare-plan"></div></section>
+        <details class="card">
+          <summary data-t="settings"></summary>
+          <div id="reference-inputs"></div>
+          <div class="control-grid points" id="points-inputs"></div>
+          <div class="actions">
+            <button type="button" id="reset-settings" data-t="resetSettings"></button>
+            <button type="button" class="primary" id="export-settings" data-t="exportSettings"></button>
+          </div>
+          <div id="settings-file"></div>
+          <p class="message" id="settings-note" aria-live="polite" hidden></p>
+        </details>
+      </div>
+      <div id="prepare-data-card" hidden>
+        <section class="card">
+          <h2 data-t="adjustments"></h2>
+          <label class="check"><input type="checkbox" id="grade-enabled"><span data-t="grades"></span></label>
+          <div id="grade-fields" class="subgroup" hidden>
+            <label class="compact"><span data-t="top"></span><input type="number" id="top-count" min="0" step="1" value="2"></label>
+            <div id="grade-inputs" hidden><div id="grade-file"></div>
+              <label><span data-t="pasteGrades"></span><textarea id="grades-paste" rows="4" placeholder="Student ID&#9;Score"></textarea></label></div>
+            <div id="grade-details" aria-live="polite"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="suppress-enabled"><span data-t="suppress"></span></label>
+          <div id="suppress-fields" class="subgroup" hidden>
+            <label><span data-t="pattern"></span><input type="text" id="suppress-pattern" spellcheck="false" placeholder="^S5\d{2}$"></label>
+            <div id="suppress-details" aria-live="polite"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="promote-enabled"><span data-t="promote"></span></label>
+          <div id="promote-fields" class="subgroup" hidden>
+            <label><span data-t="pattern"></span><input type="text" id="promote-pattern" spellcheck="false" placeholder="^S(034|076|109)$"></label>
+            <div id="promote-details" aria-live="polite"></div>
+          </div>
+          <details class="regex-help"><summary data-t="regexHelp"></summary>
+            <p><code>^S5\d{2}$</code> <span data-t="regex500"></span></p>
+            <p><code>^S(034|076|109)$</code> <span data-t="regexThree"></span></p>
+            <p data-t="regexMeaning"></p>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section class="card" id="prepared-output" hidden>
+      <details class="matrix-preview"><summary data-t="matrixPreview"></summary><div class="scroll-table" id="prepared-table"></div></details>
+      <div class="actions">
+        <button type="button" id="download-matrix" data-t="downloadMatrix"></button>
+        <button type="button" class="primary" id="continue" data-t="continue"></button>
+      </div>
+    </section>
+  </section>
+  <section class="panel" id="optimize" role="tabpanel" aria-labelledby="tab-optimize" hidden>
+    <div class="columns">
+      <div>
+        <section class="card">
+          <h2 data-t="source"></h2>
+          <label><select id="source" aria-labelledby="source-label"><option value="prepared" data-t="prepared"></option><option value="upload" data-t="upload"></option></select><span id="source-label" class="visually-hidden" data-t="source"></span></label>
+          <div id="matrix-upload" hidden><div id="matrix-file"></div></div>
+          <p id="matrix-note" class="message" aria-live="polite" hidden></p>
+        </section>
+        <section class="card" id="optimizer-plan-card" hidden>
+          <h2 data-t="plan"></h2>
+          <div id="optimizer-plan"></div><div id="prepared-plan-summary" aria-live="polite"></div>
+          <details class="matrix-preview"><summary data-t="matrixPreview"></summary><div id="optimizer-table" class="scroll-table"></div></details>
+        </section>
+      </div>
+      <div>
+        <section class="card" id="search-card" hidden>
+          <h2 data-t="objective"></h2>
+          <p id="method" class="badge"></p>
+          <label class="compact" id="exact-through-field"><span data-t="exactThrough"></span>
+            <input type="number" id="exact-through" min="0" step="1" aria-describedby="exact-through-help">
+          </label>
+          <p id="exact-through-help" class="field-help"></p>
+          <label><select id="objective" aria-labelledby="objective-label">
+            <option value="MAXIMIN" data-t="maximin"></option><option value="RELAX" data-t="relax"></option><option value="SUM" data-t="sum"></option>
+          </select><span id="objective-label" class="visually-hidden" data-t="objective"></span></label>
+          <label id="threshold-field" class="compact" hidden><span data-t="relaxFloor"></span><input type="number" id="threshold" min="1" max="10" step="1" value="4"></label>
+          <div id="heuristic-fields" class="control-grid" hidden>
+            <label><span data-t="seconds"></span><input type="number" id="seconds" min="1" value="5" step="1"></label>
+            <label><span data-t="candidates"></span><input type="number" id="limit" min="1" max="100" value="10" step="1"></label>
+          </div>
+          <p id="candidate-limit-help" class="field-help" data-t="candidateLimitHelp" hidden></p>
+          <div class="actions search-actions">
+            <span id="search-clock" class="search-clock" role="timer" hidden></span>
+            <button type="button" id="run" class="primary"></button>
+          </div>
+          <p id="search-note" class="message" role="status" hidden></p>
+          <div id="relax-retry" hidden>
+            <p class="field-help" data-t="retryMaximinHelp"></p>
+            <p class="field-help" data-t="retrySumHelp"></p>
+            <div class="actions">
+              <button type="button" id="retry-sum" data-t="retrySum"></button>
+              <button type="button" class="primary" id="retry-maximin" data-t="retryMaximin"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="card" id="results" hidden>
+      <h2 data-t="result"></h2>
+      <label id="candidate-field" class="compact"><span data-t="candidateRank"></span><select id="candidate" aria-describedby="candidate-order"></select></label>
+      <p id="candidate-order" class="field-help" hidden></p>
+      <div class="metrics" id="scores"></div>
+      <p id="relax-note" class="message" hidden></p>
+      <div class="actions">
+        <button type="button" class="primary" id="export-result"></button>
+      </div>
+      <p id="export-hint" class="field-help export-hint" data-t="exportAllHint" hidden></p>
+      <div id="histogram"></div>
+      <div class="scroll-table" id="results-table"></div>
+    </section>
+  </section>
+</main>
+<script>@SCRIPT@</script>
+</html>
+

@@ -1,0 +1,98 @@
+{
+  "pythonCommit": "5e8981776943fb7c9078a440a656b8e71ba254a2",
+  "results": [
+    {
+      "id": "ties-four",
+      "mode": "MAXIMIN",
+      "floor": 4,
+      "score": {
+        "total": 10,
+        "minimum": 5
+      }
+    },
+    {
+      "id": "ties-four",
+      "mode": "SUM",
+      "floor": 4,
+      "score": {
+        "total": 10
+      }
+    },
+    {
+      "id": "ties-four",
+      "mode": "THRESHOLD",
+      "floor": 5,
+      "score": {
+        "total": 10
+      }
+    },
+    {
+      "id": "ties-four",
+      "mode": "THRESHOLD",
+      "floor": 10,
+      "score": null
+    },
+    {
+      "id": "different-objectives",
+      "mode": "MAXIMIN",
+      "floor": 4,
+      "score": {
+        "total": 12,
+        "minimum": 6
+      }
+    },
+    {
+      "id": "different-objectives",
+      "mode": "SUM",
+      "floor": 4,
+      "score": {
+        "total": 12
+      }
+    },
+    {
+      "id": "different-objectives",
+      "mode": "THRESHOLD",
+      "floor": 5,
+      "score": {
+        "total": 12
+      }
+    },
+    {
+      "id": "different-objectives",
+      "mode": "THRESHOLD",
+      "floor": 10,
+      "score": null
+    },
+    {
+      "id": "mixed",
+      "mode": "MAXIMIN",
+      "floor": 4,
+      "score": {
+        "total": 28,
+        "minimum": 5
+      }
+    },
+    {
+      "id": "mixed",
+      "mode": "SUM",
+      "floor": 4,
+      "score": {
+        "total": 28
+      }
+    },
+    {
+      "id": "mixed",
+      "mode": "THRESHOLD",
+      "floor": 5,
+      "score": {
+        "total": 28
+      }
+    },
+    {
+      "id": "mixed",
+      "mode": "THRESHOLD",
+      "floor": 10,
+      "score": null
+    }
+  ]
+}

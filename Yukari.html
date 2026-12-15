@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EPA/driCCDRbfyULM7PJy23es5zRS4JO/fJzBq4o6T4='; style-src 'sha256-v8FxIImED9XQ/5BZj12E5lBGX4TZudtTAozy//Ao94I='; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Yukari 3 · Team Assignment</title>
+<style>:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #26221f;
+  background: #f7f4f0;
+  --paper: #fff;
+  --line: #ded7cf;
+  --muted: #665e58;
+  --accent: #a23041;
+  --accent-dark: #792334;
+  --soft: #f9edf0;
+  --blue: #295b69;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: auto; max-width: 1230px; padding: 0 clamp(14px, 4vw, 48px) 48px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 30px 0 22px; }
+h1 { margin: 0; font: 700 clamp(2.1rem, 5vw, 3.3rem)/1 Georgia, serif; letter-spacing: -.045em; }
+h1 span { color: var(--accent); }
+.top p { color: var(--muted); margin: .55em 0 0; font-size: .88rem; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+h3 { margin: 16px 0 8px; font-size: 1rem; }
+p { margin: 8px 0; }
+.language { align-self: end; }
+.top select { min-width: 110px; }
+.tabs { display: flex; gap: 6px; margin-bottom: -1px; }
+button, select, input, textarea { font: inherit; }
+button, select, input:not([type="checkbox"]), textarea { color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: var(--paper); min-width: 0; }
+select, textarea, input:not([type="checkbox"]) { width: 100%; }
+button { cursor: pointer; font-weight: 600; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .52; cursor: default; }
+button.primary { color: white; background: var(--accent); border-color: var(--accent); }
+button.primary:hover:not(:disabled) { background: var(--accent-dark); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.tabs button { border-radius: 9px 9px 0 0; padding: 10px 20px; background: #eee8e2; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--paper); color: var(--accent-dark); border-bottom-color: var(--paper); z-index: 1; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 0 10px 10px; padding: clamp(12px, 2.4vw, 25px); }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.columns > div { min-width: 0; }
+.card { border: 1px solid var(--line); border-radius: 9px; padding: 16px; margin-bottom: 14px; }
+.card:last-child { margin-bottom: 0; }
+#prepared-output, #results { margin-top: 16px; }
+.control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 10px; align-items: start; margin: 10px 0; }
+.plan-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.plan-controls:has(> :last-child:not([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+label { display: grid; gap: 5px; font-size: .9rem; }
+label.check { display: flex; align-items: baseline; gap: 8px; margin: 12px 0; }
+.compact { max-width: 250px; margin: 8px 0; }
+.field-help { color: var(--muted); font-size: .85rem; margin: 4px 0 12px; }
+.subgroup { border-left: 2px solid var(--line); padding-left: 12px; margin-left: 6px; }
+summary { cursor: pointer; font-weight: 650; }
+.regex-help { margin-top: 12px; font-size: .9rem; color: var(--muted); }
+.regex-help code { color: var(--accent-dark); }
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.search-actions { flex-wrap: nowrap; }
+.search-clock { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.export-hint { text-align: right; }
+.drop { border: 1px dashed #ada197; border-radius: 8px; padding: 12px; margin: 8px 0; background: #faf8f5; cursor: pointer; overflow-wrap: anywhere; }
+.drop:hover, .drop:focus-within, .drop.drag { border-color: var(--accent); background: var(--soft); }
+.drop small { color: var(--muted); }
+.file-row { display: flex; justify-content: flex-end; margin: 8px 0; }
+#matrix-upload { margin-top: 12px; }
+.file-row button { padding: 4px 8px; font-size: .85rem; }
+.message { padding: 8px 10px; border-radius: 6px; background: #f1eeea; color: #4f4640; font-size: .9rem; overflow-wrap: anywhere; }
+.error { background: #faebeb; color: #841b2b; }
+.warning { background: #fff2da; color: #784612; }
+.plan-preview { margin-top: 10px; font-size: .9rem; }
+.plan-preview strong { display: block; margin-bottom: 3px; color: var(--accent-dark); }
+.badge { display: inline-block; margin: 0 0 10px; padding: 4px 9px; background: var(--soft); border-radius: 5px; color: var(--accent-dark); font-size: .85rem; }
+.metrics { display: flex; gap: 15px; flex-wrap: wrap; margin: 12px 0; }
+.metrics span { flex: 1; min-width: 128px; background: #f7f4f0; padding: 9px 12px; border-radius: 6px; font-size: .88rem; }
+.metrics strong { display: block; margin-top: 5px; font-size: 1.35rem; }
+.scroll-table { max-width: 100%; overflow: auto; max-height: 24rem; }
+table { border-collapse: collapse; width: 100%; font-size: .89rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+th { background: #faf7f3; }
+.scroll-table th { position: sticky; top: 0; }
+.ref-table { width: auto; max-width: 100%; }
+.ref-table th, .ref-table td { padding: 3px; text-align: center; }
+.ref-table input { width: 54px !important; padding: 4px !important; }
+#points-inputs { margin-top: 16px; }
+.matrix-preview { margin-top: 12px; }
+.matrix-preview .scroll-table { margin-top: 8px; }
+.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; margin: 7px 0; font-size: .85rem; }
+.legend-key::before { content: ""; display: inline-block; width: .7rem; height: .7rem; background: var(--blue); margin-right: 5px; }
+.legend-key.within::before { background: var(--accent); }
+.chart { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; gap: 5px; min-height: 100px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.chart-bin { text-align: center; font-size: .78rem; }
+.chart-bars { display: flex; align-items: end; justify-content: center; gap: 2px; height: 92px; }
+progress { appearance: none; writing-mode: vertical-lr; direction: rtl; width: min(42%, 19px); height: 90px; border: 0; background: transparent; color: var(--blue); }
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+progress.within::-webkit-progress-value { background: var(--accent); }
+progress.within::-moz-progress-bar { background: var(--accent); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .tabs button { padding-inline: 11px; } .plan-controls { grid-template-columns: 1fr !important; } }
+
+</style>
+<header class="top">
+  <div><h1>Yukari <span>3</span></h1><p data-t="local"></p></div>
+  <label class="language"><span data-t="language"></span>
+    <select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="id">Bahasa Indonesia</option></select>
+  </label>
+</header>
+<main>
+  <div class="tabs" role="tablist" aria-label="Yukari">
+    <button type="button" id="tab-prepare" role="tab" aria-controls="prepare" data-t="prepare"></button>
+    <button type="button" id="tab-optimize" role="tab" aria-controls="optimize" data-t="optimize"></button>
+  </div>
+  <section class="panel" id="prepare" role="tabpanel" aria-labelledby="tab-prepare">
+    <div class="columns">
+      <div>
+        <section class="card"><h2 data-t="questionnaire"></h2><div id="questionnaire-file"></div>
+          <div class="actions">
+            <button type="button" id="demo" data-t="demo"></button>
+            <button type="button" class="primary" id="questionnaire-action" data-t="chooseFile"></button>
+          </div>
+          <p id="questionnaire-note" class="message" aria-live="polite" hidden></p>
+        </section>
+        <section class="card" id="prepare-plan-card" hidden><h2 data-t="plan"></h2><div id="prepare-plan"></div></section>
+        <details class="card">
+          <summary data-t="settings"></summary>
+          <div id="reference-inputs"></div>
+          <div class="control-grid points" id="points-inputs"></div>
+          <div class="actions">
+            <button type="button" id="reset-settings" data-t="resetSettings"></button>
+            <button type="button" class="primary" id="export-settings" data-t="exportSettings"></button>
+          </div>
+          <div id="settings-file"></div>
+          <p class="message" id="settings-note" aria-live="polite" hidden></p>
+        </details>
+      </div>
+      <div id="prepare-data-card" hidden>
+        <section class="card">
+          <h2 data-t="adjustments"></h2>
+          <label class="check"><input type="checkbox" id="grade-enabled"><span data-t="grades"></span></label>
+          <div id="grade-fields" class="subgroup" hidden>
+            <label class="compact"><span data-t="top"></span><input type="number" id="top-count" min="0" step="1" value="2"></label>
+            <div id="grade-inputs" hidden><div id="grade-file"></div>
+              <label><span data-t="pasteGrades"></span><textarea id="grades-paste" rows="4" placeholder="Student ID&#9;Score"></textarea></label></div>
+            <div id="grade-details" aria-live="polite"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="suppress-enabled"><span data-t="suppress"></span></label>
+          <div id="suppress-fields" class="subgroup" hidden>
+            <label><span data-t="pattern"></span><input type="text" id="suppress-pattern" spellcheck="false" placeholder="^S5\d{2}$"></label>
+            <div id="suppress-details" aria-live="polite"></div>
+          </div>
+          <label class="check"><input type="checkbox" id="promote-enabled"><span data-t="promote"></span></label>
+          <div id="promote-fields" class="subgroup" hidden>
+            <label><span data-t="pattern"></span><input type="text" id="promote-pattern" spellcheck="false" placeholder="^S(034|076|109)$"></label>
+            <div id="promote-details" aria-live="polite"></div>
+          </div>
+          <details class="regex-help"><summary data-t="regexHelp"></summary>
+            <p><code>^S5\d{2}$</code> <span data-t="regex500"></span></p>
+            <p><code>^S(034|076|109)$</code> <span data-t="regexThree"></span></p>
+            <p data-t="regexMeaning"></p>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section class="card" id="prepared-output" hidden>
+      <details class="matrix-preview"><summary data-t="matrixPreview"></summary><div class="scroll-table" id="prepared-table"></div></details>
+      <div class="actions">
+        <button type="button" id="download-matrix" data-t="downloadMatrix"></button>
+        <button type="button" class="primary" id="continue" data-t="continue"></button>
+      </div>
+    </section>
+  </section>
+  <section class="panel" id="optimize" role="tabpanel" aria-labelledby="tab-optimize" hidden>
+    <div class="columns">
+      <div>
+        <section class="card">
+          <h2 data-t="source"></h2>
+          <label><select id="source" aria-labelledby="source-label"><option value="prepared" data-t="prepared"></option><option value="upload" data-t="upload"></option></select><span id="source-label" class="visually-hidden" data-t="source"></span></label>
+          <div id="matrix-upload" hidden><div id="matrix-file"></div></div>
+          <p id="matrix-note" class="message" aria-live="polite" hidden></p>
+        </section>
+        <section class="card" id="optimizer-plan-card" hidden>
+          <h2 data-t="plan"></h2>
+          <div id="optimizer-plan"></div><div id="prepared-plan-summary" aria-live="polite"></div>
+          <details class="matrix-preview"><summary data-t="matrixPreview"></summary><div id="optimizer-table" class="scroll-table"></div></details>
+        </section>
+      </div>
+      <div>
+        <section class="card" id="search-card" hidden>
+          <h2 data-t="objective"></h2>
+          <p id="method" class="badge"></p>
+          <label class="compact" id="exact-through-field"><span data-t="exactThrough"></span>
+            <input type="number" id="exact-through" min="0" step="1" aria-describedby="exact-through-help">
+          </label>
+          <p id="exact-through-help" class="field-help"></p>
+          <label><select id="objective" aria-labelledby="objective-label">
+            <option value="MAXIMIN" data-t="maximin"></option><option value="RELAX" data-t="relax"></option><option value="SUM" data-t="sum"></option>
+          </select><span id="objective-label" class="visually-hidden" data-t="objective"></span></label>
+          <label id="threshold-field" class="compact" hidden><span data-t="relaxFloor"></span><input type="number" id="threshold" min="1" max="10" step="1" value="4"></label>
+          <div id="heuristic-fields" class="control-grid" hidden>
+            <label><span data-t="seconds"></span><input type="number" id="seconds" min="1" value="5" step="1"></label>
+            <label><span data-t="candidates"></span><input type="number" id="limit" min="1" max="100" value="10" step="1"></label>
+          </div>
+          <p id="candidate-limit-help" class="field-help" data-t="candidateLimitHelp" hidden></p>
+          <div class="actions search-actions">
+            <span id="search-clock" class="search-clock" role="timer" hidden></span>
+            <button type="button" id="run" class="primary"></button>
+          </div>
+          <p id="search-note" class="message" role="status" hidden></p>
+          <div id="relax-retry" hidden>
+            <p class="field-help" data-t="retryMaximinHelp"></p>
+            <p class="field-help" data-t="retrySumHelp"></p>
+            <div class="actions">
+              <button type="button" id="retry-sum" data-t="retrySum"></button>
+              <button type="button" class="primary" id="retry-maximin" data-t="retryMaximin"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="card" id="results" hidden>
+      <h2 data-t="result"></h2>
+      <label id="candidate-field" class="compact"><span data-t="candidateRank"></span><select id="candidate" aria-describedby="candidate-order"></select></label>
+      <p id="candidate-order" class="field-help" hidden></p>
+      <div class="metrics" id="scores"></div>
+      <p id="relax-note" class="message" hidden></p>
+      <div class="actions">
+        <button type="button" class="primary" id="export-result"></button>
+      </div>
+      <p id="export-hint" class="field-help export-hint" data-t="exportAllHint" hidden></p>
+      <div id="histogram"></div>
+      <div class="scroll-table" id="results-table"></div>
+    </section>
+  </section>
+</main>
+<script>const RESOURCES = {"defaults":{"preference":[[1,1,2,2,3],[1,2,2,3,4],[2,2,6,7,8],[2,3,7,9,10],[3,4,8,10,10]],"adjustment":[[1,0,-1,-2,-3],[0,1,0,-1,-2],[-1,0,0,0,-1],[-2,-1,0,1,2],[-3,-2,-1,2,3]],"grade_points":-4,"suppression_points":-4,"promotion_points":3},"demoQuestionnaire":"Questionnaire Data\nID,motivation,time,S01,S02,S03,S04,S05,S06,S07,S08,S09,S10\nS01,1,1,,3,5,2,4,1,3,5,2,4\nS02,2,4,4,,5,3,1,4,2,5,3,1\nS03,,2,2,1,,,3,2,1,5,4,3\nS04,4,5,5,5,5,,5,5,5,5,5,5\nS05,5,3,3,4,5,1,,3,,5,1,2\nS06,1,1,1,3,5,2,4,,3,5,2,4\nS07,2,4,4,2,5,3,1,4,,5,3,\nS08,3,2,2,1,,4,3,2,1,,4,3\nS09,4,5,5,5,5,5,5,5,5,5,,5\nS10,5,3,3,4,5,1,2,,4,5,1,\n","demoGrades":"Student ID,Score\nS01,79.0\nS02,67.0\nS03,95.0\nS04,75.0\nS05,71.0\nS06,83.0\nS07,63.0\nS08,91.0\nS09,87.0\nS10,99.0\n"};
+const WORKER_SOURCE = "                         \n                                               \n                                                                                                   \n                                                                                                                                     \n                                                     \n                                                                                                             \n\nfunction fail(key        , ...args                     )        {\n  throw new Error(JSON.stringify([key, ...args]));\n}\n\nfunction parseCSV(source        , delimiter = \",\")             {\n  const text = source.replace(/^\\uFEFF/, \"\");\n  const rows             = [];\n  let row           = [], cell = \"\", state = 0;\n  for (let i = 0; i \u003c text.length; i++) {\n    const char = text[i];\n    if (state === 1) {\n      if (char === '\"' && text[i + 1] === '\"') { cell += '\"'; i++; }\n      else if (char === '\"') state = 2;\n      else cell += char;\n      continue;\n    }\n    if (char === delimiter || char === \"\\r\" || char === \"\\n\") {\n      row.push(cell.trim());\n      cell = \"\"; state = 0;\n      if (char !== delimiter) {\n        rows.push(row); row = [];\n        if (char === \"\\r\" && text[i + 1] === \"\\n\") i++;\n      }\n    } else if (state === 2) fail(\"badCSV\");\n    else if (char === '\"' && !cell) state = 1;\n    else cell += char;\n  }\n  if (state === 1) fail(\"badCSV\");\n  if (cell || row.length || state === 2) rows.push([...row, cell.trim()]);\n  return rows;\n}\n\nfunction csvText(rows                       , newline = \"\\r\\n\")         {\n  return \"\\ufeff\" + rows.map(row => row.map(value => {\n    const cell = String(value);\n    return /[\",\\r\\n]/.test(cell) ? '\"' + cell.replaceAll('\"', '\"\"') + '\"' : cell;\n  }).join(\",\")).join(newline) + newline;\n}\n\nfunction readQuestionnaire(text        )                {\n  const rows = parseCSV(text).filter(row => row.some(Boolean));\n  if (rows[0]?.length === 1) rows.shift();\n  const header = rows.shift();\n  if (!header || header.length \u003c 4 || header[1].toLowerCase() !== \"motivation\" ||\n      header[2].toLowerCase() !== \"time\") fail(\"questionnaireHeader\");\n  const peers = header.slice(3);\n  if (peers.includes(\"\") || new Set(peers).size !== peers.length) fail(\"ids\");\n  const ratings = new Map                  ();\n  rows.forEach(([id, ...cells], index) => {\n    if (cells.length !== header.length - 1) fail(\"rowSize\", index + 2);\n    if (!id || ratings.has(id)) fail(\"rowId\", index + 2);\n    if (cells.some(cell => cell && !/^[1-5]$/.test(cell))) fail(\"ratings\", index + 2);\n    ratings.set(id, cells.map(cell => cell ? Number(cell) : 3));\n  });\n  if (ratings.size !== peers.length || peers.some(id => !ratings.has(id))) fail(\"questionnaireIds\");\n  return {ids: [...ratings.keys()], ratings, columns: new Map(peers.map((id, i) => [id, i + 2]))};\n}\n\nfunction readMatrix(text        )          {\n  const rows = parseCSV(text);\n  const header = rows.shift();\n  if (header?.[0]?.toUpperCase() !== \"ID\") fail(\"matrixHeader\");\n  const ids = header.slice(1);\n  if (ids.length \u003c 2 || ids.includes(\"\") || new Set(ids).size !== ids.length) fail(\"matrixIds\");\n  if (rows.length !== ids.length) fail(\"matrixSquare\");\n  const values = rows.map(([id, ...cells], i) => {\n    if (cells.length !== ids.length) fail(\"rowSize\", i + 2);\n    if (id !== ids[i]) fail(\"matrixOrder\");\n    return cells.map((value, j) => {\n      if (!/^[+-]?\\d+$/.test(value)) fail(\"matrixInteger\", i + 2, j + 2);\n      const score = Number(value);\n      if (i === j && score !== 0) fail(\"matrixDiagonal\", id);\n      if (i !== j && (score \u003c 1 || score > 10)) fail(\"matrixRange\", id, ids[j]);\n      return score;\n    });\n  });\n  values.forEach((row, i) => row.forEach((value, j) => {\n    if (value !== values[j][i]) fail(\"matrixSymmetry\", ids[i], ids[j]);\n  }));\n  return {ids, values};\n}\n\nfunction teamPlan(n        , m        , requested               )       {\n  const invalid = (key        )       => ({counts: [], sizes: [], teams: 0, issues: [[key]], above: false});\n  if (n \u003c 2) return invalid(\"studentsMin\");\n  if (!Number.isInteger(m) || m \u003c 2 || m > 15) return invalid(\"baselineRange\");\n  const low = Math.max(2, m - 1), high = Math.min(15, m + 1);\n  let teams = requested;\n  let above = false;\n  if (teams === null) {\n    const preferred = Math.ceil(n / Math.min(m, high)), most = Math.floor(n / low);\n    if (preferred \u003c= most) teams = preferred;\n    else if (Math.ceil(n / high) \u003c= most) { teams = most; above = true; }\n    else return invalid(\"autoInvalid\");\n  } else if (!Number.isSafeInteger(teams) || teams \u003c 2) return invalid(\"teamCountRange\");\n  const q = Math.floor(n / teams), r = n % teams;\n  const counts                     = [[q, teams - r]];\n  if (r) counts.push([q + 1, r]);\n  const biggest = counts[counts.length - 1][0];\n  const issues             = [];\n  if (q === 0) issues.push([\"emptyTeam\"]);\n  if (counts.some(([size]) => size === 1)) issues.push([\"singleTeam\"]);\n  if (q \u003c low || biggest > m + 1) issues.push([\"sizeRange\", String(low), String(m + 1)]);\n  if (biggest > high) issues.push([\"capacity\", String(teams), String(high), String(teams * high), String(n), String(Math.ceil(n / high))]);\n  const sizes = issues.length ? [] : counts.flatMap(([size, count]) => Array        (count).fill(size));\n  return {counts, sizes, teams, issues, above};\n}\n\n// Compare decimal CSV scores without rounding distinct grades to the same binary float.\n                                                             \nfunction decimal(value        )                 {\n  const match = /^([+-]?)(?:(\\d+)(?:\\.(\\d*))?|\\.(\\d+))(?:[eE]([+-]?\\d+))?$/.exec(value);\n  if (!match) return null;\n  const fractional = match[3] ?? match[4] ?? \"\";\n  const digits = ((match[2] ?? \"\") + fractional).replace(/^0+/, \"\");\n  if (!digits) return {sign: 0, digits: \"\", scale: 0n};\n  return {sign: match[1] === \"-\" ? -1 : 1, digits: digits.replace(/0+$/, \"\"),\n    scale: BigInt(digits.length - fractional.length) + BigInt(match[5] ?? \"0\")};\n}\n\nfunction compareDecimal(a         , b         )         {\n  if (a.sign !== b.sign) return a.sign - b.sign;\n  if (!a.sign) return 0;\n  if (a.scale !== b.scale) return a.sign * (a.scale > b.scale ? 1 : -1);\n  const length = Math.max(a.digits.length, b.digits.length);\n  const left = a.digits.padEnd(length, \"0\"), right = b.digits.padEnd(length, \"0\");\n  return a.sign * (left === right ? 0 : left > right ? 1 : -1);\n}\n\nfunction rankGrades(text        , ids          , k        , teams        ) {\n  if (!Number.isInteger(k) || k \u003c 0 || k > teams) fail(\"gradeCount\");\n  if (k \u003c= 1) return {ranked: []                      , tie: false};\n  const first = text.split(/\\r\\n|\\r|\\n/).find(line => line.trim()) ?? \"\";\n  const rows = parseCSV(text, first.includes(\"\\t\") ? \"\\t\" : \",\").filter(row => row.some(Boolean));\n  const grades = new Map                                         ();\n  rows.forEach((row, index) => {\n    const [id, value] = row;\n    if (row.length !== 2) fail(\"gradeRow\", index + 1);\n    if (index === 0 && /^(id|studentid|学生id|学籍番号|学生番号)$/.test(id.toLowerCase().replace(/[ _-]/g, \"\"))) return;\n    if (!id || grades.has(id)) fail(\"rowId\", index + 1);\n    const score = decimal(value);\n    if (!score) fail(\"gradeScore\", index + 1);\n    grades.set(id, {value, score});\n  });\n  const missing = ids.filter(id => !grades.has(id));\n  if (missing.length) fail(\"missingGrades\", missing.join(\", \"));\n  const known = new Set(ids);\n  const ordered = [...grades].filter(([id]) => known.has(id)).sort((a,b) => compareDecimal(b[1].score, a[1].score));\n  return {ranked: ordered.slice(0, k).map(([id, entry])                   => [id, entry.value]),\n    tie: ordered.length > k && compareDecimal(ordered[k - 1][1].score, ordered[k][1].score) === 0};\n}\n\nfunction matchingIds(ids          , pattern        )           {\n  if (!pattern.trim()) fail(\"regexMissing\");\n  try {\n    const re = new RegExp(\"^(?:\" + pattern + \")(?![\\\\s\\\\S])\", \"u\");\n    return ids.filter(id => re.test(id));\n  } catch { return fail(\"regexInvalid\"); }\n}\n\nfunction validateSettings(input         )           {\n  const keys = [\"preference\", \"adjustment\", \"grade_points\", \"suppression_points\", \"promotion_points\"];\n  if (typeof input !== \"object\" || !input || Object.keys(input).length !== keys.length ||\n      keys.some(key => !Object.hasOwn(input, key))) fail(\"settingsFormat\");\n  const settings = input            ;\n  for (const [key, matrix] of [[\"preference\", settings.preference], [\"adjustment\", settings.adjustment]]         ) {\n    if (!Array.isArray(matrix) || matrix.length !== 5 ||\n        matrix.some(row => !Array.isArray(row) || row.length !== 5 ||\n          row.some(value => !Number.isSafeInteger(value) || (key === \"preference\" && (value \u003c 1 || value > 10))))) fail(\"settingsMatrix\");\n    if (matrix.some((row, i) => row.some((value, j) => matrix[j][i] !== value))) fail(\"settingsSymmetry\");\n  }\n  if (!Number.isSafeInteger(settings.grade_points) || settings.grade_points > 0 ||\n      !Number.isSafeInteger(settings.suppression_points) || settings.suppression_points > 0 ||\n      !Number.isSafeInteger(settings.promotion_points) || settings.promotion_points \u003c 0) fail(\"settingsPoints\");\n  return settings;\n}\n\nconst clip = (value        ) => Math.min(10, Math.max(1, value));\nfunction buildMatrix(questionnaire               , settings          , adjustments              )          {\n  const {ids, ratings, columns} = questionnaire;\n  const values = ids.map(() => Array        (ids.length).fill(0));\n  for (let i = 0; i \u003c ids.length; i++) for (let j = i + 1; j \u003c ids.length; j++) {\n    const a = ids[i], b = ids[j], left = ratings.get(a) , right = ratings.get(b) ;\n    const base = settings.preference[left[columns.get(b) ] - 1][right[columns.get(a) ] - 1];\n    const motivation = settings.adjustment[left[0] - 1][right[0] - 1];\n    const time = settings.adjustment[left[1] - 1][right[1] - 1];\n    const adjusted = adjustments.reduce((sum, item) => item.ids.has(a) && item.ids.has(b) ? sum + BigInt(item.points) : sum, 0n);\n    values[i][j] = values[j][i] = clip(Number(BigInt(clip(base + Math.min(motivation, time))) + adjusted));\n  }\n  return {ids, values};\n}\n\nfunction matrixCSV({ids, values}         )         {\n  return csvText([[\"ID\", ...ids], ...values.map((row, i) => [ids[i], ...row])]);\n}\n\n                                                      \n                         \n                                                             \n                                                                                                                                                     \n\nconst DEFAULT_EXACT_THROUGH = 20;\nconst MAX_EXACT_STUDENTS = 25;\nconst MAX_EXACT_CANDIDATES = 10;\n\nfunction validExactThrough(value        )          {\n  return Number.isInteger(value) && value >= 0 && value \u003c= MAX_EXACT_STUDENTS;\n}\n\nfunction usesHeuristic(search        )          {\n  return search.mode === \"RELAX\" || search.values.length > (search.exactThrough ?? DEFAULT_EXACT_THROUGH);\n}\n\nfunction eachPair(group          , visit                                ) {\n  for (let i = 0; i \u003c group.length; i++) for (let j = i + 1; j \u003c group.length; j++) visit(group[i], group[j]);\n}\n\nfunction scoreGroups(values        , groups        )        {\n  const score = {minimum: 11, total: 0, pairs: 0};\n  for (const team of groups) eachPair(team, (a, b) => {\n    score.minimum = Math.min(score.minimum, values[a][b]);\n    score.total += values[a][b];\n    score.pairs++;\n  });\n  return score;\n}\n\nfunction minimumAllowedScore({mode, threshold}        )         {\n  return mode === \"THRESHOLD\" ? threshold : 1;\n}\n\nfunction checkSearch(search        ) {\n  const {values, sizes, mode, threshold, limit, seconds} = search;\n  const n = values.length;\n  if (n \u003c 2 || !sizes.length || sizes.reduce((sum, size) => sum + size, 0) !== n ||\n      sizes.some(size => !Number.isInteger(size) || size \u003c 2 || size > 15) ||\n      Math.max(...sizes) - Math.min(...sizes) > 1) fail(\"invalidPlan\");\n  if (![\"MAXIMIN\", \"THRESHOLD\", \"SUM\", \"RELAX\"].includes(mode)) fail(\"invalidSearch\");\n  if ((mode === \"THRESHOLD\" || mode === \"RELAX\") && (!Number.isInteger(threshold) || threshold \u003c 1 || threshold > 10)) fail(\"invalidSearch\");\n  if (!validExactThrough(search.exactThrough ?? DEFAULT_EXACT_THROUGH)) fail(\"invalidSearch\");\n  if (usesHeuristic(search) && (!Number.isFinite(seconds) || seconds \u003c= 0 ||\n      !Number.isInteger(limit) || limit \u003c 1 || limit > 100)) fail(\"invalidSearch\");\n}\n\nfunction checkAssignment(search        , groups        ) {\n  const {values, sizes} = search;\n  const used = groups.flat().sort((a, b) => a - b);\n  const actual = groups.map(group => group.length).sort((a, b) => a - b);\n  const expected = [...sizes].sort((a, b) => a - b);\n  if (used.length !== values.length || used.some((student, i) => student !== i) ||\n      actual.length !== expected.length || actual.some((size, i) => size !== expected[i])) fail(\"invalidResult\");\n  if ((search.mode === \"THRESHOLD\" || search.mode === \"RELAX\") && scoreGroups(values, groups).minimum \u003c search.threshold) fail(\"invalidResult\");\n}\n\nfunction exactSearch(search        )                                           {\n  checkSearch(search);\n  const {values, sizes, mode} = search, n = values.length;\n  if (mode === \"RELAX\" || n > MAX_EXACT_STUDENTS) fail(\"invalidSearch\");\n  const states = 1 \u003c\u003c n, requestedFloor = minimumAllowedScore(search);\n  const counts = new Map                ();\n  for (const size of [...sizes].sort((a, b) => a - b)) counts.set(size, (counts.get(size) ?? 0) + 1);\n  const kinds = [...counts.keys()], remaining = [...counts.values()];\n  const smallCount = kinds.length === 2 ? remaining[0] : 0;\n  const scores = new Int16Array(states), lows = new Int8Array(states), members = new Uint8Array(states);\n  lows[0] = 11;\n  const bitIndex = (bit        ) => 31 - Math.clz32(bit);\n  // Build scores incrementally by adding the lowest-index student to each mask.\n  for (let mask = 1; mask \u003c states; mask++) {\n    const first = mask & -mask, rest = mask ^ first, a = bitIndex(first);\n    members[mask] = members[rest] + 1;\n    let minimum = lows[rest], total = scores[rest];\n    for (let tail = rest; tail && minimum >= requestedFloor; tail &= tail - 1) {\n      const b = bitIndex(tail & -tail);\n      minimum = Math.min(minimum, values[a][b]);\n      total += values[a][b];\n    }\n    lows[mask] = minimum; scores[mask] = total;\n  }\n\n  function visitTeams(mask        , smallLeft        , floor        ,\n                      visit                                              )          {\n    // Anchor the next team on the first unassigned student so that each\n    // partition is visited once, regardless of the order of its teams.\n    const first = mask & -mask, rest = mask ^ first;\n    function combinations(available        , team        , left        , nextSmall        )          {\n      if (members[available] \u003c left || lows[team] \u003c floor) return false;\n      if (left === 0) return visit(team, nextSmall);\n      for (let tail = available; members[tail] >= left; tail &= tail - 1) {\n        const bit = tail & -tail;\n        if (combinations(tail ^ bit, team | bit, left - 1, nextSmall)) return true;\n      }\n      return false;\n    }\n    if (kinds.length === 1) return combinations(rest, first, kinds[0] - 1, 0);\n    if (smallLeft && combinations(rest, first, kinds[0] - 1, smallLeft - 1)) return true;\n    return members[mask] > kinds[0] * smallLeft && combinations(rest, first, kinds[1] - 1, smallLeft);\n  }\n\n  function pass(floor        , bottleneck         ) {\n    const memo = new Int16Array(states * (smallCount + 1)).fill(-2);\n    function solve(mask        , smallLeft        )         {\n      if (!mask) return bottleneck ? 11 : 0;\n      const key = mask + smallLeft * states;\n      if (memo[key] !== -2) return memo[key];\n      let best = -1;\n      visitTeams(mask, smallLeft, floor, (team, nextSmall) => {\n        const child = solve(mask ^ team, nextSmall);\n        if (child >= 0) {\n          const value = bottleneck ? Math.min(lows[team], child) : scores[team] + child;\n          if (value > best) best = value;\n        }\n        return false;\n      });\n      memo[key] = best;\n      return best;\n    }\n    return {value: solve(states - 1, smallCount), solve};\n  }\n\n  const floor = mode === \"MAXIMIN\" ? pass(requestedFloor, true).value : requestedFloor;\n  if (floor \u003c 1) fail(\"noExact\");\n  const result = pass(floor, false);\n  if (result.value \u003c 0) fail(\"noExact\");\n\n  const candidates           = [], groups         = [];\n  function collect(mask        , smallLeft        , total        )          {\n    if (!mask) {\n      if (candidates.length === MAX_EXACT_CANDIDATES) return true;\n      candidates.push([...groups]);\n      return false;\n    }\n    return visitTeams(mask, smallLeft, floor, (team, nextSmall) => {\n      const rest = mask ^ team, remainingScore = result.solve(rest, nextSmall);\n      if (remainingScore \u003c 0 || scores[team] + remainingScore !== total) return false;\n      const group           = [];\n      for (let bits = team; bits; bits &= bits - 1) group.push(bitIndex(bits & -bits));\n      groups.push(group);\n      const hasMore = collect(rest, nextSmall, remainingScore);\n      groups.pop();\n      return hasMore;\n    });\n  }\n\n  const hasMore = collect(states - 1, smallCount, result.value);\n  if (!candidates.length) fail(\"invalidResult\");\n  for (const groups of candidates) checkAssignment(search, groups);\n  return {candidates, hasMore};\n}\n\nfunction seededRandom(seed        ) {\n  let x = (seed >>> 0) || 0x9e3779b9;\n  return () => {\n    x ^= x \u003c\u003c 13; x ^= x >>> 17; x ^= x \u003c\u003c 5;\n    return (x >>> 0) / 4294967296;\n  };\n}\n\nfunction visitExchanges(a          , b          , step        , integer                         ,\n                        consider                                    , preferred         ) {\n  if (a.length + b.length \u003c= 7 && step % 4 === 0) {\n    const both = [...a, ...b];\n    for (let mask = 1; mask \u003c (1 \u003c\u003c both.length) - 1; mask++) {\n      let size = 0;\n      for (let bits = mask; bits; bits &= bits - 1) size++;\n      if (size === a.length) consider(both.filter((_, i) => mask & (1 \u003c\u003c i)), both.filter((_, i) => !(mask & (1 \u003c\u003c i))));\n    }\n  } else {\n    const nextA = [...a], nextB = [...b];\n    const i = preferred === undefined ? integer(a.length) : a.indexOf(preferred), j = integer(b.length);\n    [nextA[i], nextB[j]] = [nextB[j], nextA[i]];\n    consider(nextA, nextB);\n  }\n}\n\nasync function heuristicSearch(search        , stoppedByUser               ,\n                               progress                                ,\n                               warm                                     )                    {\n  checkSearch(search);\n  const {values, sizes, mode, seconds, limit} = search;\n  const rng = seededRandom(search.seed ?? 0), integer = (max        ) => Math.floor(rng() * max);\n  const deadline = warm?.deadline ?? performance.now() + seconds * 1000;\n  const stopped = () => stoppedByUser() || performance.now() >= deadline;\n  const floor = minimumAllowedScore(search);\n  if (sizes.length === 1) {\n    const groups = [Array.from({length: values.length}, (_, i) => i)];\n    return scoreGroups(values, groups).minimum >= floor ? [groups] : [];\n  }\n  const degrees = values.map((row, i) => row.reduce((sum, score, j) => sum + Number(i !== j && score \u003c floor), 0));\n  const maxTotal = 10 * sizes.reduce((sum, size) => sum + size * (size - 1) / 2, 0);\n  const objective = (low        , total        ) => mode === \"MAXIMIN\" ? low * (maxTotal + 1) + total : total;\n  const pool = new Map                                       ();\n  const ranked = () => [...pool.values()].sort((a, b) => b.key - a.key).map(item => item.groups);\n  let cutoff = -1, lastPublish = performance.now(), nextYield = lastPublish + 24, changed = false;\n  const pause = () => new Promise      (resolve => setTimeout(resolve, 0));\n\n  function teamScore(group          )               {\n    let minimum = 11, total = 0, pairs = 0;\n    for (let i = 0; i \u003c group.length; i++) for (let j = i + 1; j \u003c group.length; j++) {\n      const a = group[i], b = group[j];\n      const value = values[a][b];\n      if (value \u003c floor) return null;\n      minimum = Math.min(minimum, value); total += value; pairs++;\n    }\n    return {minimum, total, pairs};\n  }\n\n  function remember(groups        , key        ) {\n    if (pool.size === limit && key \u003c= cutoff) return;\n    const ordered = groups.map(group => [...group].sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);\n    const signature = JSON.stringify(ordered);\n    if (pool.has(signature)) return;\n    if (pool.size === limit) {\n      const weakest = [...pool.entries()].find(([, value]) => value.key === cutoff);\n      if (weakest) pool.delete(weakest[0]);\n    }\n    pool.set(signature, {groups: ordered, key});\n    if (pool.size === limit) cutoff = Math.min(...[...pool.values()].map(value => value.key));\n    changed = true;\n  }\n\n  function initial(attempt        )                {\n    const order = degrees.map((degree, i) => ({i, rank: degree + rng() * (1 + attempt % 5)}))\n      .sort((a, b) => b.rank - a.rank);\n    const groups         = sizes.map(() => []);\n    for (const {i} of order) {\n      if (stopped()) return null;\n      let best = -Infinity, pick = -1;\n      groups.forEach((group, team) => {\n        const free = sizes[team] - group.length;\n        if (!free || group.some(peer => values[i][peer] \u003c floor)) return;\n        const attraction = group.length ? group.reduce((sum, peer) => sum + values[i][peer], 0) / group.length : 5.5;\n        const priority = attraction + 2 * rng() + (attempt % 3 === 1 ? 0.45 * free : 0);\n        if (priority >= best) { best = priority; pick = team; }\n      });\n      if (pick \u003c 0) return null;\n      groups[pick].push(i);\n    }\n    return groups;\n  }\n\n  async function yieldControl() {\n    const now = performance.now();\n    if (changed && (now - lastPublish >= 200 || lastPublish === started)) {\n      progress(ranked()); lastPublish = now; changed = false;\n    }\n    await pause();\n    nextYield = performance.now() + 24;\n  }\n  const started = lastPublish;\n  if (warm) {\n    const score = scoreGroups(values, warm.groups);\n    remember(warm.groups, objective(score.minimum, score.total));\n  }\n  for (let attempt = 0; !stopped(); attempt++) {\n    if (performance.now() >= nextYield) await yieldControl();\n    const groups = attempt === 0 && warm ? warm.groups.map(group => [...group]) : initial(attempt);\n    if (!groups) continue;\n    const scores = groups.map(group => teamScore(group) );\n    let minimum = Math.min(...scores.map(score => score.minimum));\n    let total = scores.reduce((sum, score) => sum + score.total, 0);\n    let key = objective(minimum, total), stagnation = 0;\n    remember(groups, key);\n    if (attempt === 0) await yieldControl();\n    for (let step = 0; step \u003c 3000 && stagnation \u003c 600 && !stopped(); step++) {\n      if (performance.now() >= nextYield) await yieldControl();\n      if (stopped()) break;\n      let left = integer(groups.length), right = integer(groups.length - 1);\n      if (right >= left) right++;\n      if (mode === \"MAXIMIN\" && step % 2 === 0) {\n        const worst = scores.flatMap((score, i) => score.minimum === minimum ? [i] : []);\n        left = worst[integer(worst.length)];\n        if (right === left) right = (left + 1) % groups.length;\n      }\n      const a = groups[left], b = groups[right];\n      let outside = 11;\n      scores.forEach((score, i) => { if (i !== left && i !== right) outside = Math.min(outside, score.minimum); });\n      const outsideTotal = total - scores[left].total - scores[right].total;\n      let move                                                                                                 ;\n      function consider(nextA          , nextB          ) {\n        const first = teamScore(nextA), second = teamScore(nextB);\n        if (!first || !second) return;\n        const low = Math.min(outside, first.minimum, second.minimum);\n        const nextTotal = outsideTotal + first.total + second.total;\n        const nextKey = objective(low, nextTotal);\n        if (nextKey > key) {\n          key = nextKey; move = {a: nextA, b: nextB, first, second, low, total: nextTotal};\n        }\n      }\n      visitExchanges(a, b, step, integer, consider);\n      if (!move) { stagnation++; continue; }\n      groups[left] = move.a; groups[right] = move.b;\n      scores[left] = move.first; scores[right] = move.second;\n      minimum = move.low; total = move.total; stagnation = 0;\n      remember(groups, key);\n    }\n  }\n  const candidates = ranked();\n  for (const groups of candidates) checkAssignment(search, groups);\n  return candidates;\n}\n\nfunction rankCandidates(values        , candidates          )           {\n  return candidates.map(groups => ({groups, score: scoreGroups(values, groups)}))\n    .sort((a, b) => b.score.total - a.score.total || b.score.minimum - a.score.minimum)\n    .map(candidate => candidate.groups);\n}\n\nfunction formattedMean({total, pairs}       )         {\n  const cents = Math.floor(total * 100 / pairs);\n  // Python rounds exactly representable half cents to the even cent.\n  if ((total * 100 % pairs) * 2 === pairs && (2 * cents + 1) % 25 === 0) {\n    return ((cents + cents % 2) / 100).toFixed(2);\n  }\n  return (total / pairs).toFixed(2);\n}\n\nfunction resultCSV(data         , candidates          , mode      , all         )         {\n  const rows                        = [[...(all ? [\"Candidate\"] : []),\n    \"Team\", \"Team Size\", \"Members\", \"Pair Scores\", \"Team Total\", \"Team Mean\", \"Team Minimum\",\n    \"Overall Total\", \"Overall Mean\", \"Overall Minimum\", \"Mode\"]];\n  candidates.forEach((groups, rank) => {\n    const overall = scoreGroups(data.values, groups);\n    groups.forEach((group, index) => {\n      const score = scoreGroups(data.values, [group]), labels           = [];\n      eachPair(group, (a, b) => labels.push(data.ids[a] + \"-\" + data.ids[b] + \"=\" + data.values[a][b]));\n      rows.push([...(all ? [rank + 1] : []), index + 1, group.length,\n        group.map(i => data.ids[i]).join(\"; \"), labels.join(\"; \"), score.total,\n        formattedMean(score), score.minimum, overall.total,\n        formattedMean(overall), overall.minimum, mode]);\n    });\n  });\n  return csvText(rows, \"\\n\");\n}\n\n\n                   \n                \n                      \n                   \n                      \n                                                                           \n  \n\nfunction compatibilityUpperBound(values        , sizes          )         {\n  const needs = sizes.flatMap(size => Array        (size).fill(size - 1)).sort((a, b) => a - b);\n  const histograms = values.map((row, i) => {\n    const counts = Array        (11).fill(0);\n    row.forEach((score, j) => { if (i !== j) counts[score]++; });\n    return counts;\n  });\n  const degrees = Array        (values.length).fill(0);\n  for (let floor = 10; floor >= 1; floor--) {\n    histograms.forEach((counts, i) => { degrees[i] += counts[floor]; });\n    if ([...degrees].sort((a, b) => a - b).every((count, i) => count >= needs[i])) return floor;\n  }\n  return 0;\n}\n\n                                                                 \nfunction teamDeficit(values        , group          , threshold        )          {\n  let count = 0, shortfall = 0, total = 0;\n  for (let i = 0; i \u003c group.length; i++) for (let j = i + 1; j \u003c group.length; j++) {\n    const score = values[group[i]][group[j]];\n    total += score;\n    if (score \u003c threshold) { count++; shortfall += threshold - score; }\n  }\n  return {count, shortfall, total};\n}\n\nconst compareDeficit = (a         , b         ) => a.count - b.count || a.shortfall - b.shortfall || b.total - a.total;\nconst addDeficit = (a         , b         )          =>\n  ({count: a.count + b.count, shortfall: a.shortfall + b.shortfall, total: a.total + b.total});\nconst subtractDeficit = (a         , b         )          =>\n  ({count: a.count - b.count, shortfall: a.shortfall - b.shortfall, total: a.total - b.total});\n\nasync function relaxedSearch(search        , stoppedByUser               ,\n  progress                                                     )                                                          {\n  const deadline = performance.now() + search.seconds * 1000;\n  checkSearch(search);\n  const {values, sizes, threshold: lower} = search;\n  const upper = compatibilityUpperBound(values, sizes), attempted           = [];\n  if (upper \u003c lower) return {candidates: [], relaxation: {upper, attempted, status: \"impossible\"}};\n\n  const rng = seededRandom(search.seed ?? 0), integer = (max        ) => Math.floor(rng() * max);\n  const pause = () => new Promise      (resolve => setTimeout(resolve, 0));\n  let nextYield = 0;\n  let carry                    ;\n\n  function initial(threshold        )         {\n    const order = values.map((row, i) => ({\n      i, priority: row.reduce((sum, value, j) => sum + Number(i !== j && value \u003c threshold), 0) + rng() * 3,\n    })).sort((a, b) => b.priority - a.priority);\n    const groups         = sizes.map(() => []);\n    for (const {i} of order) {\n      let pick = -1, best                     ;\n      groups.forEach((group, team) => {\n        if (group.length === sizes[team]) return;\n        const added = {count: 0, shortfall: 0, total: 0};\n        for (const peer of group) {\n          const score = values[i][peer];\n          if (score \u003c threshold) { added.count++; added.shortfall += threshold - score; }\n          added.total += score;\n        }\n        added.total = (group.length ? added.total / group.length : 5.5) + rng() * 2;\n        if (!best || compareDeficit(added, best) \u003c 0) { best = added; pick = team; }\n      });\n      groups[pick].push(i);\n    }\n    return groups;\n  }\n\n  for (let target = upper; target >= lower && !stoppedByUser() && performance.now() \u003c deadline; target--) {\n    attempted.push(target);\n    const stageEnd = performance.now() + Math.max(0, deadline - performance.now()) / (target - lower + 1);\n    progress([], {upper, attempted: [...attempted], status: \"searching\"});\n    const groups = carry ?? initial(target);\n    const scores = groups.map(team => teamDeficit(values, team, target));\n    let score = scores.reduce(addDeficit, {count: 0, shortfall: 0, total: 0});\n    let best = score, bestGroups = groups.map(team => [...team]);\n    let stagnation = 0;\n    for (let step = 0; !stoppedByUser() && performance.now() \u003c deadline; step++) {\n      if (score.count === 0) {\n        const relaxation             = {upper, attempted, adopted: target, firstTotal: score.total, status: \"success\"};\n        checkAssignment({...search, threshold: target}, groups);\n        progress([groups], relaxation);\n        const candidates = await heuristicSearch({...search, mode: \"THRESHOLD\", threshold: target}, stoppedByUser,\n          candidates => progress(candidates, relaxation), {groups, deadline});\n        return {candidates, relaxation};\n      }\n      if (performance.now() >= stageEnd || groups.length \u003c 2) break;\n      if (performance.now() >= nextYield) {\n        await pause();\n        nextYield = performance.now() + 16;\n        if (stoppedByUser() || performance.now() >= stageEnd) break;\n      }\n      const weakTeams = scores.flatMap((item, i) => item.count ? [i] : []);\n      const perturb = stagnation >= 100;\n      const left = perturb ? integer(groups.length) : weakTeams[integer(weakTeams.length)];\n      let right = integer(groups.length - 1);\n      if (right >= left) right++;\n      const a = groups[left], b = groups[right];\n      const weakStudents = a.filter(i => a.some(j => i !== j && values[i][j] \u003c target));\n      const preferred = perturb ? undefined : weakStudents[integer(weakStudents.length)];\n      const outside = subtractDeficit(subtractDeficit(score, scores[left]), scores[right]);\n      let chosen                                                                                    ;\n      visitExchanges(a, b, perturb ? 1 : step, integer, (nextA, nextB) => {\n        const sa = teamDeficit(values, nextA, target), sb = teamDeficit(values, nextB, target);\n        const overall = addDeficit(outside, addDeficit(sa, sb));\n        if (perturb || compareDeficit(overall, chosen?.overall ?? score) \u003c 0) {\n          chosen = {a: nextA, b: nextB, sa, sb, overall};\n        }\n      }, preferred);\n      if (!chosen) { stagnation++; continue; }\n      groups[left] = chosen.a; groups[right] = chosen.b;\n      scores[left] = chosen.sa; scores[right] = chosen.sb;\n      score = chosen.overall;\n      // Allow a few successive perturbations to escape the same local minimum.\n      stagnation = perturb && stagnation \u003c 104 && score.count ? stagnation + 1 : 0;\n      if (compareDeficit(score, best) \u003c 0) {\n        best = score;\n        bestGroups = groups.map(team => [...team]);\n      }\n    }\n    carry = bestGroups;\n  }\n  return {candidates: [], relaxation: {upper, attempted, status: stoppedByUser() ? \"cancelled\" : \"timeout\"}};\n}\n\n\nlet cancelled = false;\nlet running = false;\n                                                                       \nself.addEventListener(\"message\", async (event                             ) => {\n  const command = event.data;\n  if (command.type === \"stop\") { cancelled = true; return; }\n  if (running) return;\n  running = true;\n  cancelled = false;\n  const search = command.search, start = performance.now();\n  try {\n    if (search.mode === \"RELAX\") {\n      const result = await relaxedSearch(search, () => cancelled,\n        (candidates, relaxation) => self.postMessage({type: \"progress\", candidates, relaxation}));\n      self.postMessage({type: \"result\", ...result, interrupted: cancelled, seconds: (performance.now() - start) / 1000});\n      return;\n    }\n    const result = usesHeuristic(search)\n      ? {candidates: await heuristicSearch(search, () => cancelled, candidates => self.postMessage({type: \"progress\", candidates})), hasMore: false}\n      : exactSearch(search);\n    self.postMessage({type: \"result\", ...result, interrupted: cancelled, seconds: (performance.now() - start) / 1000});\n  } catch (error) {\n    self.postMessage({type: \"error\", error: error instanceof Error ? error.message : \"\"});\n  } finally {\n    running = false;\n  }\n});\n\n";
+                         
+                                               
+                                                                                                   
+                                                                                                                                     
+                                                     
+                                                                                                             
+
+function fail(key        , ...args                     )        {
+  throw new Error(JSON.stringify([key, ...args]));
+}
+
+function parseCSV(source        , delimiter = ",")             {
+  const text = source.replace(/^\uFEFF/, "");
+  const rows             = [];
+  let row           = [], cell = "", state = 0;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (state === 1) {
+      if (char === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (char === '"') state = 2;
+      else cell += char;
+      continue;
+    }
+    if (char === delimiter || char === "\r" || char === "\n") {
+      row.push(cell.trim());
+      cell = ""; state = 0;
+      if (char !== delimiter) {
+        rows.push(row); row = [];
+        if (char === "\r" && text[i + 1] === "\n") i++;
+      }
+    } else if (state === 2) fail("badCSV");
+    else if (char === '"' && !cell) state = 1;
+    else cell += char;
+  }
+  if (state === 1) fail("badCSV");
+  if (cell || row.length || state === 2) rows.push([...row, cell.trim()]);
+  return rows;
+}
+
+function csvText(rows                       , newline = "\r\n")         {
+  return "\ufeff" + rows.map(row => row.map(value => {
+    const cell = String(value);
+    return /[",\r\n]/.test(cell) ? '"' + cell.replaceAll('"', '""') + '"' : cell;
+  }).join(",")).join(newline) + newline;
+}
+
+function readQuestionnaire(text        )                {
+  const rows = parseCSV(text).filter(row => row.some(Boolean));
+  if (rows[0]?.length === 1) rows.shift();
+  const header = rows.shift();
+  if (!header || header.length < 4 || header[1].toLowerCase() !== "motivation" ||
+      header[2].toLowerCase() !== "time") fail("questionnaireHeader");
+  const peers = header.slice(3);
+  if (peers.includes("") || new Set(peers).size !== peers.length) fail("ids");
+  const ratings = new Map                  ();
+  rows.forEach(([id, ...cells], index) => {
+    if (cells.length !== header.length - 1) fail("rowSize", index + 2);
+    if (!id || ratings.has(id)) fail("rowId", index + 2);
+    if (cells.some(cell => cell && !/^[1-5]$/.test(cell))) fail("ratings", index + 2);
+    ratings.set(id, cells.map(cell => cell ? Number(cell) : 3));
+  });
+  if (ratings.size !== peers.length || peers.some(id => !ratings.has(id))) fail("questionnaireIds");
+  return {ids: [...ratings.keys()], ratings, columns: new Map(peers.map((id, i) => [id, i + 2]))};
+}
+
+function readMatrix(text        )          {
+  const rows = parseCSV(text);
+  const header = rows.shift();
+  if (header?.[0]?.toUpperCase() !== "ID") fail("matrixHeader");
+  const ids = header.slice(1);
+  if (ids.length < 2 || ids.includes("") || new Set(ids).size !== ids.length) fail("matrixIds");
+  if (rows.length !== ids.length) fail("matrixSquare");
+  const values = rows.map(([id, ...cells], i) => {
+    if (cells.length !== ids.length) fail("rowSize", i + 2);
+    if (id !== ids[i]) fail("matrixOrder");
+    return cells.map((value, j) => {
+      if (!/^[+-]?\d+$/.test(value)) fail("matrixInteger", i + 2, j + 2);
+      const score = Number(value);
+      if (i === j && score !== 0) fail("matrixDiagonal", id);
+      if (i !== j && (score < 1 || score > 10)) fail("matrixRange", id, ids[j]);
+      return score;
+    });
+  });
+  values.forEach((row, i) => row.forEach((value, j) => {
+    if (value !== values[j][i]) fail("matrixSymmetry", ids[i], ids[j]);
+  }));
+  return {ids, values};
+}
+
+function teamPlan(n        , m        , requested               )       {
+  const invalid = (key        )       => ({counts: [], sizes: [], teams: 0, issues: [[key]], above: false});
+  if (n < 2) return invalid("studentsMin");
+  if (!Number.isInteger(m) || m < 2 || m > 15) return invalid("baselineRange");
+  const low = Math.max(2, m - 1), high = Math.min(15, m + 1);
+  let teams = requested;
+  let above = false;
+  if (teams === null) {
+    const preferred = Math.ceil(n / Math.min(m, high)), most = Math.floor(n / low);
+    if (preferred <= most) teams = preferred;
+    else if (Math.ceil(n / high) <= most) { teams = most; above = true; }
+    else return invalid("autoInvalid");
+  } else if (!Number.isSafeInteger(teams) || teams < 2) return invalid("teamCountRange");
+  const q = Math.floor(n / teams), r = n % teams;
+  const counts                     = [[q, teams - r]];
+  if (r) counts.push([q + 1, r]);
+  const biggest = counts[counts.length - 1][0];
+  const issues             = [];
+  if (q === 0) issues.push(["emptyTeam"]);
+  if (counts.some(([size]) => size === 1)) issues.push(["singleTeam"]);
+  if (q < low || biggest > m + 1) issues.push(["sizeRange", String(low), String(m + 1)]);
+  if (biggest > high) issues.push(["capacity", String(teams), String(high), String(teams * high), String(n), String(Math.ceil(n / high))]);
+  const sizes = issues.length ? [] : counts.flatMap(([size, count]) => Array        (count).fill(size));
+  return {counts, sizes, teams, issues, above};
+}
+
+// Compare decimal CSV scores without rounding distinct grades to the same binary float.
+                                                             
+function decimal(value        )                 {
+  const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(value);
+  if (!match) return null;
+  const fractional = match[3] ?? match[4] ?? "";
+  const digits = ((match[2] ?? "") + fractional).replace(/^0+/, "");
+  if (!digits) return {sign: 0, digits: "", scale: 0n};
+  return {sign: match[1] === "-" ? -1 : 1, digits: digits.replace(/0+$/, ""),
+    scale: BigInt(digits.length - fractional.length) + BigInt(match[5] ?? "0")};
+}
+
+function compareDecimal(a         , b         )         {
+  if (a.sign !== b.sign) return a.sign - b.sign;
+  if (!a.sign) return 0;
+  if (a.scale !== b.scale) return a.sign * (a.scale > b.scale ? 1 : -1);
+  const length = Math.max(a.digits.length, b.digits.length);
+  const left = a.digits.padEnd(length, "0"), right = b.digits.padEnd(length, "0");
+  return a.sign * (left === right ? 0 : left > right ? 1 : -1);
+}
+
+function rankGrades(text        , ids          , k        , teams        ) {
+  if (!Number.isInteger(k) || k < 0 || k > teams) fail("gradeCount");
+  if (k <= 1) return {ranked: []                      , tie: false};
+  const first = text.split(/\r\n|\r|\n/).find(line => line.trim()) ?? "";
+  const rows = parseCSV(text, first.includes("\t") ? "\t" : ",").filter(row => row.some(Boolean));
+  const grades = new Map                                         ();
+  rows.forEach((row, index) => {
+    const [id, value] = row;
+    if (row.length !== 2) fail("gradeRow", index + 1);
+    if (index === 0 && /^(id|studentid|学生id|学籍番号|学生番号)$/.test(id.toLowerCase().replace(/[ _-]/g, ""))) return;
+    if (!id || grades.has(id)) fail("rowId", index + 1);
+    const score = decimal(value);
+    if (!score) fail("gradeScore", index + 1);
+    grades.set(id, {value, score});
+  });
+  const missing = ids.filter(id => !grades.has(id));
+  if (missing.length) fail("missingGrades", missing.join(", "));
+  const known = new Set(ids);
+  const ordered = [...grades].filter(([id]) => known.has(id)).sort((a,b) => compareDecimal(b[1].score, a[1].score));
+  return {ranked: ordered.slice(0, k).map(([id, entry])                   => [id, entry.value]),
+    tie: ordered.length > k && compareDecimal(ordered[k - 1][1].score, ordered[k][1].score) === 0};
+}
+
+function matchingIds(ids          , pattern        )           {
+  if (!pattern.trim()) fail("regexMissing");
+  try {
+    const re = new RegExp("^(?:" + pattern + ")(?![\\s\\S])", "u");
+    return ids.filter(id => re.test(id));
+  } catch { return fail("regexInvalid"); }
+}
+
+function validateSettings(input         )           {
+  const keys = ["preference", "adjustment", "grade_points", "suppression_points", "promotion_points"];
+  if (typeof input !== "object" || !input || Object.keys(input).length !== keys.length ||
+      keys.some(key => !Object.hasOwn(input, key))) fail("settingsFormat");
+  const settings = input            ;
+  for (const [key, matrix] of [["preference", settings.preference], ["adjustment", settings.adjustment]]         ) {
+    if (!Array.isArray(matrix) || matrix.length !== 5 ||
+        matrix.some(row => !Array.isArray(row) || row.length !== 5 ||
+          row.some(value => !Number.isSafeInteger(value) || (key === "preference" && (value < 1 || value > 10))))) fail("settingsMatrix");
+    if (matrix.some((row, i) => row.some((value, j) => matrix[j][i] !== value))) fail("settingsSymmetry");
+  }
+  if (!Number.isSafeInteger(settings.grade_points) || settings.grade_points > 0 ||
+      !Number.isSafeInteger(settings.suppression_points) || settings.suppression_points > 0 ||
+      !Number.isSafeInteger(settings.promotion_points) || settings.promotion_points < 0) fail("settingsPoints");
+  return settings;
+}
+
+const clip = (value        ) => Math.min(10, Math.max(1, value));
+function buildMatrix(questionnaire               , settings          , adjustments              )          {
+  const {ids, ratings, columns} = questionnaire;
+  const values = ids.map(() => Array        (ids.length).fill(0));
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const a = ids[i], b = ids[j], left = ratings.get(a) , right = ratings.get(b) ;
+    const base = settings.preference[left[columns.get(b) ] - 1][right[columns.get(a) ] - 1];
+    const motivation = settings.adjustment[left[0] - 1][right[0] - 1];
+    const time = settings.adjustment[left[1] - 1][right[1] - 1];
+    const adjusted = adjustments.reduce((sum, item) => item.ids.has(a) && item.ids.has(b) ? sum + BigInt(item.points) : sum, 0n);
+    values[i][j] = values[j][i] = clip(Number(BigInt(clip(base + Math.min(motivation, time))) + adjusted));
+  }
+  return {ids, values};
+}
+
+function matrixCSV({ids, values}         )         {
+  return csvText([["ID", ...ids], ...values.map((row, i) => [ids[i], ...row])]);
+}
+
+                                                      
+                         
+                                                             
+                                                                                                                                                     
+
+const DEFAULT_EXACT_THROUGH = 20;
+const MAX_EXACT_STUDENTS = 25;
+const MAX_EXACT_CANDIDATES = 10;
+
+function validExactThrough(value        )          {
+  return Number.isInteger(value) && value >= 0 && value <= MAX_EXACT_STUDENTS;
+}
+
+function usesHeuristic(search        )          {
+  return search.mode === "RELAX" || search.values.length > (search.exactThrough ?? DEFAULT_EXACT_THROUGH);
+}
+
+function eachPair(group          , visit                                ) {
+  for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) visit(group[i], group[j]);
+}
+
+function scoreGroups(values        , groups        )        {
+  const score = {minimum: 11, total: 0, pairs: 0};
+  for (const team of groups) eachPair(team, (a, b) => {
+    score.minimum = Math.min(score.minimum, values[a][b]);
+    score.total += values[a][b];
+    score.pairs++;
+  });
+  return score;
+}
+
+function minimumAllowedScore({mode, threshold}        )         {
+  return mode === "THRESHOLD" ? threshold : 1;
+}
+
+function checkSearch(search        ) {
+  const {values, sizes, mode, threshold, limit, seconds} = search;
+  const n = values.length;
+  if (n < 2 || !sizes.length || sizes.reduce((sum, size) => sum + size, 0) !== n ||
+      sizes.some(size => !Number.isInteger(size) || size < 2 || size > 15) ||
+      Math.max(...sizes) - Math.min(...sizes) > 1) fail("invalidPlan");
+  if (!["MAXIMIN", "THRESHOLD", "SUM", "RELAX"].includes(mode)) fail("invalidSearch");
+  if ((mode === "THRESHOLD" || mode === "RELAX") && (!Number.isInteger(threshold) || threshold < 1 || threshold > 10)) fail("invalidSearch");
+  if (!validExactThrough(search.exactThrough ?? DEFAULT_EXACT_THROUGH)) fail("invalidSearch");
+  if (usesHeuristic(search) && (!Number.isFinite(seconds) || seconds <= 0 ||
+      !Number.isInteger(limit) || limit < 1 || limit > 100)) fail("invalidSearch");
+}
+
+function checkAssignment(search        , groups        ) {
+  const {values, sizes} = search;
+  const used = groups.flat().sort((a, b) => a - b);
+  const actual = groups.map(group => group.length).sort((a, b) => a - b);
+  const expected = [...sizes].sort((a, b) => a - b);
+  if (used.length !== values.length || used.some((student, i) => student !== i) ||
+      actual.length !== expected.length || actual.some((size, i) => size !== expected[i])) fail("invalidResult");
+  if ((search.mode === "THRESHOLD" || search.mode === "RELAX") && scoreGroups(values, groups).minimum < search.threshold) fail("invalidResult");
+}
+
+function exactSearch(search        )                                           {
+  checkSearch(search);
+  const {values, sizes, mode} = search, n = values.length;
+  if (mode === "RELAX" || n > MAX_EXACT_STUDENTS) fail("invalidSearch");
+  const states = 1 << n, requestedFloor = minimumAllowedScore(search);
+  const counts = new Map                ();
+  for (const size of [...sizes].sort((a, b) => a - b)) counts.set(size, (counts.get(size) ?? 0) + 1);
+  const kinds = [...counts.keys()], remaining = [...counts.values()];
+  const smallCount = kinds.length === 2 ? remaining[0] : 0;
+  const scores = new Int16Array(states), lows = new Int8Array(states), members = new Uint8Array(states);
+  lows[0] = 11;
+  const bitIndex = (bit        ) => 31 - Math.clz32(bit);
+  // Build scores incrementally by adding the lowest-index student to each mask.
+  for (let mask = 1; mask < states; mask++) {
+    const first = mask & -mask, rest = mask ^ first, a = bitIndex(first);
+    members[mask] = members[rest] + 1;
+    let minimum = lows[rest], total = scores[rest];
+    for (let tail = rest; tail && minimum >= requestedFloor; tail &= tail - 1) {
+      const b = bitIndex(tail & -tail);
+      minimum = Math.min(minimum, values[a][b]);
+      total += values[a][b];
+    }
+    lows[mask] = minimum; scores[mask] = total;
+  }
+
+  function visitTeams(mask        , smallLeft        , floor        ,
+                      visit                                              )          {
+    // Anchor the next team on the first unassigned student so that each
+    // partition is visited once, regardless of the order of its teams.
+    const first = mask & -mask, rest = mask ^ first;
+    function combinations(available        , team        , left        , nextSmall        )          {
+      if (members[available] < left || lows[team] < floor) return false;
+      if (left === 0) return visit(team, nextSmall);
+      for (let tail = available; members[tail] >= left; tail &= tail - 1) {
+        const bit = tail & -tail;
+        if (combinations(tail ^ bit, team | bit, left - 1, nextSmall)) return true;
+      }
+      return false;
+    }
+    if (kinds.length === 1) return combinations(rest, first, kinds[0] - 1, 0);
+    if (smallLeft && combinations(rest, first, kinds[0] - 1, smallLeft - 1)) return true;
+    return members[mask] > kinds[0] * smallLeft && combinations(rest, first, kinds[1] - 1, smallLeft);
+  }
+
+  function pass(floor        , bottleneck         ) {
+    const memo = new Int16Array(states * (smallCount + 1)).fill(-2);
+    function solve(mask        , smallLeft        )         {
+      if (!mask) return bottleneck ? 11 : 0;
+      const key = mask + smallLeft * states;
+      if (memo[key] !== -2) return memo[key];
+      let best = -1;
+      visitTeams(mask, smallLeft, floor, (team, nextSmall) => {
+        const child = solve(mask ^ team, nextSmall);
+        if (child >= 0) {
+          const value = bottleneck ? Math.min(lows[team], child) : scores[team] + child;
+          if (value > best) best = value;
+        }
+        return false;
+      });
+      memo[key] = best;
+      return best;
+    }
+    return {value: solve(states - 1, smallCount), solve};
+  }
+
+  const floor = mode === "MAXIMIN" ? pass(requestedFloor, true).value : requestedFloor;
+  if (floor < 1) fail("noExact");
+  const result = pass(floor, false);
+  if (result.value < 0) fail("noExact");
+
+  const candidates           = [], groups         = [];
+  function collect(mask        , smallLeft        , total        )          {
+    if (!mask) {
+      if (candidates.length === MAX_EXACT_CANDIDATES) return true;
+      candidates.push([...groups]);
+      return false;
+    }
+    return visitTeams(mask, smallLeft, floor, (team, nextSmall) => {
+      const rest = mask ^ team, remainingScore = result.solve(rest, nextSmall);
+      if (remainingScore < 0 || scores[team] + remainingScore !== total) return false;
+      const group           = [];
+      for (let bits = team; bits; bits &= bits - 1) group.push(bitIndex(bits & -bits));
+      groups.push(group);
+      const hasMore = collect(rest, nextSmall, remainingScore);
+      groups.pop();
+      return hasMore;
+    });
+  }
+
+  const hasMore = collect(states - 1, smallCount, result.value);
+  if (!candidates.length) fail("invalidResult");
+  for (const groups of candidates) checkAssignment(search, groups);
+  return {candidates, hasMore};
+}
+
+function seededRandom(seed        ) {
+  let x = (seed >>> 0) || 0x9e3779b9;
+  return () => {
+    x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+    return (x >>> 0) / 4294967296;
+  };
+}
+
+function visitExchanges(a          , b          , step        , integer                         ,
+                        consider                                    , preferred         ) {
+  if (a.length + b.length <= 7 && step % 4 === 0) {
+    const both = [...a, ...b];
+    for (let mask = 1; mask < (1 << both.length) - 1; mask++) {
+      let size = 0;
+      for (let bits = mask; bits; bits &= bits - 1) size++;
+      if (size === a.length) consider(both.filter((_, i) => mask & (1 << i)), both.filter((_, i) => !(mask & (1 << i))));
+    }
+  } else {
+    const nextA = [...a], nextB = [...b];
+    const i = preferred === undefined ? integer(a.length) : a.indexOf(preferred), j = integer(b.length);
+    [nextA[i], nextB[j]] = [nextB[j], nextA[i]];
+    consider(nextA, nextB);
+  }
+}
+
+async function heuristicSearch(search        , stoppedByUser               ,
+                               progress                                ,
+                               warm                                     )                    {
+  checkSearch(search);
+  const {values, sizes, mode, seconds, limit} = search;
+  const rng = seededRandom(search.seed ?? 0), integer = (max        ) => Math.floor(rng() * max);
+  const deadline = warm?.deadline ?? performance.now() + seconds * 1000;
+  const stopped = () => stoppedByUser() || performance.now() >= deadline;
+  const floor = minimumAllowedScore(search);
+  if (sizes.length === 1) {
+    const groups = [Array.from({length: values.length}, (_, i) => i)];
+    return scoreGroups(values, groups).minimum >= floor ? [groups] : [];
+  }
+  const degrees = values.map((row, i) => row.reduce((sum, score, j) => sum + Number(i !== j && score < floor), 0));
+  const maxTotal = 10 * sizes.reduce((sum, size) => sum + size * (size - 1) / 2, 0);
+  const objective = (low        , total        ) => mode === "MAXIMIN" ? low * (maxTotal + 1) + total : total;
+  const pool = new Map                                       ();
+  const ranked = () => [...pool.values()].sort((a, b) => b.key - a.key).map(item => item.groups);
+  let cutoff = -1, lastPublish = performance.now(), nextYield = lastPublish + 24, changed = false;
+  const pause = () => new Promise      (resolve => setTimeout(resolve, 0));
+
+  function teamScore(group          )               {
+    let minimum = 11, total = 0, pairs = 0;
+    for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
+      const a = group[i], b = group[j];
+      const value = values[a][b];
+      if (value < floor) return null;
+      minimum = Math.min(minimum, value); total += value; pairs++;
+    }
+    return {minimum, total, pairs};
+  }
+
+  function remember(groups        , key        ) {
+    if (pool.size === limit && key <= cutoff) return;
+    const ordered = groups.map(group => [...group].sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
+    const signature = JSON.stringify(ordered);
+    if (pool.has(signature)) return;
+    if (pool.size === limit) {
+      const weakest = [...pool.entries()].find(([, value]) => value.key === cutoff);
+      if (weakest) pool.delete(weakest[0]);
+    }
+    pool.set(signature, {groups: ordered, key});
+    if (pool.size === limit) cutoff = Math.min(...[...pool.values()].map(value => value.key));
+    changed = true;
+  }
+
+  function initial(attempt        )                {
+    const order = degrees.map((degree, i) => ({i, rank: degree + rng() * (1 + attempt % 5)}))
+      .sort((a, b) => b.rank - a.rank);
+    const groups         = sizes.map(() => []);
+    for (const {i} of order) {
+      if (stopped()) return null;
+      let best = -Infinity, pick = -1;
+      groups.forEach((group, team) => {
+        const free = sizes[team] - group.length;
+        if (!free || group.some(peer => values[i][peer] < floor)) return;
+        const attraction = group.length ? group.reduce((sum, peer) => sum + values[i][peer], 0) / group.length : 5.5;
+        const priority = attraction + 2 * rng() + (attempt % 3 === 1 ? 0.45 * free : 0);
+        if (priority >= best) { best = priority; pick = team; }
+      });
+      if (pick < 0) return null;
+      groups[pick].push(i);
+    }
+    return groups;
+  }
+
+  async function yieldControl() {
+    const now = performance.now();
+    if (changed && (now - lastPublish >= 200 || lastPublish === started)) {
+      progress(ranked()); lastPublish = now; changed = false;
+    }
+    await pause();
+    nextYield = performance.now() + 24;
+  }
+  const started = lastPublish;
+  if (warm) {
+    const score = scoreGroups(values, warm.groups);
+    remember(warm.groups, objective(score.minimum, score.total));
+  }
+  for (let attempt = 0; !stopped(); attempt++) {
+    if (performance.now() >= nextYield) await yieldControl();
+    const groups = attempt === 0 && warm ? warm.groups.map(group => [...group]) : initial(attempt);
+    if (!groups) continue;
+    const scores = groups.map(group => teamScore(group) );
+    let minimum = Math.min(...scores.map(score => score.minimum));
+    let total = scores.reduce((sum, score) => sum + score.total, 0);
+    let key = objective(minimum, total), stagnation = 0;
+    remember(groups, key);
+    if (attempt === 0) await yieldControl();
+    for (let step = 0; step < 3000 && stagnation < 600 && !stopped(); step++) {
+      if (performance.now() >= nextYield) await yieldControl();
+      if (stopped()) break;
+      let left = integer(groups.length), right = integer(groups.length - 1);
+      if (right >= left) right++;
+      if (mode === "MAXIMIN" && step % 2 === 0) {
+        const worst = scores.flatMap((score, i) => score.minimum === minimum ? [i] : []);
+        left = worst[integer(worst.length)];
+        if (right === left) right = (left + 1) % groups.length;
+      }
+      const a = groups[left], b = groups[right];
+      let outside = 11;
+      scores.forEach((score, i) => { if (i !== left && i !== right) outside = Math.min(outside, score.minimum); });
+      const outsideTotal = total - scores[left].total - scores[right].total;
+      let move                                                                                                 ;
+      function consider(nextA          , nextB          ) {
+        const first = teamScore(nextA), second = teamScore(nextB);
+        if (!first || !second) return;
+        const low = Math.min(outside, first.minimum, second.minimum);
+        const nextTotal = outsideTotal + first.total + second.total;
+        const nextKey = objective(low, nextTotal);
+        if (nextKey > key) {
+          key = nextKey; move = {a: nextA, b: nextB, first, second, low, total: nextTotal};
+        }
+      }
+      visitExchanges(a, b, step, integer, consider);
+      if (!move) { stagnation++; continue; }
+      groups[left] = move.a; groups[right] = move.b;
+      scores[left] = move.first; scores[right] = move.second;
+      minimum = move.low; total = move.total; stagnation = 0;
+      remember(groups, key);
+    }
+  }
+  const candidates = ranked();
+  for (const groups of candidates) checkAssignment(search, groups);
+  return candidates;
+}
+
+function rankCandidates(values        , candidates          )           {
+  return candidates.map(groups => ({groups, score: scoreGroups(values, groups)}))
+    .sort((a, b) => b.score.total - a.score.total || b.score.minimum - a.score.minimum)
+    .map(candidate => candidate.groups);
+}
+
+function formattedMean({total, pairs}       )         {
+  const cents = Math.floor(total * 100 / pairs);
+  // Python rounds exactly representable half cents to the even cent.
+  if ((total * 100 % pairs) * 2 === pairs && (2 * cents + 1) % 25 === 0) {
+    return ((cents + cents % 2) / 100).toFixed(2);
+  }
+  return (total / pairs).toFixed(2);
+}
+
+function resultCSV(data         , candidates          , mode      , all         )         {
+  const rows                        = [[...(all ? ["Candidate"] : []),
+    "Team", "Team Size", "Members", "Pair Scores", "Team Total", "Team Mean", "Team Minimum",
+    "Overall Total", "Overall Mean", "Overall Minimum", "Mode"]];
+  candidates.forEach((groups, rank) => {
+    const overall = scoreGroups(data.values, groups);
+    groups.forEach((group, index) => {
+      const score = scoreGroups(data.values, [group]), labels           = [];
+      eachPair(group, (a, b) => labels.push(data.ids[a] + "-" + data.ids[b] + "=" + data.values[a][b]));
+      rows.push([...(all ? [rank + 1] : []), index + 1, group.length,
+        group.map(i => data.ids[i]).join("; "), labels.join("; "), score.total,
+        formattedMean(score), score.minimum, overall.total,
+        formattedMean(overall), overall.minimum, mode]);
+    });
+  });
+  return csvText(rows, "\n");
+}
+
+
+                   
+                
+                      
+                   
+                      
+                                                                           
+  
+
+                                 
+const messages                                           = {
+  local: ["Offline · files stay on this device", "オフライン・データはこの端末内で処理", "Luring · berkas tetap di perangkat ini"],
+  language: ["Language", "表示言語", "Bahasa"],
+  prepare: ["Prepare Data", "データ準備", "Siapkan Data"],
+  optimize: ["Team Assignment", "班分け", "Pembagian Tim"],
+  questionnaire: ["Questionnaire CSV", "アンケートCSV", "CSV Kuesioner"],
+  demo: ["Use demo sample", "確認用サンプルを使う", "Gunakan contoh uji"],
+  demoSource: ["Demo sample", "確認用サンプル", "Contoh uji"],
+  chooseFile: ["Choose file", "ファイルを選択", "Pilih berkas"],
+  clearData: ["Clear data", "データをクリア", "Hapus data"],
+  questionnaireDrop: ["Drop a questionnaire CSV here, or select this area or the button below to choose a file.", "アンケートCSVをここにドロップするか、この欄または下のボタンからファイルを選択してください。", "Jatuhkan CSV kuesioner di sini, atau pilih area ini atau tombol di bawah untuk memilih berkas."],
+  drop: ["Drop a CSV here or choose a file", "CSVをここにドロップ、またはファイルを選択", "Jatuhkan CSV di sini atau pilih berkas"],
+  dropJson: ["Drop a settings JSON or choose a file", "設定JSONをドロップ、またはファイルを選択", "Jatuhkan JSON pengaturan atau pilih berkas"],
+  remove: ["Remove file", "ファイルを外す", "Lepas berkas"],
+  plan: ["Team configuration", "班の構成", "Konfigurasi tim"],
+  baseline: ["Baseline team size", "基準となる班人数", "Ukuran acuan tim"],
+  countMode: ["Team count mode", "班数の設定方法", "Cara menentukan jumlah tim"],
+  automatic: ["Automatic", "おまかせ", "Otomatis"],
+  manual: ["Set manually", "手動で指定", "Tentukan sendiri"],
+  teamCount: ["Number of teams", "班数", "Jumlah tim"],
+  students: ["Students", "学生数", "Mahasiswa"],
+  teams: ["Teams", "班数", "Tim"],
+  breakdown: ["{0} × {1} students", "{1}人班 × {0}", "{0} × {1} mahasiswa"],
+  planTotalStudents: ["{0} students loaded", "{0}人分のデータを読み込みました", "Data {0} mahasiswa dimuat"],
+  planTotal: ["{0} teams · {1} students", "{0}班 · {1}人", "{0} tim · {1} mahasiswa"],
+  autoAbove: ["The automatic plan uses teams one student above the baseline where needed.", "おまかせでは必要に応じて基準より1人多い班を作ります。", "Rencana otomatis menambah satu anggota dari ukuran acuan bila perlu."],
+  adjustments: ["Compatibility adjustments", "相性の調整", "Penyesuaian kecocokan"],
+  grades: ["Reduce compatibility between top-ranked students", "成績上位者同士の相性を下げる", "Kurangi kecocokan antar mahasiswa berperingkat teratas"],
+  top: ["Top students", "上位者の人数", "Jumlah mahasiswa teratas"],
+  gradesCSV: ["Grades CSV", "成績CSV", "CSV Nilai"],
+  pasteGrades: ["Paste student IDs and scores", "学生IDと成績を貼り付け", "Tempel ID mahasiswa dan nilai"],
+  rankTie: ["Ties at the cutoff follow the grade input order.", "境界の同点者は成績データに出てくる順番で判定します。", "Nilai seri pada batas mengikuti urutan pada data nilai."],
+  gradeWarn: ["More than 20% of students are selected. This can make optimization harder.", "上位者が全体の20%を超えるため、最適化が難しくなる場合があります。", "Lebih dari 20% mahasiswa dipilih. Optimisasi bisa menjadi lebih sulit."],
+  suppress: ["Reduce compatibility between matching IDs", "該当する学生ID同士の相性を下げる", "Kurangi kecocokan antar ID yang cocok"],
+  promote: ["Increase compatibility between matching IDs", "該当する学生ID同士の相性を上げる", "Tingkatkan kecocokan antar ID yang cocok"],
+  pattern: ["Student ID pattern", "学生IDの正規表現", "Pola ID mahasiswa"],
+  regexHelp: ["Regular expression examples", "正規表現の例", "Contoh ekspresi reguler"],
+  regex500: ["IDs S500–S599, such as transfer students.", "S500〜S599（編入生など）。", "ID S500–S599, misalnya mahasiswa pindahan."],
+  regexThree: ["Only S034, S076 and S109, such as students retaking a course.", "S034・S076・S109の3人だけ（再履修生など）。", "Hanya S034, S076 dan S109, misalnya mahasiswa yang mengulang."],
+  regexMeaning: ["The pattern matches the whole ID. A digit is written as \\d, {2} repeats twice, and | means “or”.", "学生ID全体を照合します。\\d は数字、{2} は2回の繰り返し、| は「または」です。", "Pola mencocokkan seluruh ID. \\d berarti angka, {2} berarti dua kali, dan | berarti “atau”."],
+  matches: ["{0} matching students", "{0}人に一致", "{0} mahasiswa cocok"],
+  settings: ["Reference matrices and saved settings", "参照行列と設定", "Matriks acuan dan pengaturan"],
+  preference: ["Preference matrix", "好き嫌いの参照行列", "Matriks preferensi"],
+  adjustment: ["Motivation and time adjustment", "意欲と時間の調整行列", "Penyesuaian motivasi dan waktu"],
+  grade_points: ["Top-ranked pair adjustment", "成績上位者ペアの調整値", "Penyesuaian pasangan peringkat teratas"],
+  suppression_points: ["Suppression pair adjustment", "抑制ペアの調整値", "Penyesuaian pengurangan"],
+  promotion_points: ["Promotion pair adjustment", "促進ペアの調整値", "Penyesuaian peningkatan"],
+  exportSettings: ["Export settings JSON", "設定JSONを書き出す", "Ekspor JSON pengaturan"],
+  importSettings: ["Import settings JSON", "設定JSONを読み込む", "Impor JSON pengaturan"],
+  resetSettings: ["Restore defaults", "既定値に戻す", "Pulihkan setelan bawaan"],
+  saved: ["Settings saved in this browser.", "このブラウザに設定を保存しました。", "Pengaturan disimpan di peramban ini."],
+  storageUnavailable: ["Browser storage is unavailable. Export settings JSON to keep your changes.", "ブラウザに保存できません。変更を残すには設定JSONを書き出してください。", "Penyimpanan peramban tidak tersedia. Ekspor JSON untuk menyimpan perubahan."],
+  settingsLoaded: ["Settings imported.", "設定を読み込みました。", "Pengaturan diimpor."],
+  matrixPreview: ["Preview compatibility matrix", "相性行列のプレビュー", "Pratinjau matriks kecocokan"],
+  downloadMatrix: ["Download compatibility matrix CSV", "相性行列CSVをダウンロード", "Unduh CSV matriks kecocokan"],
+  continue: ["Continue to Team Assignment", "班分けに進む", "Lanjut ke Pembagian Tim"],
+  source: ["Data source", "データの読み込み元", "Sumber data"],
+  prepared: ["Use current prepared data", "準備したデータを使う", "Gunakan data yang disiapkan"],
+  upload: ["Upload CSV files", "CSVを読み込む", "Unggah berkas CSV"],
+  matrixCSV: ["Compatibility matrix CSV", "相性行列CSV", "CSV matriks kecocokan"],
+  noPrepared: ["Complete a valid team plan and matrix in Prepare Data.", "データ準備で有効な相性行列と班構成を作成してください。", "Selesaikan matriks dan rencana tim yang valid di Siapkan Data."],
+  objective: ["Objective", "最適化の目的", "Tujuan"],
+  maximin: ["MAXIMIN: maximize minimum, then total", "MAXIMIN：最低相性を最大化し、次に総和を最大化", "MAXIMIN: maksimalkan minimum, lalu total"],
+  relax: ["Respect a minimum score (automatic relaxation)", "最低点の下限を守る（自動緩和）", "Pertahankan batas minimum (pelonggaran otomatis)"],
+  relaxFloor: ["Lowest compatibility allowed", "これより下げない最低相性", "Kecocokan terendah yang diizinkan"],
+  relaxMethod: ["Timed heuristic search", "時間指定の発見的探索", "Pencarian heuristik berbatas waktu"],
+  relaxTrying: ["Searching at threshold {0}…", "しきい値 {0} で探索中…", "Mencari pada ambang {0}…"],
+  relaxImpossible: ["No assignment can meet the specified minimum score.", "設定した最低点を満たす編成はありません。", "Tidak ada pembagian yang dapat memenuhi skor minimum yang ditetapkan."],
+  relaxLowered: ["The compatibility upper bound is {0}. No assignment at a higher threshold was found within its search time.", "計算上の上限は {0} です。採用値より高い水準では、割り当てた探索時間内に編成が見つかりませんでした。", "Batas atas kecocokan adalah {0}. Pembagian pada ambang yang lebih tinggi tidak ditemukan dalam waktu pencarian yang dialokasikan."],
+  adoptedFloor: ["Adopted threshold", "採用したしきい値", "Ambang yang dipakai"],
+  retryMaximin: ["Search again with MAXIMIN", "MAXIMINで再探索", "Cari ulang dengan MAXIMIN"],
+  retryMaximinHelp: ["MAXIMIN raises the lowest compatibility as far as possible.", "MAXIMINでは、最低相性をなるべく高くします。", "MAXIMIN menaikkan kecocokan terendah setinggi mungkin."],
+  retrySum: ["Search again for the best average", "平均相性優先で再探索", "Cari ulang dengan prioritas rata-rata"],
+  retrySumHelp: ["Average priority favors overall compatibility even when some pairs have low scores.", "平均相性優先では、低い相性のペアが残っても全体の平均を優先します。", "Prioritas rata-rata mengutamakan kecocokan keseluruhan meski ada pasangan berskor rendah."],
+  sum: ["Prioritize average compatibility", "平均相性優先", "Utamakan rata-rata kecocokan"],
+  exactThrough: ["Use exact search through this many students", "厳密探索を使う上限人数", "Jumlah maksimum mahasiswa untuk pencarian eksak"],
+  exactThroughHelp: ["Default: {0}. Above this limit, Yukari uses heuristic search. Enter 0 to always use heuristic search. Maximum: {1}.", "既定値は{0}人です。指定人数を超えると発見的探索になります。0なら常に発見的探索です。設定上限は{1}人です。", "Bawaan: {0}. Di atas batas ini, Yukari memakai pencarian heuristik. Masukkan 0 untuk selalu memakai heuristik. Maksimum: {1}."],
+  exactThroughInvalid: ["Enter a whole number from 0 to {0} for the exact search limit.", "厳密探索の上限を0〜{0}の整数で指定してください。", "Masukkan bilangan bulat dari 0 hingga {0} sebagai batas pencarian eksak."],
+  seconds: ["Search time (seconds)", "探索時間（秒）", "Waktu pencarian (detik)"],
+  candidates: ["Maximum candidates", "候補数の上限", "Jumlah maksimum kandidat"],
+  candidateLimitHelp: ["The time limit controls the search. This setting caps how many distinct assignments are kept.", "探索の長さは探索時間で決まり、候補数の上限で異なる班分けを何件まで残すかを指定します。", "Batas waktu mengatur lama pencarian. Pengaturan ini membatasi jumlah pembagian berbeda yang disimpan."],
+  exact: ["Exact search", "厳密探索", "Pencarian eksak"],
+  heuristic: ["Heuristic search", "発見的探索", "Pencarian heuristik"],
+  run: ["Run optimization", "最適化を開始", "Jalankan optimisasi"],
+  stop: ["Stop search", "探索を中断", "Hentikan pencarian"],
+  searching: ["Searching for team assignments…", "班分けを探索中…", "Sedang mencari pembagian tim…"],
+  searchingFound: ["Searching… {0} feasible candidates so far", "探索中… 現在の候補数 {0}件", "Mencari… ditemukan {0} kandidat layak"],
+  stopping: ["Stopping search…", "探索を中断中…", "Sedang menghentikan pencarian…"],
+  interrupted: ["Search stopped. Showing the candidates found.", "探索を中断しました。見つかった候補を表示します。", "Pencarian dihentikan. Kandidat yang ditemukan ditampilkan."],
+  elapsed: ["{0} seconds · {1} candidates", "{0}秒 · 候補 {1}件", "{0} detik · {1} kandidat"],
+  searchClock: ["Elapsed {0} s", "経過 {0}秒", "Waktu {0} dtk"],
+  exactElapsed: ["{0} seconds · {1} optimal assignments", "{0}秒 · 最適解 {1}件", "{0} detik · {1} pembagian optimal"],
+  exactMore: ["{0} seconds · Showing {1} optimal assignments. More optimal assignments exist.", "{0}秒 · 最適解を{1}件表示しています。ほかにも最適解があります。", "{0} detik · Menampilkan {1} pembagian optimal. Masih ada pembagian optimal lainnya."],
+  updated: ["Inputs changed. Run optimization again for updated results.", "入力が変わりました。最適化を再実行してください。", "Masukan berubah. Jalankan kembali optimisasi."],
+  result: ["Results", "結果", "Hasil"],
+  candidateRank: ["Candidate rank", "候補の順位", "Peringkat kandidat"],
+  rankTotal: ["Ranked by highest total compatibility, then highest minimum.", "相性の総和が高い順に並びます。総和が同じ場合は、最低相性が高い候補が上です。", "Kandidat diurutkan berdasarkan total kecocokan tertinggi, lalu nilai minimum tertinggi."],
+  scoreMin: ["Minimum compatibility", "最低相性", "Kecocokan minimum"],
+  scoreTotal: ["Total compatibility", "相性の総和", "Total kecocokan"],
+  scoreMean: ["Mean compatibility", "平均相性", "Rata-rata kecocokan"],
+  exportResult: ["Export results (CSV)", "結果をCSVで書き出す", "Ekspor hasil (CSV)"],
+  exportAll: ["Export all candidates (CSV)", "すべての候補をCSVで書き出す", "Ekspor semua kandidat (CSV)"],
+  exportAllHint: ["Hold Option (Mac) or Alt (Windows) to export all candidates.", "Option（Mac）またはAlt（Windows）を押しながら、すべての候補を書き出せます。", "Tahan Option (Mac) atau Alt (Windows) untuk mengekspor semua kandidat."],
+  histogram: ["Pair compatibility distribution", "ペア相性の分布", "Distribusi kecocokan pasangan"],
+  allPairs: ["All pairs", "全ペア", "Semua pasangan"],
+  teamPairs: ["Within teams", "班内のペア", "Pasangan dalam tim"],
+  score: ["Score", "相性値", "Skor"],
+  team: ["Team", "班", "Tim"],
+  members: ["Members", "メンバー", "Anggota"],
+  size: ["Size", "人数", "Ukuran"],
+  id: ["Student ID", "学生ID", "ID mahasiswa"],
+  gradeScoreLabel: ["Grade", "成績", "Nilai"],
+  badCSV: ["Check the CSV quoting and try again.", "CSVの引用符を確認してください。", "Periksa tanda kutip CSV dan coba lagi."],
+  utf8: ["Save this file as UTF-8 and load it again.", "ファイルをUTF-8で保存し、読み込み直してください。", "Simpan berkas sebagai UTF-8 dan muat ulang."],
+  questionnaireHeader: ["Expected ID, motivation, time, then one preference column per student.", "ID、motivation、time、続いて学生ごとの評価列が必要です。", "Diperlukan ID, motivation, time, lalu satu kolom preferensi per mahasiswa."],
+  questionnaireIds: ["Questionnaire row IDs and preference column IDs must match.", "回答者IDと評価列の学生IDが一致していません。", "ID baris kuesioner harus sama dengan ID kolom preferensi."],
+  ids: ["Student IDs must be nonblank and unique.", "学生IDは空欄や重複のない値にしてください。", "ID mahasiswa harus terisi dan unik."],
+  rowSize: ["Line {0} has the wrong number of columns.", "{0}行目の列数が違います。", "Jumlah kolom pada baris {0} salah."],
+  rowId: ["Line {0} has a blank or duplicate student ID.", "{0}行目の学生IDが空欄または重複しています。", "ID mahasiswa pada baris {0} kosong atau berulang."],
+  ratings: ["Line {0} contains a rating outside 1–5.", "{0}行目に1〜5の範囲外の評価があります。", "Baris {0} berisi penilaian di luar 1–5."],
+  matrixHeader: ["The top-left header must be ID.", "左上の見出しをIDにしてください。", "Judul di kiri atas harus ID."],
+  matrixIds: ["At least two nonblank, unique student IDs are required.", "空欄や重複のない学生IDを2件以上指定してください。", "Diperlukan minimal dua ID mahasiswa unik yang terisi."],
+  matrixSquare: ["The matrix must be square.", "相性行列は正方行列にしてください。", "Matriks harus berbentuk persegi."],
+  matrixOrder: ["Row IDs must exactly match column IDs in the same order.", "行と列の学生IDを同じ順序でそろえてください。", "ID baris harus sama dengan ID kolom dalam urutan yang sama."],
+  matrixInteger: ["Row {0}, column {1} must be an integer.", "{0}行{1}列の値を整数にしてください。", "Baris {0}, kolom {1} harus bilangan bulat."],
+  matrixDiagonal: ["Diagonal value for {0} must be 0.", "{0}の対角成分は0にしてください。", "Nilai diagonal untuk {0} harus 0."],
+  matrixRange: ["Compatibility for {0}–{1} must be 1–10.", "{0}と{1}の相性は1〜10にしてください。", "Kecocokan {0}–{1} harus 1–10."],
+  matrixSymmetry: ["The matrix is not symmetric at {0} and {1}.", "{0}と{1}の相性が対称になっていません。", "Matriks tidak simetris untuk {0} dan {1}."],
+  studentsMin: ["At least two students are required.", "学生数は2人以上が必要です。", "Diperlukan minimal dua mahasiswa."],
+  baselineRange: ["Choose an integer baseline from 2 to 15.", "基準人数は2〜15の整数で指定してください。", "Pilih ukuran acuan berupa bilangan bulat 2–15."],
+  teamCountRange: ["Enter a team count of at least 2.", "班数は2以上の整数で指定してください。", "Masukkan jumlah tim minimal 2."],
+  emptyTeam: ["This plan creates empty teams. Reduce the team count.", "空の班ができます。班数を減らしてください。", "Ada tim kosong. Kurangi jumlah tim."],
+  singleTeam: ["This plan creates one-person teams.", "1人だけの班ができます。", "Ada tim dengan satu anggota."],
+  sizeRange: ["Team sizes must be within the allowed range ({0}–{1}).", "班人数は許容範囲の{0}〜{1}人にしてください。", "Ukuran tim harus berada dalam rentang {0}–{1}."],
+  capacity: ["{0} teams × {1} can hold at most {2}. To fit {3} students at that size, at least {4} teams are needed.", "{0}班×{1}人では{2}人までです。{3}人をその上限で分けるには最低{4}班必要です。", "{0} tim × {1} hanya memuat {2}. Minimal {4} tim diperlukan untuk {3} mahasiswa."],
+  autoInvalid: ["No balanced automatic plan fits. Change the baseline size.", "均等な班構成を自動で作れません。基準人数を変更してください。", "Tidak ada rencana otomatis yang seimbang. Ubah ukuran acuan."],
+  adjustPlan: ["Adjust the team settings before optimizing.", "最適化の前に班の設定を変更してください。", "Sesuaikan pengaturan tim sebelum optimisasi."],
+  gradeCount: ["The number of top students must be between 0 and the number of teams.", "上位者の人数は0から班数までで指定してください。", "Jumlah mahasiswa teratas harus 0 hingga jumlah tim."],
+  gradeRow: ["Grade line {0} must have two columns.", "成績データの{0}行目は2列にしてください。", "Baris nilai {0} harus terdiri dari dua kolom."],
+  gradeScore: ["Grade line {0} must have a finite numeric score.", "成績データの{0}行目に有限の数値を指定してください。", "Baris nilai {0} harus memuat angka berhingga."],
+  missingGrades: ["Missing grades for: {0}", "成績がない学生ID：{0}", "Nilai belum tersedia untuk: {0}"],
+  regexMissing: ["Enter an ID pattern.", "学生IDの正規表現を入力してください。", "Masukkan pola ID."],
+  regexInvalid: ["This regular expression is invalid in the browser.", "この正規表現はブラウザで使用できません。", "Ekspresi reguler ini tidak valid di peramban."],
+  settingsFormat: ["Use a valid Yukari settings JSON file.", "Yukariの設定JSONを指定してください。", "Gunakan berkas JSON pengaturan Yukari yang valid."],
+  settingsMatrix: ["Reference matrices must be 5 × 5 integers; preference scores must be 1–10.", "参照行列は5×5の整数で、好き嫌いの相性は1〜10にしてください。", "Matriks acuan harus berukuran 5 × 5 dengan skor preferensi 1–10."],
+  settingsSymmetry: ["The reference matrices must be symmetric.", "参照行列は対称にしてください。", "Matriks acuan harus simetris."],
+  settingsPoints: ["Adjustments must be integers with the correct sign.", "調整値は抑制なら0以下、促進なら0以上の整数にしてください。", "Penyesuaian harus bilangan bulat dengan tanda yang sesuai."],
+  invalidPlan: ["The team plan is invalid.", "班構成が無効です。", "Rencana tim tidak valid."],
+  invalidSearch: ["Check the search settings and try again.", "探索の設定を確認してください。", "Periksa pengaturan pencarian dan coba lagi."],
+  invalidResult: ["The assignment failed validation.", "班分け結果が検証に通りませんでした。", "Pembagian tim gagal divalidasi."],
+  noExact: ["No assignment meets the current settings.", "現在の設定を満たす班分けがありません。", "Tidak ada pembagian yang memenuhi pengaturan saat ini."],
+  noFound: ["No feasible assignment was found within the search time.", "探索時間内に条件を満たす班分けが見つかりませんでした。", "Tidak ditemukan pembagian yang layak dalam batas waktu."],
+  noStopped: ["Search stopped before finding a feasible assignment.", "条件を満たす班分けが見つかる前に探索を中断しました。", "Pencarian dihentikan sebelum menemukan pembagian yang layak."],
+  workerError: ["This browser could not start the offline search worker.", "このブラウザではオフライン探索を開始できませんでした。", "Peramban ini tidak dapat memulai pencarian luring."]
+};
+function translate(locale        , key        , ...args                     )         {
+  const entry = messages[key];
+  const text = entry?.[locale === "ja" ? 1 : locale === "id" ? 2 : 0] ?? key;
+  let output = text.replace(/\{(\d+)\}/g, (part, i) => args[Number(i)] === undefined ? part : String(args[Number(i)]));
+  if (locale === "en") {
+    if (key === "breakdown" && args[1] === 1) output = output.replace("students", "student");
+    if ((key === "planTotal" || key === "planTotalStudents") && args[0] === 1) {
+      output = output.replace("1 teams", "1 team").replace("1 students", "1 student");
+    }
+    if (key === "elapsed" && args[1] === 1) output = output.replace("candidates", "candidate");
+    if (key === "exactElapsed" && args[1] === 1) output = output.replace("assignments", "assignment");
+  }
+  return output;
+}
+
+
+                                                                                             
+                                    
+
+let locale         = "en";
+const storageKey = "yukari-3-settings-v1";
+const languageKey = "yukari-3-language";
+const exactThroughKey = "yukari-3-exact-through";
+const byId =                                      (id        ) => document.getElementById(id)     ;
+const input = (id        ) => byId                  (id);
+const select = (id        ) => byId                   (id);
+const visible = (id        , show         ) => { byId(id).hidden = !show; };
+const tr = (key        , ...args                     ) => translate(locale, key, ...args);
+function item(tag        , text = "", className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+                                                
+function errorMessage(error         , fallback        )          {
+  if (error instanceof Error) {
+    try {
+      const parsed = JSON.parse(error.message);
+      if (Array.isArray(parsed) && typeof parsed[0] === "string" && Object.hasOwn(messages, parsed[0])) return parsed           ;
+    } catch { /* Non-Yukari exceptions use the caller's message. */ }
+  }
+  return [fallback];
+}
+function renderMessage(id        , message                , tone = "") {
+  const element = byId(id);
+  element.hidden = !message;
+  element.className = "message " + tone;
+  element.textContent = message ? tr(...message) : "";
+}
+function smallMessage(message         , tone = "") {
+  return item("p", tr(...message), "message " + tone);
+}
+function download(name        , value        , type        ) {
+  const url = URL.createObjectURL(new Blob([value], {type}));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = name;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+                                                                                      
+function fileControl(id        , labelKey        , accept        ,
+                     update                            , primaryAction                    ) {
+  const outer = byId(id);
+  const drop = document.createElement("label");
+  drop.className = "drop";
+  const caption = item("span");
+  caption.dataset.t = primaryAction ? "questionnaireDrop" : accept === ".json" ? "dropJson" : "drop";
+  const chooser = document.createElement("input");
+  chooser.type = "file"; chooser.accept = accept === ".json" ? ".json,application/json" : ".csv,text/csv,text/plain";
+  chooser.className = "visually-hidden";
+  const name = item("small");
+  const action = primaryAction ?? document.createElement("button");
+  drop.append(caption, chooser, name);
+  if (primaryAction) {
+    outer.append(drop);
+  } else {
+    const title = item("strong");
+    title.dataset.t = labelKey;
+    const actions = item("div", "", "file-row");
+    action.type = "button";
+    action.dataset.t = "remove";
+    actions.append(action);
+    outer.append(title, drop, actions);
+  }
+  let revision = 0, hasSelection = false;
+  function showSelection(filename        , sample = false) {
+    hasSelection = sample || Boolean(filename);
+    if (sample) name.dataset.t = "demoSource";
+    else delete name.dataset.t;
+    name.textContent = sample ? tr("demoSource") : filename;
+    if (primaryAction) {
+      const key = hasSelection ? "clearData" : "chooseFile";
+      action.dataset.t = key;
+      action.textContent = tr(key);
+    } else action.hidden = !hasSelection;
+  }
+  function clear() {
+    revision++;
+    chooser.value = "";
+    showSelection("");
+  }
+  function selectSample() {
+    clear();
+    showSelection("", true);
+  }
+  async function load(file      ) {
+    const request = ++revision;
+    showSelection(file.name);
+    try {
+      const text = new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer());
+      if (request === revision) update({text, name: file.name});
+    } catch {
+      if (request === revision) update({error: ["utf8"], name: file.name});
+    }
+  }
+  chooser.addEventListener("change", () => {
+    const file = chooser.files?.[0];
+    if (!file) return;
+    if (primaryAction) chooser.value = "";
+    void load(file);
+  });
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("drag"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+  drop.addEventListener("drop", event => {
+    event.preventDefault(); drop.classList.remove("drag");
+    const file = event.dataTransfer?.files[0]; if (file) void load(file);
+  });
+  action.addEventListener("click", () => {
+    if (primaryAction && !hasSelection) chooser.click();
+    else { clear(); update(null); }
+  });
+  showSelection("");
+  return {clear, selectSample};
+}
+
+function table(headers          , rows                       , rowHeading = false) {
+  const result = document.createElement("table");
+  const head = result.createTHead().insertRow();
+  for (const label of headers) {
+    const cell = item("th", label); cell.setAttribute("scope", "col"); head.append(cell);
+  }
+  const body = result.createTBody();
+  for (const values of rows) {
+    const row = body.insertRow();
+    values.forEach((value, index) => {
+      const cell = item(rowHeading && index === 0 ? "th" : "td", String(value));
+      if (rowHeading && index === 0) cell.setAttribute("scope", "row");
+      row.append(cell);
+    });
+  }
+  return result;
+}
+function matrixPreview(id        , data                      ) {
+  const container = byId(id), details = container.closest("details") ;
+  function refresh() {
+    container.replaceChildren();
+    const values = data();
+    if (details.open && values) {
+      container.append(table(["ID", ...values.ids], values.values.map((row, i) => [values.ids[i], ...row]), true));
+    }
+  }
+  details.addEventListener("toggle", refresh);
+  return refresh;
+}
+
+let settings = structuredClone(RESOURCES.defaults);
+let settingsMessage                 = null;
+let settingsError = false;
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) settings = validateSettings(JSON.parse(saved));
+} catch (error) {
+  settingsMessage = errorMessage(error, error instanceof SyntaxError ? "settingsFormat" : "storageUnavailable");
+  settingsError = true;
+}
+function storeSettings(note          ) {
+  settingsError = false;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(settings));
+    settingsMessage = note ?? ["saved"];
+  } catch {
+    settingsMessage = ["storageUnavailable"];
+  }
+}
+const referenceInputs                                                                                      = [];
+const pointKeys = ["grade_points", "suppression_points", "promotion_points"]         ;
+const pointInputs = new Map                                            ();
+function syncSettingsInputs() {
+  for (const {key, i, j, field} of referenceInputs) field.value = String(settings[key][i][j]);
+  for (const [key, field] of pointInputs) field.value = String(settings[key]);
+  referenceInputs.forEach(({field}) => field.removeAttribute("aria-invalid"));
+  pointInputs.forEach(field => field.removeAttribute("aria-invalid"));
+}
+function editSettings(field                  , apply                                         ) {
+  const next = structuredClone(settings);
+  try {
+    apply(next, field.valueAsNumber);
+    settings = validateSettings(next);
+    syncSettingsInputs();
+    storeSettings();
+    refresh();
+  } catch (error) {
+    field.setAttribute("aria-invalid", "true");
+    settingsMessage = errorMessage(error, "settingsFormat");
+    settingsError = true;
+    renderMessage("settings-note", settingsMessage, "error");
+  }
+}
+for (const key of ["preference", "adjustment"]         ) {
+  const title = item("h3"); title.dataset.t = key;
+  const matrix = table(["", "1", "2", "3", "4", "5"], Array.from({length: 5}, (_, i) => [i + 1, "", "", "", "", ""]), true);
+  matrix.className = "ref-table";
+  matrix.tBodies[0].querySelectorAll("tr").forEach((row, i) => {
+    for (let j = 0; j < 5; j++) {
+      const field = document.createElement("input"); field.type = "number"; field.step = "1";
+      field.setAttribute("aria-label", (i + 1) + " × " + (j + 1));
+      if (key === "preference") { field.min = "1"; field.max = "10"; }
+      field.addEventListener("change", () => editSettings(field, (next, value) => { next[key][i][j] = next[key][j][i] = value; }));
+      field.addEventListener("blur", () => { if (field.hasAttribute("aria-invalid")) syncSettingsInputs(); });
+      row.children[j + 1].append(field);
+      referenceInputs.push({key, i, j, field});
+    }
+  });
+  byId("reference-inputs").append(title, matrix);
+}
+for (const key of pointKeys) {
+  const label = item("label"), text = item("span"), field = document.createElement("input");
+  text.dataset.t = key; field.type = "number"; field.step = "1";
+  if (key === "promotion_points") field.min = "0"; else field.max = "0";
+  field.addEventListener("change", () => editSettings(field, (next, value) => { next[key] = value; }));
+  field.addEventListener("blur", () => { if (field.hasAttribute("aria-invalid")) syncSettingsInputs(); });
+  label.append(text, field); byId("points-inputs").append(label); pointInputs.set(key, field);
+}
+syncSettingsInputs();
+
+function makePlan(id        ) {
+  const wrapper = byId(id);
+  const controls = item("div", "", "plan-controls");
+  const label = (key        , field             ) => {
+    const label = item("label"), span = item("span");
+    span.dataset.t = key; label.append(span, field); return label;
+  };
+  const m = document.createElement("input"); m.type = "number"; m.min = "2"; m.max = "15"; m.step = "1";
+  const mode = document.createElement("select");
+  for (const key of ["automatic", "manual"]) {
+    const option = document.createElement("option"); option.value = key; option.dataset.t = key; mode.append(option);
+  }
+  const t = document.createElement("input"); t.type = "number"; t.min = "2"; t.step = "1"; t.value = "2";
+  const tLabel = label("teamCount", t); tLabel.hidden = true;
+  const preview = item("div", "", "plan-preview");
+  preview.setAttribute("aria-live", "polite");
+  controls.append(label("baseline", m), label("countMode", mode), tLabel); wrapper.append(controls, preview);
+  let students = -1;
+  for (const field of [m, t, mode]) field.addEventListener("input", () => {
+    tLabel.hidden = mode.value !== "manual";
+    if (!t.value && field === mode) t.value = "2";
+    refresh();
+  });
+  return {
+    compute(n        ) {
+      if (students !== n) { students = n; m.value = n < 16 ? "3" : "4"; }
+      const plan = teamPlan(n, m.valueAsNumber, mode.value === "manual" ? t.valueAsNumber : null);
+      renderPlan(preview, plan, n);
+      return plan;
+    }
+  };
+}
+function renderPlan(host             , plan      , n        ) {
+  host.replaceChildren();
+  if (plan.counts.length) host.append(
+    item("strong", plan.counts.map(([size, count]) => tr("breakdown", count, size)).join(" · ")),
+    item("div", tr("planTotal", plan.teams, n))
+  );
+  if (plan.above) host.append(smallMessage(["autoAbove"]));
+  for (const [key, ...args] of plan.issues) host.append(smallMessage([key, ...args], "warning"));
+  if (plan.issues.length) host.append(item("p", tr("adjustPlan")));
+}
+const prepareControls = makePlan("prepare-plan");
+const optimizeControls = makePlan("optimizer-plan");
+
+let questionnaire                       = null;
+let questionnaireError                 = null, fileGrades            = null;
+let uploadedMatrix                 = null, uploadedMatrixError                 = null;
+let prepared                 = null, planPrepared              = null, activeData                 = null;
+let activeSearch                = null;
+let runKey = "";
+let topCountEdited = false;
+                                                                                                                                      
+                                                                                                                                                                                      
+let job             = null, output                      = null;
+let searchMessage                 = null, searchTone = "";
+let offerRelaxRetry = false;
+let exportModifier = false;
+const prepareTable = matrixPreview("prepared-table", () => prepared);
+const optimizeTable = matrixPreview("optimizer-table", () => activeData);
+
+function setQuestionnaire(state           , demo = false) {
+  questionnaire = null; questionnaireError = null; fileGrades = null; topCountEdited = false;
+  gradePicker.clear();
+  byId                     ("grades-paste").value = demo ? RESOURCES.demoGrades : "";
+  if (state && "error" in state) questionnaireError = state.error;
+  else if (state) {
+    try { questionnaire = readQuestionnaire(state.text); }
+    catch (error) { questionnaireError = errorMessage(error, "badCSV"); }
+  }
+  refresh();
+}
+const questionnairePicker = fileControl("questionnaire-file", "questionnaire", ".csv", setQuestionnaire,
+  byId                   ("questionnaire-action"));
+const gradePicker = fileControl("grade-file", "gradesCSV", ".csv", state => { fileGrades = state; refresh(); });
+fileControl("matrix-file", "matrixCSV", ".csv", state => {
+  uploadedMatrix = null; uploadedMatrixError = null;
+  if (state && "error" in state) uploadedMatrixError = state.error;
+  else if (state) {
+    try { uploadedMatrix = readMatrix(state.text); }
+    catch (error) { uploadedMatrixError = errorMessage(error, "badCSV"); }
+  }
+  refresh();
+});
+const settingsPicker = fileControl("settings-file", "importSettings", ".json", state => {
+  if (!state) return;
+  try {
+    if ("error" in state) { settingsMessage = state.error; settingsError = true; }
+    else {
+      settings = validateSettings(JSON.parse(state.text)); syncSettingsInputs();
+      storeSettings(["settingsLoaded"]); settingsPicker.clear();
+    }
+  } catch (error) {
+    settingsMessage = errorMessage(error, "settingsFormat"); settingsError = true;
+  }
+  refresh();
+});
+
+function renderPrepare() {
+  renderMessage("questionnaire-note", questionnaireError ?? (questionnaire ? ["planTotalStudents", questionnaire.ids.length] : null),
+    questionnaireError ? "error" : "");
+  visible("prepare-plan-card", Boolean(questionnaire));
+  visible("prepare-data-card", Boolean(questionnaire));
+  renderMessage("settings-note", settingsMessage, settingsError ? "error" : "");
+  prepared = null; planPrepared = null;
+  if (questionnaire) {
+    planPrepared = prepareControls.compute(questionnaire.ids.length);
+    const gradeOn = input("grade-enabled").checked;
+    visible("grade-fields", gradeOn);
+    const count = input("top-count");
+    count.max = String(planPrepared.teams);
+    if (!topCountEdited && planPrepared.sizes.length) count.value = String(Math.min(2, planPrepared.teams));
+    const k = count.valueAsNumber;
+    visible("grade-inputs", k > 1);
+    byId                     ("grades-paste").disabled = fileGrades !== null;
+    const gradeDetails = byId("grade-details"); gradeDetails.replaceChildren();
+    const adjustments               = [];
+    let valid = true;
+    if (gradeOn) {
+      if (k > 1 && k * 5 > questionnaire.ids.length) gradeDetails.append(smallMessage(["gradeWarn"], "warning"));
+      try {
+        if (k > 1 && planPrepared.issues.length) fail("adjustPlan");
+        const pasted = byId                     ("grades-paste").value;
+        if (k > 1 && fileGrades && "error" in fileGrades) throw new Error(JSON.stringify(fileGrades.error));
+        const text = fileGrades && "text" in fileGrades ? fileGrades.text : pasted;
+        const {ranked, tie} = rankGrades(text, questionnaire.ids, k, planPrepared.teams);
+        if (tie) gradeDetails.append(smallMessage(["rankTie"], "warning"));
+        if (ranked.length) {
+          gradeDetails.append(table([tr("id"), tr("gradeScoreLabel")], ranked, true));
+          adjustments.push({ids: new Set(ranked.map(([id]) => id)), points: settings.grade_points});
+        }
+      } catch (error) { valid = false; gradeDetails.append(smallMessage(errorMessage(error, "badCSV"), "error")); }
+    }
+    for (const [kind, points] of [["suppress", settings.suppression_points], ["promote", settings.promotion_points]]         ) {
+      const on = input(kind + "-enabled").checked, details = byId(kind + "-details");
+      visible(kind + "-fields", on); details.replaceChildren();
+      if (!on) continue;
+      try {
+        const matching = matchingIds(questionnaire.ids, input(kind + "-pattern").value);
+        const summary = item("p", tr("matches", matching.length));
+        if (matching.length) {
+          summary.append(item("small", " · " + matching.slice(0, 10).join(", ") + (matching.length > 10 ? " …" : "")));
+        }
+        details.append(summary);
+        adjustments.push({ids: new Set(matching), points});
+      } catch (error) { valid = false; details.append(smallMessage(errorMessage(error, "regexInvalid"), "error")); }
+    }
+    if (valid) prepared = buildMatrix(questionnaire, settings, adjustments);
+  }
+  visible("prepared-output", Boolean(prepared));
+  byId                   ("continue").disabled = !prepared || !planPrepared?.sizes.length;
+  if (!byId("prepare").hidden) prepareTable();
+}
+
+function readSearch(data         , plan             )                {
+  if (!plan?.sizes.length) return null;
+  const mode = select("objective").value        ;
+  const search         = {values: data.values, sizes: plan.sizes, mode,
+    threshold: input("threshold").valueAsNumber, exactThrough: mode === "RELAX" ? undefined : input("exact-through").valueAsNumber,
+    seconds: input("seconds").valueAsNumber,
+    limit: input("limit").valueAsNumber};
+  try { checkSearch(search); return search; } catch { return null; }
+}
+
+function renderOptimize() {
+  const usingPrepared = select("source").value === "prepared";
+  activeData = usingPrepared ? prepared : uploadedMatrix;
+  activeSearch = null;
+  visible("matrix-upload", !usingPrepared);
+  const noPrepared = usingPrepared && (!prepared || !planPrepared?.sizes.length);
+  const displayData = Boolean(activeData) && !noPrepared;
+  renderMessage("matrix-note", noPrepared ? ["noPrepared"] : usingPrepared ? null : uploadedMatrixError,
+    !usingPrepared && uploadedMatrixError ? "error" : "");
+  visible("optimizer-plan-card", displayData);
+  visible("search-card", displayData);
+  visible("optimizer-plan", !usingPrepared);
+  visible("prepared-plan-summary", usingPrepared);
+  let calculationKey = "";
+  let invalidOptions                 = null;
+  if (activeData && displayData) {
+    const plan = usingPrepared ? planPrepared : optimizeControls.compute(activeData.ids.length);
+    if (usingPrepared && plan) renderPlan(byId("prepared-plan-summary"), plan, activeData.ids.length);
+    const exactThrough = input("exact-through").valueAsNumber;
+    const relaxed = select("objective").value === "RELAX";
+    const validCutoff = relaxed || validExactThrough(exactThrough);
+    const heuristic = relaxed || (validCutoff && activeData.ids.length > exactThrough);
+    visible("exact-through-field", !relaxed);
+    visible("exact-through-help", !relaxed);
+    visible("heuristic-fields", heuristic);
+    visible("candidate-limit-help", heuristic);
+    visible("threshold-field", relaxed);
+    visible("method", validCutoff);
+    byId("method").textContent = tr(relaxed ? "relaxMethod" : heuristic ? "heuristic" : "exact");
+    byId("exact-through-help").textContent = tr("exactThroughHelp", DEFAULT_EXACT_THROUGH, MAX_EXACT_STUDENTS);
+    activeSearch = readSearch(activeData, plan);
+    if (!validCutoff) invalidOptions = ["exactThroughInvalid", MAX_EXACT_STUDENTS];
+    else if (plan?.sizes.length && !activeSearch) invalidOptions = ["invalidSearch"];
+    if (activeSearch) calculationKey = JSON.stringify([activeData.ids, activeSearch]);
+  }
+  if (runKey !== calculationKey && (runKey || job || output)) {
+    const wasRunning = Boolean(job);
+    if (job) dispose(job);
+    if (wasRunning || output || searchMessage) { searchMessage = ["updated"]; searchTone = ""; }
+    output = null;
+    offerRelaxRetry = false;
+  }
+  runKey = calculationKey;
+  const action = byId                   ("run");
+  action.textContent = tr(job ? "stop" : "run");
+  action.disabled = job ? job.stopping : !activeSearch;
+  renderSearchClock();
+  if (!byId("optimize").hidden) optimizeTable();
+  renderMessage("search-note", invalidOptions ?? searchMessage, invalidOptions ? "warning" : searchTone);
+  visible("relax-retry", offerRelaxRetry && !job && !invalidOptions && activeSearch?.mode === "RELAX");
+}
+
+function histogram(data         , groups        ) {
+  const labels = [tr("allPairs"), tr("teamPairs")];
+  const all = Array        (11).fill(0), assigned = Array        (11).fill(0);
+  for (let i = 0; i < data.values.length; i++) for (let j = i + 1; j < data.values.length; j++) all[data.values[i][j]]++;
+  for (const group of groups) eachPair(group, (a, b) => assigned[data.values[a][b]]++);
+  const totalAll = all.reduce((a, b) => a + b, 0), totalAssigned = assigned.reduce((a, b) => a + b, 0);
+  const max = Math.max(...all.map(value => value / totalAll), ...assigned.map(value => value / totalAssigned));
+  const host = byId("histogram");
+  const legend = item("div", "", "chart-legend"), plot = item("div", "", "chart");
+  labels.forEach((label, i) => legend.append(item("span", label, "legend-key" + (i ? " within" : ""))));
+  for (let score = 1; score <= 10; score++) {
+    const bin = item("div", "", "chart-bin"), bars = item("div", "", "chart-bars");
+    [all[score] / totalAll, assigned[score] / totalAssigned].forEach((fraction, i) => {
+      const bar = document.createElement("progress");
+      bar.max = max; bar.value = fraction; bar.className = i ? "within" : "";
+      const label = labels[i] + " · " + score + " · " + (fraction * 100).toFixed(1) + "%";
+      bar.setAttribute("aria-label", label); bar.title = label; bars.append(bar);
+    });
+    bin.append(bars, item("span", String(score))); plot.append(bin);
+  }
+  const details = item("details");
+  details.append(item("summary", tr("score") + " · " + labels.join(" / ")),
+    table([tr("score"), ...labels], Array.from({length: 10}, (_, i) => [i + 1,
+      all[i + 1] + " (" + (100 * all[i + 1] / totalAll).toFixed(1) + "%)",
+      assigned[i + 1] + " (" + (100 * assigned[i + 1] / totalAssigned).toFixed(1) + "%)"]), true));
+  host.replaceChildren(item("h3", tr("histogram")), legend, plot, details);
+}
+
+function renderExportAction() {
+  const hasAlternatives = (output?.candidates.length ?? 0) > 1;
+  visible("export-hint", hasAlternatives);
+  const button = byId("export-result");
+  button.textContent = tr(hasAlternatives && exportModifier ? "exportAll" : "exportResult");
+  if (hasAlternatives) button.setAttribute("aria-describedby", "export-hint");
+  else button.removeAttribute("aria-describedby");
+}
+
+function renderResults() {
+  visible("results", Boolean(output));
+  renderExportAction();
+  if (!output) return;
+  const selector = select("candidate"), selected = Math.min(Number(selector.value), output.candidates.length - 1) || 0;
+  selector.replaceChildren();
+  output.candidates.forEach((groups, i) => {
+    const score = scoreGroups(output .data.values, groups);
+    const option = item("option", String(i + 1) + " · " + tr("scoreMin") + " " + score.minimum + " · " + tr("scoreTotal") + " " + score.total)                     ;
+    option.value = String(i); selector.append(option);
+  });
+  selector.value = String(selected);
+  visible("candidate-field", output.candidates.length > 1);
+  visible("candidate-order", output.candidates.length > 1);
+  byId("candidate-order").textContent = tr("rankTotal");
+  const groups = output.candidates[selected], score = scoreGroups(output.data.values, groups);
+  const metrics                              = [["scoreMin", score.minimum], ["scoreTotal", score.total], ["scoreMean", formattedMean(score)]];
+  const relaxation = output.relaxation;
+  if (relaxation?.adopted !== undefined) metrics.unshift(["adoptedFloor", relaxation.adopted]);
+  renderMessage("relax-note", relaxation?.adopted !== undefined && relaxation.adopted < relaxation.upper
+    ? ["relaxLowered", relaxation.upper] : null);
+  byId("scores").replaceChildren(...metrics.map(([key, value]) => {
+    const element = item("span", tr(String(key))); element.append(item("strong", String(value))); return element;
+  }));
+  byId("results-table").replaceChildren(table([tr("team"), tr("size"), tr("members"), tr("scoreMin"), tr("scoreTotal")],
+    groups.map((group, i) => {
+      const score = scoreGroups(output .data.values, [group]);
+      return [i + 1, group.length, group.map(id => output .data.ids[id]).join("; "), score.minimum, score.total];
+    }), true));
+  histogram(output.data, groups);
+}
+function renderSearchClock() {
+  const clock = byId("search-clock");
+  clock.hidden = !job;
+  if (job) {
+    const elapsed = Math.floor((performance.now() - job.started) / 100) / 10;
+    const label = tr("searchClock", elapsed.toFixed(1));
+    if (clock.textContent !== label) clock.textContent = label;
+  }
+}
+
+function dispose(current     ) {
+  current.worker.terminate(); URL.revokeObjectURL(current.url);
+  clearInterval(current.clock);
+  if (current.timer !== undefined) clearTimeout(current.timer);
+  if (job === current) job = null;
+}
+function finish(current     , candidates          , interrupted         , seconds        , hasMore = false,
+                relaxation             ) {
+  if (job !== current) return;
+  dispose(current);
+  offerRelaxRetry = !interrupted && !candidates.length &&
+    (relaxation?.status === "impossible" || relaxation?.status === "timeout");
+  if (!candidates.length) {
+    searchTone = "warning";
+    searchMessage = [interrupted ? "noStopped" : relaxation?.status === "impossible" ? "relaxImpossible" : "noFound"];
+  } else {
+    const ordered = rankCandidates(current.data.values, candidates);
+    output = {data: current.data, candidates: ordered, mode: current.search.mode, seconds, interrupted, relaxation};
+    select("candidate").value = "";
+    searchTone = "";
+    searchMessage = interrupted ? ["interrupted"] :
+      [hasMore ? "exactMore" : usesHeuristic(current.search) ? "elapsed" : "exactElapsed", seconds.toFixed(2), candidates.length];
+  }
+  renderOptimize(); renderResults();
+}
+
+function begin() {
+  if (!activeSearch || !activeData || job) return;
+  const data = activeData, search = activeSearch;
+  output = null;
+  offerRelaxRetry = false;
+  const url = URL.createObjectURL(new Blob([WORKER_SOURCE], {type: "application/javascript"}));
+  try {
+    const worker = new Worker(url);
+    const current      = {worker, url, data, search, started: performance.now(), latest: [], stopping: false,
+      clock: window.setInterval(renderSearchClock, 100)};
+    job = current;
+    searchMessage = ["searching"]; searchTone = "";
+    worker.onmessage = event => {
+      if (job !== current) return;
+      const message = event.data;
+      if (message.type === "progress") {
+        current.latest = message.candidates;
+        current.relaxation = message.relaxation;
+        if (!current.stopping) {
+          const targets = current.relaxation?.attempted;
+          searchMessage = targets?.length && !current.latest.length
+            ? ["relaxTrying", targets[targets.length - 1]] : ["searchingFound", current.latest.length];
+        }
+        renderMessage("search-note", searchMessage);
+      } else if (message.type === "result") finish(current, message.candidates, message.interrupted, message.seconds, message.hasMore, message.relaxation);
+      else {
+        dispose(current); searchMessage = errorMessage(new Error(message.error), "workerError");
+        searchTone = "error"; renderOptimize();
+      }
+    };
+    worker.onerror = event => {
+      event.preventDefault();
+      if (job !== current) return;
+      dispose(current); searchMessage = ["workerError"]; searchTone = "error"; renderOptimize();
+    };
+    worker.postMessage({type: "search", search});
+  } catch {
+    if (job?.url === url) dispose(job); else URL.revokeObjectURL(url);
+    searchMessage = ["workerError"]; searchTone = "error";
+  }
+  renderOptimize(); renderResults();
+}
+
+function stop() {
+  const current = job;
+  if (!current || current.stopping) return;
+  if (!usesHeuristic(current.search)) {
+    finish(current, [], true, (performance.now() - current.started) / 1000);
+    return;
+  }
+  current.stopping = true;
+  searchMessage = ["stopping"]; searchTone = "";
+  current.worker.postMessage({type: "stop"});
+  current.timer = window.setTimeout(() => finish(current, current.latest, true, (performance.now() - current.started) / 1000, false, current.relaxation), 300);
+  renderOptimize();
+}
+
+function refresh() { renderPrepare(); renderOptimize(); renderResults(); }
+function changeTab(destination                        , focus = false) {
+  for (const key of ["prepare", "optimize"]) {
+    const active = key === destination, tab = byId("tab-" + key);
+    visible(key, active); tab.setAttribute("aria-selected", String(active)); tab.tabIndex = active ? 0 : -1;
+    if (active && focus) tab.focus();
+  }
+  if (destination === "prepare") prepareTable(); else optimizeTable();
+}
+
+function applyLocale(next        ) {
+  locale = next; document.documentElement.lang = next; select("language").value = next;
+  document.querySelectorAll             ("[data-t]").forEach(element => { element.textContent = tr(element.dataset.t ); });
+  refresh();
+}
+function browserLocale()         {
+  for (const value of navigator.languages ?? [navigator.language]) {
+    const lang = value.toLowerCase().split("-")[0];
+    if (lang === "ja" || lang === "id" || lang === "en") return lang;
+    if (lang === "in") return "id";
+  }
+  return "en";
+}
+
+const exactThroughField = input("exact-through");
+exactThroughField.max = String(MAX_EXACT_STUDENTS);
+exactThroughField.value = String(DEFAULT_EXACT_THROUGH);
+try {
+  const saved = localStorage.getItem(exactThroughKey);
+  if (saved !== null && /^\d+$/.test(saved) && validExactThrough(Number(saved))) exactThroughField.value = saved;
+} catch { /* The session can still use a custom limit. */ }
+exactThroughField.addEventListener("input", refresh);
+exactThroughField.addEventListener("change", () => {
+  const value = exactThroughField.valueAsNumber;
+  if (!validExactThrough(value)) return;
+  try { localStorage.setItem(exactThroughKey, String(value)); } catch { /* Session only. */ }
+  refresh();
+});
+
+let initialLocale = browserLocale();
+try {
+  const saved = localStorage.getItem(languageKey);
+  if (saved === "en" || saved === "ja" || saved === "id") initialLocale = saved;
+} catch { /* The session can still switch languages. */ }
+select("language").addEventListener("change", event => {
+  const lang = (event.target                     ).value          ;
+  try { localStorage.setItem(languageKey, lang); } catch { /* Session only. */ }
+  applyLocale(lang);
+});
+for (const key of ["prepare", "optimize"]         ) byId("tab-" + key).addEventListener("click", () => changeTab(key));
+document.querySelector(".tabs") .addEventListener("keydown", event => {
+  const key = (event                 ).key;
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+  event.preventDefault();
+  const destination = key === "Home" ? "prepare" : key === "End" ? "optimize" : byId("prepare").hidden ? "prepare" : "optimize";
+  changeTab(destination, true);
+});
+byId("continue").addEventListener("click", () => {
+  select("source").value = "prepared"; refresh(); changeTab("optimize", true);
+});
+byId("demo").addEventListener("click", () => {
+  questionnairePicker.selectSample();
+  setQuestionnaire({text: RESOURCES.demoQuestionnaire, name: ""}, true);
+});
+byId("reset-settings").addEventListener("click", () => {
+  settings = structuredClone(RESOURCES.defaults); syncSettingsInputs(); storeSettings(); refresh();
+});
+byId("export-settings").addEventListener("click", () => {
+  download("yukari_settings.json", JSON.stringify(settings, null, 2) + "\n", "application/json");
+});
+byId("download-matrix").addEventListener("click", () => {
+  if (prepared) download("yukari_compatibility.csv", matrixCSV(prepared), "text/csv;charset=utf-8");
+});
+input("top-count").addEventListener("input", () => { topCountEdited = true; refresh(); });
+for (const id of ["grade-enabled", "grades-paste", "suppress-enabled", "suppress-pattern",
+  "promote-enabled", "promote-pattern", "source", "objective", "threshold", "seconds", "limit"]) {
+  byId(id).addEventListener("input", refresh);
+}
+byId("run").addEventListener("click", () => { if (job) stop(); else begin(); });
+select("candidate").addEventListener("change", renderResults);
+for (const [id, mode] of [["retry-maximin", "MAXIMIN"], ["retry-sum", "SUM"]]) {
+  byId(id).addEventListener("click", () => {
+    if (!offerRelaxRetry || job || activeSearch?.mode !== "RELAX") return;
+    select("objective").value = mode;
+    refresh();
+    begin();
+  });
+}
+
+function setExportModifier(pressed         ) {
+  if (exportModifier === pressed) return;
+  exportModifier = pressed;
+  renderExportAction();
+}
+window.addEventListener("keydown", event => setExportModifier(event.altKey && !event.getModifierState("AltGraph")));
+window.addEventListener("keyup", event => setExportModifier(event.altKey && !event.getModifierState("AltGraph")));
+window.addEventListener("blur", () => setExportModifier(false));
+byId("export-result").addEventListener("click", event => {
+  if (!output) return;
+  const all = output.candidates.length > 1 && (exportModifier || (event.altKey && !event.getModifierState("AltGraph")));
+  const candidates = all ? output.candidates : [output.candidates[Number(select("candidate").value)]];
+  const name = all ? "yukari_team_candidates.csv" : "yukari_team_assignment.csv";
+  download(name, resultCSV(output.data, candidates, output.mode, all), "text/csv;charset=utf-8");
+});
+changeTab("prepare");
+applyLocale(initialLocale);
+
+</script>
+</html>
+

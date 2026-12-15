@@ -1,0 +1,19 @@
+{
+  "name": "yukari-quality",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit --strict --target ES2022 --lib ES2022,DOM src/core/data.ts src/core/solver.ts src/ui/i18n.ts src/ui/app.ts && tsc --noEmit --strict --target ES2022 --lib ES2022,WebWorker src/core/data.ts src/core/solver.ts src/core/relax.ts src/core/worker.ts",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "test:performance": "node tests/performance.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "typescript": "5.8.3"
+  }
+}

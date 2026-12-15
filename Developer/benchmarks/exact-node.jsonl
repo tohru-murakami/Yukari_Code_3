@@ -1,0 +1,10 @@
+{"n":16,"plan":[[4,4]],"seconds":0.09563374999999999,"score":{"minimum":1,"total":149,"pairs":24},"peakMiB":83.28125}
+{"n":17,"plan":[[3,3],[4,2]],"seconds":0.261087583,"score":{"minimum":2,"total":144,"pairs":21},"peakMiB":84.921875}
+{"n":18,"plan":[[3,2],[4,3]],"seconds":0.593739875,"score":{"minimum":2,"total":159,"pairs":24},"peakMiB":83.859375}
+{"n":19,"plan":[[3,1],[4,4]],"seconds":1.079862292,"score":{"minimum":2,"total":172,"pairs":27},"peakMiB":87.90625}
+{"n":20,"plan":[[4,5]],"seconds":1.8117509580000002,"score":{"minimum":2,"total":172,"pairs":30},"peakMiB":89.15625}
+{"n":21,"plan":[[3,3],[4,3]],"seconds":6.065410083000001,"score":{"minimum":3,"total":170,"pairs":27},"peakMiB":149.234375}
+{"n":22,"plan":[[3,2],[4,4]],"seconds":12.395984292000001,"score":{"minimum":2,"total":198,"pairs":30},"peakMiB":234.6875}
+{"n":23,"plan":[[3,1],[4,5]],"seconds":22.588605375000004,"score":{"minimum":2,"total":217,"pairs":33},"peakMiB":295.421875}
+{"n":24,"plan":[[4,6]],"seconds":36.079801415999995,"score":{"minimum":2,"total":229,"pairs":36},"peakMiB":311.265625}
+{"n":25,"plan":[[3,3],[4,4]],"seconds":131.827046542,"score":{"minimum":3,"total":227,"pairs":33},"peakMiB":1256.46875}
