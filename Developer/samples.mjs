@@ -8,6 +8,28 @@ const settings=JSON.parse(read('src/core/default_settings.json'));
 const csv=rows=>rows.map(r=>r.join(',')).join('\n')+'\n';
 const distributed=[10,15,30,120];
 const sizesFor=n=>core.teamPlan(n,n<16?3:4,null).sizes;
+// Time is ordinal. Check both Pearson and Spearman (midranks for ties).
+function midranks(xs){
+  return xs.map(x=>xs.reduce((sum,y)=>sum+(y<x?1:y===x ? 0.5 : 0),0));
+}
+function centered(xs){
+  const mean=xs.reduce((a,b)=>a+b,0)/xs.length;
+  const scale=Math.hypot(...xs.map(x=>x-mean));
+  return xs.map(x=>(x-mean)/scale);
+}
+function assignGrades(time,scores,shuffle){
+  const x=centered(time), ranks=centered(midranks(time));
+  const y=centered(scores), order=centered(midranks(scores));
+  const indices=scores.map((_,i)=>i);
+  for(let trial=0;trial<10000;trial++){
+    shuffle(indices);
+    const r=indices.reduce((s,j,i)=>s+x[i]*y[j],0);
+    const rho=indices.reduce((s,j,i)=>s+ranks[i]*order[j],0);
+    if(r>=.20 && r<=.30 && rho>=.20 && rho<=.30)
+      return indices.map(j=>scores[j]);
+  }
+  throw new Error('No suitable grade permutation for '+scores.length+' students');
+}
 function generate(n,seed){
   const rng=core.seededRandom(seed);
   const pick=a=>a[Math.floor(rng()*a.length)];
@@ -49,8 +71,7 @@ function generate(n,seed){
     if(rng()<.5)[a,b]=[b,a];
     prefs[i][j]=a; prefs[j][i]=b;
   }
-  const grades=csv([['Student ID','Score'],...ids.map(id=>[id,Math.round(45+26*(rng()+rng()))])]);
-  // Keep grades independent of the response styles and friendship clusters.
+  const scores=ids.map(()=>Math.round(45+26*(rng()+rng())));
   const count=Math.round(n/5);
   const people=shuffle(order.slice(1));
   const strict=people.slice(0,count);
@@ -99,6 +120,8 @@ function generate(n,seed){
   }
   reshape(0,[.01,.05,.15,.60]);
   reshape(1,[.02,.12,.54,.92]);
+  const assigned=assignGrades(profiles.map(row=>row[1]),scores,shuffle);
+  const grades=csv([['Student ID','Score'],...ids.map((id,i)=>[id,assigned[i]])]);
   const questionnaire=csv([['Questionnaire Data'],['ID','motivation','time',...ids],...ids.map((id,i)=>[id,...profiles[i],...prefs[i]])]);
   const data=core.buildMatrix(core.readQuestionnaire(questionnaire),settings,[]);
   return {questionnaire,grades,data};

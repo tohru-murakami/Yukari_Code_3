@@ -59,6 +59,8 @@ Run `node samples.mjs` from Developer to compare the all-pair distribution with 
 
 Motivation scores are concentrated at 4–5 (about 85%) and available time at 3–4 (about 80%). Each cohort uses rounded cumulative counts.
 
+Scores are permuted without changing their distribution to model a weak positive association with available time. Both Pearson and Spearman correlations are between 0.20 and 0.30 by design. These simulated associations are not empirical evidence.
+
 About one in five respondents leaves most neutral peer ratings blank (read as 3). Some respondents tend toward 1–2 and others toward 4–5. Several groups of two or three consecutive IDs rate one another 4–5. These patterns are synthetic.
 
 The examples use shuffled study circles and one student whose best compatibility is 6. They illustrate what optimization can do under favorable conditions. They do not estimate performance on real classes. The frozen matrices in benchmarks/fixtures retain the inputs used for older timing and regression checks.

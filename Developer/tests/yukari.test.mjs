@@ -59,6 +59,25 @@ test("synthetic response styles and adjacent friendships survive CSV import", ()
   }
 });
 
+test("synthetic grades have a weak positive correlation with time", () => {
+  const rank = xs => xs.map(x => xs.filter(y => y < x).length + xs.filter(y => y === x).length / 2);
+  const center = xs => {
+    const mean = xs.reduce((a,b) => a+b, 0) / xs.length;
+    return xs.map(x => x-mean);
+  };
+  for (const n of counts) {
+    const readRows = key => core.parseCSV(read("../Sample Data/Questionnaire and Grades/" + key + "_" + n + ".csv"));
+    const scores = new Map(readRows("grades").slice(1).map(([id,v]) => [id, Number(v)]));
+    const rows = readRows("questionnaire").slice(2).filter(row => row.length > 1);
+    const time = rows.map(row => Number(row[2])), grades = rows.map(row => scores.get(row[0]));
+    for (const [a,b] of [[time,grades],[rank(time),rank(grades)]]) {
+      const x = center(a), y = center(b);
+      const r = x.reduce((s,v,i) => s+v*y[i],0)/(Math.hypot(...x)*Math.hypot(...y));
+      assert.ok(r >= .20 && r <= .30, n+" students: "+r);
+    }
+  }
+});
+
 test("the bundled demo can export a valid compatibility matrix", () => {
   const questionnaire = core.readQuestionnaire(sample("Questionnaire and Grades/questionnaire_10.csv"));
   assert.equal(questionnaire.ids.length, 10);
