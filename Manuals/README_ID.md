@@ -1,0 +1,34 @@
+# Yukari 3
+
+[日本語](../README.md) · [English](README_EN.md) · [Bahasa Indonesia](README_ID.md)
+
+Yukari membantu pengajar membentuk tim untuk praktikum dan kegiatan belajar kelompok. Yukari menghitung skor kecocokan setiap pasangan mahasiswa pada skala 1–10 berdasarkan preferensi untuk bekerja bersama, motivasi, dan waktu yang dapat mereka luangkan. Pengajar menentukan ukuran tim. Yukari mencari susunan tim berdasarkan skor pasangan dalam tim.
+
+## Coba dengan sepuluh mahasiswa
+
+1. Di GitHub, pilih **Code → Download ZIP**, lalu ekstrak arsipnya. Jika sudah menerima berkas ZIP distribusi, langsung ekstrak berkas tersebut.
+2. Buka **Yukari.html** dari folder hasil ekstraksi di peramban komputer. Tidak perlu memasang aplikasi.
+3. Pilih **Siapkan Data → Gunakan contoh uji → Lanjut ke Pembagian Tim → Jalankan optimisasi**.
+4. Perhatikan **Distribusi kecocokan pasangan**. Dari 45 kemungkinan pasangan, delapan berada dalam tim yang sama. Dengan pengaturan bawaan, kedelapan pasangan itu mendapat skor minimal 6.
+
+Data simulasi ini dirancang agar perbedaannya mudah terlihat. Hasil di kelas Anda bergantung pada jawaban mahasiswa dan ukuran tim.
+
+## Gunakan data kelas Anda
+
+Mulailah dari **Siapkan Data** jika menggunakan kuesioner atau **Pembagian Tim** jika sudah memiliki matriks kecocokan. Panduan menjelaskan cara membagi sepuluh mahasiswa menjadi tiga tim dan mengurangi kemungkinan mahasiswa dengan nilai tertinggi berada dalam satu tim.
+
+**Panduan** · [日本語](日本語.md) · [English](English.md) · [Bahasa Indonesia](<Bahasa Indonesia.md>)
+
+[Data contoh](<../Sample Data/>) mencakup kuesioner, nilai, dan matriks untuk 10, 15, 30, dan 120 mahasiswa.
+
+## Lingkungan penggunaan dan privasi
+
+Buka berkas HTML lokal di peramban komputer. Yukari dapat digunakan secara luring. Data dan hasil diproses di perangkat Anda tanpa dikirim ke luar. Jaga kerahasiaan jawaban, matriks, dan berkas hasil. Buat daftar anggota tim terpisah untuk mahasiswa.
+
+## Latar belakang, sitasi, dan lisensi
+
+Metode Yukari telah diteliti dalam pembentukan tim praktikum diseksi anatomi. Kutip artikel berikut untuk menjelaskan metode tersebut. Catat versi atau commit Yukari 3 beserta pengaturan yang digunakan.
+
+Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
+
+Yukari didistribusikan dengan lisensi MIT. Lihat `Developer/LICENSE` di repositori atau `LICENSE` dalam paket distribusi.

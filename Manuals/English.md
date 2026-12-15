@@ -1,66 +1,183 @@
 # Yukari 3 User Manual
 
-Yukari runs entirely in your browser. Open [Yukari.html](../Yukari.html) from the distribution folder. The current distribution opens as a local HTML file.
+[日本語](日本語.md) · [English](English.md) · [Bahasa Indonesia](<Bahasa Indonesia.md>)
 
-## Open Yukari and try the sample
+## 1. What Yukari does
 
-1. Open **Yukari.html** from the distribution folder in a web browser.
-2. Select **Prepare Data → Use demo sample** and check the team sizes.
-3. Select **Continue to Team Assignment → Run optimization**. You can view the teams and compatibility distributions and export the results as CSV.
+Suppose you need to divide ten students into three teams. You may be unable to accommodate every preference. How high can you raise the lowest compatibility score among the pairs assigned to the same team? This is the question behind Yukari’s default approach, MAXIMIN.
 
-For your own class, drop a UTF-8 questionnaire CSV into the upload area, or select the area or **Choose file** to load it. Select **Clear data** to clear the loaded questionnaire. You can also load a grades CSV or paste IDs and scores from a spreadsheet. If you already have a compatibility matrix, start under **Team Assignment → Upload CSV files**. The app processes input files and results inside the browser without sending them elsewhere.
+Compatibility is a score from 1 to 10 derived from two students’ responses. Use it to compare assignments. Avoid drawing conclusions about individual ability or learning outcomes from this score alone. Review the proposed teams against your teaching requirements before making the final decision.
 
-**Testing note.** We used GitHub Actions virtual environments to verify opening the HTML file, assigning teams, and importing and exporting CSV files offline in Chromium, Firefox, and WebKit on macOS, Windows, and Linux. On Windows, we also checked Google Chrome and Microsoft Edge.
+## 2. Try the ten-student example
 
-Basic operation has been reported in Safari on iPad. CSV import and export, switching candidates, and opening the file offline on iPad were outside this verification.
+1. Extract the ZIP archive and open **Yukari.html** in a desktop browser. Choose your language at the top of the page.
+2. Select **Prepare Data → Use demo sample**. For this example, leave all **Compatibility adjustments** unchecked.
+3. Under **Team configuration**, check that you have two teams of two and two teams of three.
+4. Select **Continue to Team Assignment → Run optimization**. **Exact search** is already selected.
+5. Compare the team list with **Pair compatibility distribution** under **Results**.
 
-The [sample data](<../Sample Data/>) cover classes of 10, 15, 30 and 120 students. Use the questionnaire and grades for the same class size, or start directly from a compatibility matrix.
+| Default settings | Pairs | Minimum | Mean | Pairs scoring 9 or 10 |
+|---|---:|---:|---:|---:|
+| All pairs | 45 | 1 | 5.56 | 11 |
+| Within teams | 8 | 6 | 9.00 | 7 |
 
-These synthetic examples are designed to illustrate optimization. Use the defaults without grade adjustments and compare all pairs with within-team pairs. Results in real classes may differ.
+Each two-person team contributes one pair and each three-person team contributes three, for a total of eight. “All pairs” includes every possible pairing among the ten students. It does not represent a single random assignment.
 
-## Choose a team assignment objective
+**Now try three teams.** Return to **Prepare Data**, leave **Baseline team size** at 3, select **Team count mode → Set manually**, and enter 3 teams. You get two teams of three and one of four. Run optimization again and compare the minimum and mean.
 
-| Option in the app | What it prioritizes |
-| --- | --- |
-| **MAXIMIN** | Raises the lowest pair compatibility as high as possible. If two assignments tie, it favors higher overall average compatibility. |
-| **Respect a minimum score (automatic relaxation)** | Enter the lowest compatibility you will accept as a whole number from 1 to 10. The default is 4. Yukari starts at the calculated upper bound and lowers the trial threshold one point at a time as needed. Once it finds a feasible assignment, it keeps that threshold and improves the average with the remaining time. |
-| **Prioritize average compatibility** | Prioritizes overall average compatibility. Some pairs may have low scores. |
+With three teams there are 12 within-team pairs. The minimum stays at 6 and the mean falls to 7.83. The total rises from 72 to 94 because there are more pairs, so the total alone can be misleading.
 
-With a fixed team plan, raising the total also raises the average. If exact search says “No assignment meets the current settings,” it has determined that those settings are infeasible. If heuristic search says it found no feasible assignment within the search time, the search reached its time limit. In automatic relaxation, Yukari can determine infeasibility when the calculated upper bound is below your minimum. If the minimum score prevents a result, choose **Search again with MAXIMIN** or **Search again for the best average**. The app switches objectives only when you make that choice.
+The [sample data](<../Sample Data/>) cover 10, 15, 30 and 120 students. The ten-student files match the demo. With 15 students, compare exact and heuristic searches. With 30 or 120, vary the time limit. The examples were designed to illustrate the effect of optimization. They do not estimate the improvement you can expect in a real class.
 
-The default **Use exact search through this many students** value is 20. Yukari uses exact search through the selected class size and heuristic search above it. Enter a whole number from 0 to 25. A value of 0 always uses heuristic search. Yukari saves the value in this browser when local storage is available.
+[questionnaire_10.csv](<../Sample Data/Questionnaire and Grades/questionnaire_10.csv>) · [grades_10.csv](<../Sample Data/Questionnaire and Grades/grades_10.csv>) · [compatibility_10.csv](<../Sample Data/Compatibility Matrices/compatibility_10.csv>)
 
-Automatic relaxation uses timed heuristic search for all class sizes. Heuristic search runs for 5 seconds by default. Automatic-relaxation results show the adopted threshold, actual minimum, and average compatibility. It tries different initial assignments and moves students between teams, keeping up to 10 distinct candidates by default. **Maximum candidates** sets how many results are kept. MAXIMIN prioritizes the minimum compatibility during the search. The candidate selector and the all-candidates CSV show the results in descending order of total compatibility, with higher minimum compatibility first when totals tie.
+## 3. Collect questionnaire responses
 
-Select **Export results (CSV)** to save the selected candidate. When there are multiple candidates, hold Option on Mac or Alt on Windows and select **Export all candidates (CSV)**.
+### 3.1 Suggested questions
 
-Once the search starts, the same button becomes **Stop search**, with elapsed time to its left. Use it to interrupt either method. Your input files and team plan stay loaded so you can change the settings and run again. When you stop heuristic search, Yukari displays the feasible candidates found so far. Exact search confirms optimality when it finishes. If several assignments tie for the optimum, Yukari shows up to 10 distinct assignments and indicates when more exist. Select **Candidate rank** to view another assignment. Hold Option or Alt to export all the displayed assignments.
+Adapt these examples to your course. They are not verbatim items from the published study. Tell students which course and time period to consider, how responses will be used and who can see them.
 
-Use **Export settings JSON** to transfer reference matrices and adjustment values. Set the exact-search limit separately in each browser.
+| Question | 1 | 3 | 5 |
+|---|---|---|---|
+| How actively would you like to participate in this lab? | Very little | Moderately | Very actively |
+| How much time can you devote to preparation and review during this period? | Little | A moderate amount | A great deal |
+| Would you like to work with this student? | Prefer separate teams | No preference | Strongly prefer working together |
 
-## Exact search size and benchmarks
+Use 2 and 4 for intermediate responses. Record time on a five-point scale. If you ask about hours, define the five intervals in advance. Ask the last question about each classmate, excluding the respondent.
 
-Exact search records subsets of students still to be assigned. With `N` students, there are `2^N` possible subsets, or about 1.05 million at 20 students and 33.55 million at 25. The solver also considers the remaining team sizes and compares candidate teams. Runtime varies with the team plan, compatibility scores, and the minimum score threshold.
+### 3.2 Collect and protect the data
 
-These development measurements used an Apple Silicon Mac, using the first 10–25 students from the same 120-student sample matrix. The settings were baseline size 4, automatic team count, and MAXIMIN. Heuristic search was repeated with a second random seed for 19–25 students. Its column shows when the search first matched both the exact solution’s minimum and total score within the 5-second run. Heuristic search by itself does not prove optimality.
+Use an authenticated university form or another way to verify respondents. Collect one response per student. Use coded IDs and store the name-to-ID key separately. Limit access to responses and matrices to authorized staff.
 
-| Students | Exact search completed (s) | Heuristic search reached the same score (s) |
-|---:|---:|---:|
-| 10 | 0.0018 | 0.0019 |
-| 11 | 0.0033 | 0.0021 |
-| 12 | 0.0051 | 0.0013 |
-| 13 | 0.011 | 0.0016 |
-| 14 | 0.028 | 0.014 |
-| 15 | 0.055 | 0.015 |
-| 16 | 0.096 | 0.0014 |
-| 17 | 0.26 | 0.0015 |
-| 18 | 0.59 | 0.027 |
-| 19 | 1.08 | 0.018–0.024 |
-| 20 | 1.81 | 1.14–2.13 |
-| 21 | 6.07 | 0.35–1.52 |
-| 22 | 12.40 | 0.0078–0.35 |
-| 23 | 22.59 | 0.11–0.20 |
-| 24 | 36.08 | 0.35–3.52 |
-| 25 | 131.83 | 0.20–0.89 |
+Yukari processes files and results in your browser without transmitting them. Check where your form stores responses, where your browser saves downloads and whether those folders sync to a cloud service.
 
-Exact search took about 1.81 seconds for 20 students and 6.07 seconds for 21. The default limit of 20 uses roughly five seconds as a guide. The 25-student case took about 132 seconds. The table gives timings from the development benchmark. In a separate test on the same Mac, the updated HTML opened directly in a web browser completed exact search for those 25 students in about 16 seconds. Runtime varies by device and execution environment.
+### 3.3 Prepare the questionnaire CSV
+
+Save the file as UTF-8 CSV. In the four-student example below, each row identifies the respondent. The student IDs across the top identify the classmates being rated.
+
+```csv
+Questionnaire Data
+ID,motivation,time,S01,S02,S03,S04
+S01,4,5,,5,4,3
+S02,5,3,4,,3,5
+S03,4,4,4,3,,4
+S04,3,3,3,5,4,
+```
+
+S01 gives S02 a 5. S02 gives S01 a 4. The two ratings may differ.
+
+- The first line, `Questionnaire Data`, is optional. Start the header with `ID,motivation,time`, followed by all student IDs.
+- Use unique IDs and the same set of students in rows and columns. A prefix such as S in S01 helps preserve leading zeros.
+- Leave self-ratings blank. Use integers from 1 to 5. A blank motivation, time or peer rating is read as 3.
+- A missing row prevents import. Decide how to handle nonrespondents before collecting data, including whether assigning neutral ratings would be appropriate.
+
+## 4. Prepare data
+
+### 4.1 Import the file and set team sizes
+
+Under **Prepare Data → Questionnaire CSV**, drop the file or select **Choose file**. Check the student count. Use **Clear data** to remove the questionnaire before loading another.
+
+**Baseline team size** ranges from 2 to 15. The default is 3 for up to 15 students and 4 for larger classes. **Automatic** keeps team sizes within one student of each other. Each team must also be within one of the baseline and have 2–15 members. Use **Set manually** to specify the number of teams. If the plan is infeasible, change the baseline or the team count.
+
+### 4.2 Spread high scorers across teams
+
+Select **Reduce compatibility between top-ranked students** and choose how many students to include, up to the number of teams. Selecting zero or one creates no pair to adjust.
+
+Load a two-column grades CSV with an ID and score for every student, or paste the two columns from a spreadsheet. Here are scores for the four students above.
+
+```csv
+Student ID,Score
+S01,92
+S02,73
+S03,88
+S04,79
+```
+
+Selecting the top two reduces only the S01–S03 score by four points under the default settings. Input order breaks ties at the cutoff. Check the list of selected students. A warning appears if you select more than 20% of the class.
+
+### 4.3 Adjust scores for specific students
+
+Enter a regular expression that matches the entire ID. For example, `^(S01|S03)$` selects only S01 and S03. **Reduce compatibility between matching IDs** subtracts four points by default. **Increase compatibility between matching IDs** adds three.
+
+The adjustment applies when both IDs match. Selecting three students affects all three pairs among them. Verify the matches before continuing. Adjustments influence the search but cannot guarantee that students will be placed together or apart.
+
+### 4.4 Review the matrix
+
+Open **Preview compatibility matrix**. Select **Download compatibility matrix CSV** to save the adjusted scores, or **Continue to Team Assignment** to proceed.
+
+## 5. Assign teams
+
+### 5.1 Choose the data source
+
+- **Use current prepared data** carries over the team configuration and adjustments from **Prepare Data**. Return there to change them.
+- **Upload CSV files** lets you open a compatibility matrix and configure teams under **Team Assignment**. The top-left cell must be `ID`. Use the same student IDs in the same order on both axes. The diagonal must be zero. All other entries must be integers from 1 to 10. The score for A and B must equal the score for B and A. Yukari uses these scores directly without reapplying adjustments.
+
+### 5.2 Choose an optimization method
+
+If unsure, start with the preselected method.
+
+| Method | When to use it |
+|---|---|
+| Exact search | Maximize the lowest within-team score, then maximize the total at that minimum. A completed search guarantees optimality. |
+| Heuristic search · MAXIMIN | Pursue the same priorities within a time limit. |
+| Heuristic search · Respect a minimum score (automatic relaxation) | If you want to exclude scores below 5, set the lower bound to 5. Results below your bound are excluded. |
+| Heuristic search · Prioritize average compatibility | Favor the overall mean even if a few pairs score poorly. |
+
+Heuristic search does not guarantee optimality. Automatic relaxation accepts a lower bound of 1–10, initially 4. It starts at a calculated upper bound and lowers the threshold one point at a time if it finds no assignment. It never goes below your bound. Once it finds a feasible assignment, it uses the remaining time to improve the total while maintaining the adopted threshold.
+
+| Students | Default selection | Available methods |
+|---|---|---|
+| Up to 10 | Exact search | Exact search only |
+| 11–20 | Exact search | All four |
+| 21–25 | Heuristic MAXIMIN | All four |
+| 26 or more | Heuristic MAXIMIN | Three heuristic methods |
+
+### 5.3 Set the time limit or stop a search
+
+Heuristic search defaults to five seconds and up to ten candidates. **Maximum candidates** controls how many distinct assignments are retained, from 1 to 100. Select **Run optimization** to start the timer. **Stop search** lets you inspect valid candidates already found by a heuristic search. Let exact search finish to obtain a proven optimum.
+
+## 6. Review the results
+
+### 6.1 Compare candidates and scores
+
+Use **Candidate rank** to switch between assignments. Candidates appear in descending order of total compatibility, with higher minimum scores breaking ties. This display order also applies to MAXIMIN. Check each minimum if that is your priority. Exact search displays up to ten tied optimal assignments.
+
+The minimum is the lowest score among all pairs sharing a team. The mean is the total divided by the number of within-team pairs. For fixed team sizes, maximizing the total also maximizes the mean. When the sizes change, compare the mean and minimum because the number of pairs can change.
+
+### 6.2 Save the results
+
+- The red **Export results (CSV)** button on the right saves the selected assignment.
+- **Export all results (CSV)** on the left saves all retained candidates. It is disabled when there is only one.
+
+Each CSV row represents one team. The combined export adds a `Candidate` number. The `Pair Scores` column identifies pairs and their scores. To prepare a roster for students, copy only `Team` and `Members` from the chosen assignment into a separate file. Save any results you need before changing inputs or settings.
+
+## 7. Settings
+
+### 7.1 Set the default search method
+
+In **Settings → Preselect exact search up to**, choose a cutoff from 10 to 25 students. The default is 20. A cutoff of 15 preselects heuristic MAXIMIN from 16 students onward. With 11–25 students, you can override the selection. Exact search is limited to 25 because time and memory requirements increase rapidly with class size.
+
+### 7.2 Calculate a pair score
+
+Consider S01 and S02 in the ten-student example with the default matrices.
+
+1. Both give each other a 5. Row 5, column 5 of the **Preference matrix** gives a base score of 10.
+2. In **Motivation and time adjustment**, motivation ratings of 4 and 5 give +2. Time ratings of 5 and 3 give −1.
+3. Add the smaller adjustment. The result is 10 − 1 = **9**.
+4. Limit the score to 1–10. Add all applicable adjustments for grades, suppression and promotion, then limit the result to 1–10 again. Applying only the default suppression adjustment to this pair would give 5.
+
+### 7.3 Save and transfer settings
+
+Under **Reference matrices and saved settings**, edit the two matrices and three adjustment values. Settings are saved locally when browser storage is available. Use **Export settings JSON** to save the matrices and adjustments and **Import settings JSON** on another device. Set the exact-search cutoff separately in each browser. It is excluded from the JSON file. **Restore defaults** resets the matrices, adjustments and cutoff.
+
+## 8. Troubleshooting
+
+**Why is exact search disabled?** Classes of 26 or more use heuristic search. Classes of ten or fewer use exact search only.
+
+**Why did automatic relaxation return no candidates?** If the calculated upper bound is below your lower bound, the requirement is impossible. A timeout leaves open the possibility of a solution. Allow more time or reconsider the bound. If you can drop it, select **Search again with MAXIMIN** or **Search again for the best average**.
+
+**Why will my CSV not load?** Compare it with a sample. Check encoding, column count, duplicate IDs, leading zeros and extra columns. For matrices, check the ID order on both axes.
+
+## 9. Reference
+
+Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.

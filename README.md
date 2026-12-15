@@ -1,22 +1,37 @@
-![Yukari 3のバナー](Images/yukari-v3-banner.png)
+![Yukari 3](Images/yukari-v3-banner.png)
 
-# Yukari 3T
+# Yukari 3
 
-Yukariはブラウザだけで使えます。まず、配布フォルダーの [Yukari.html](Yukari.html) をウェブブラウザで直接開いてください。
+[日本語](README.md) · [English](Manuals/README_EN.md) · [Bahasa Indonesia](Manuals/README_ID.md)
 
-- [日本語マニュアル](Manuals/日本語.md)
-- [English manual](Manuals/English.md)
-- [Panduan Bahasa Indonesia](<Manuals/Bahasa Indonesia.md>)
+Yukariは、実習やグループ学習の班分けを支援するアプリです。学生同士の希望、実習への意欲、確保できる時間から、2人ずつの「相性」を1〜10点で表します。教員が班の人数を決めると、同じ班になるペアの相性をもとに班分けの候補を探します。
 
-**データ準備 → 確認用サンプルを使う → 班分けに進む → 最適化を開始**で試せます。自分のデータを読み込む手順と、班編成の目的の選び方はマニュアルを参照してください。
+## まず10人で試す
 
-| 場所 | 内容 |
-| --- | --- |
-| [Manuals](Manuals/) | 起動、CSVの読み書き、班編成の目的と探索設定 |
-| [Sample Data](<Sample Data/>) | 10・15・30・120人の模擬アンケート・成績、相性行列 |
-| [Developer](Developer/) | 開発者向けの資料とソース |
+1. GitHubでは **Code → Download ZIP** で一式を取得し、展開します。配布用ZIPをお持ちの場合はそのまま展開してください。
+2. 展開したフォルダーの **Yukari.html** をブラウザで開きます。インストールは不要です。
+3. **データ準備 → 確認用サンプルを使う → 班分けに進む → 最適化を開始** の順に進みます。
+4. **ペア相性の分布**を見てください。10人の全45ペアのうち、同じ班になったのは8ペアです。既定の設定では、相性が5点以下のペアは同じ班に入りません。
 
-アプリは入力ファイルや班分け結果をブラウザ内で処理し、外部に送信しません。
+この例は違いが見えやすいように作った模擬データです。実際の授業でどの程度改善するかは、回答と班の構成によって変わります。
 
-**動作確認の注記**　GitHub Actionsの仮想環境で、macOS・Windows・Linux上のChromium・Firefox・WebKitを使い、通信を無効にした状態でHTMLの起動、班分け、CSVの読み込み・書き出しを確認しました。WindowsではGoogle ChromeとMicrosoft Edgeでも確認しました。
+## 自分の授業で使う
 
+アンケートを用意する場合は「データ準備」から、相性行列をお持ちの場合は「班分け」から始めます。10人を3班にする例や、成績上位者の集中を抑える方法はマニュアルをご覧ください。
+
+**マニュアル**　[日本語](Manuals/日本語.md) · [English](Manuals/English.md) · [Bahasa Indonesia](<Manuals/Bahasa Indonesia.md>)
+
+- [サンプルデータ](<Sample Data/>)　10・15・30・120人のアンケート、成績、相性行列
+- [開発者向け資料とソースコード](Developer/)
+
+## 動作環境とデータの管理
+
+パソコンのブラウザでローカルのHTMLファイルを開いて使います。起動後もインターネット接続は不要です。アプリは入力と結果を端末内で処理し、外部に送信しません。回答、相性行列、結果CSVには個人に関わる情報が含まれます。学生に配る班名簿は別に作成してください。
+
+## 背景・引用・ライセンス
+
+Yukari methodは、解剖実習の班編成を対象に研究された方法です。方法を引用する際は次の原著を、使用したソフトウェアを記録する際はYukari 3の版またはコミットと設定を明記してください。
+
+Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
+
+MITライセンスで配布しています。リポジトリでは `Developer/LICENSE`、配布用フォルダーでは `LICENSE` をご覧ください。

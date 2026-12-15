@@ -14,6 +14,13 @@ npm run test:performance
 
 `npm ci` uses the committed lock file. The dependency directory, temporary output, and browser reports stay out of Git and out of the distribution. Release packaging copies the standalone HTML, user manuals, synthetic samples, README, and MIT license. It uses the same HTML build as before.
 
+## Documentation checks before packaging
+
+1. Check the root README and both localized introductions in `Manuals/`. Open each manual from the extracted distribution and verify relative links to the sample CSVs.
+2. With default settings and adjustments off, the ten-student demo yields two pairs and two triples. Verify 45 possible pairs, eight within-team pairs, minimum 6, total 72 and mean 9.00.
+3. Confirm the method choices at 10/11, 20/21 and 25/26 students. Check that the two export buttons work without modifier keys and that the combined export is disabled for a single candidate.
+4. Keep the three user manuals aligned when changing UI text, CSV examples, defaults or search behavior. Preserve historical timings separately in [benchmarks](benchmarks/README.md).
+
 ## Evidence and responsibilities
 
 - Product behavior comes from the user manuals, the search contract in the developer README, and the decisions recorded in reviewed changes.

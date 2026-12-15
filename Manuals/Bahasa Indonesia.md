@@ -1,66 +1,183 @@
 # Panduan Pengguna Yukari 3
 
-Yukari dapat digunakan sepenuhnya di peramban. Buka [Yukari.html](../Yukari.html) dari folder distribusi. Versi ini dibuka sebagai berkas HTML lokal.
+[日本語](日本語.md) · [English](English.md) · [Bahasa Indonesia](<Bahasa Indonesia.md>)
 
-## Membuka Yukari dan mencoba contoh
+## 1. Kegunaan Yukari
 
-1. Buka **Yukari.html** dari folder distribusi di peramban web.
-2. Pilih **Siapkan Data → Gunakan contoh uji**, lalu periksa ukuran tim.
-3. Pilih **Lanjut ke Pembagian Tim → Jalankan optimisasi**. Anda dapat melihat tim dan distribusi kecocokan serta mengekspor hasil dalam format CSV.
+Misalnya, Anda perlu membagi sepuluh mahasiswa menjadi tiga tim. Mungkin sulit memenuhi semua preferensi. Seberapa tinggi skor terendah di antara pasangan mahasiswa dalam satu tim dapat ditingkatkan? Pertanyaan ini mendasari metode bawaan Yukari, yaitu MAXIMIN.
 
-Untuk data kelas sendiri, jatuhkan CSV kuesioner UTF-8 ke area unggah, atau klik area tersebut atau **Pilih berkas**. Pilih **Hapus data** untuk melepas kuesioner yang dimuat. Anda juga dapat memuat CSV nilai atau menempel ID dan nilai dari lembar kerja. Jika sudah memiliki matriks kecocokan, mulai dari **Pembagian Tim → Unggah berkas CSV**. Aplikasi memproses berkas masukan dan hasil di dalam peramban tanpa mengirimnya ke luar.
+Skor kecocokan berkisar dari 1 hingga 10 dan dihitung dari jawaban dua mahasiswa. Gunakan skor ini untuk membandingkan susunan tim. Hindari menilai kemampuan individu atau hasil belajar hanya dari skor ini. Sebelum memutuskan susunan akhir, pertimbangkan juga kebutuhan pembelajaran.
 
-**Catatan pengujian.** Di lingkungan virtual GitHub Actions, pembukaan berkas HTML, pembagian tim, serta impor dan ekspor CSV tanpa koneksi jaringan telah diuji di Chromium, Firefox, dan WebKit pada macOS, Windows, dan Linux. Google Chrome dan Microsoft Edge juga diuji pada Windows.
+## 2. Mencoba contoh sepuluh mahasiswa
 
-Pengoperasian dasar di Safari pada iPad telah dilaporkan berjalan. Impor dan ekspor CSV, pemilihan kandidat, dan pembukaan berkas secara luring di iPad berada di luar cakupan pengujian ini.
+1. Ekstrak berkas ZIP dan buka **Yukari.html** di peramban komputer. Pilih bahasa di bagian atas halaman.
+2. Pilih **Siapkan Data → Gunakan contoh uji**. Untuk latihan ini, biarkan semua kotak di bagian **Penyesuaian kecocokan** tidak dicentang.
+3. Di bagian **Konfigurasi tim**, pastikan ada dua tim beranggotakan dua mahasiswa dan dua tim beranggotakan tiga mahasiswa.
+4. Pilih **Lanjut ke Pembagian Tim → Jalankan optimisasi**. **Pencarian eksak** sudah terpilih.
+5. Di bagian **Hasil**, bandingkan susunan tim dengan **Distribusi kecocokan pasangan**.
 
-[Data contoh](<../Sample Data/>) tersedia untuk kelas berisi 10, 15, 30 dan 120 mahasiswa. Gunakan kuesioner dan nilai untuk ukuran kelas yang sama, atau mulai langsung dari matriks kecocokan.
+| Pengaturan bawaan | Jumlah pasangan | Minimum | Rata-rata | Pasangan dengan skor 9 atau 10 |
+|---|---:|---:|---:|---:|
+| Semua pasangan | 45 | 1 | 5,56 | 11 |
+| Pasangan dalam tim | 8 | 6 | 9,00 | 7 |
 
-Contoh sintetis ini dirancang untuk memperlihatkan efek optimasi. Gunakan pengaturan bawaan tanpa penyesuaian nilai dan bandingkan semua pasangan dengan pasangan dalam tim. Hasil pada kelas nyata dapat berbeda.
+Tim dengan dua anggota memiliki satu pasangan. Tim dengan tiga anggota memiliki tiga pasangan. Jadi, ada delapan pasangan dalam tim. “Semua pasangan” mencakup seluruh kemungkinan pasangan dari sepuluh mahasiswa, bukan hasil satu kali pembagian acak.
 
-## Memilih tujuan pembagian tim
+**Sekarang coba buat tiga tim.** Kembali ke **Siapkan Data**, pertahankan **Ukuran acuan tim** sebesar 3, lalu pilih **Cara menentukan jumlah tim → Tentukan sendiri**. Masukkan 3 sebagai jumlah tim. Hasilnya dua tim beranggotakan tiga orang dan satu tim beranggotakan empat orang. Jalankan kembali optimisasi dan bandingkan skor minimum serta rata-ratanya.
 
-| Pilihan di aplikasi | Yang diprioritaskan |
-| --- | --- |
-| **MAXIMIN** | Menaikkan skor pasangan terendah setinggi mungkin. Jika hasilnya seri, pilih rata-rata kecocokan keseluruhan yang lebih tinggi. |
-| **Pertahankan batas minimum (pelonggaran otomatis)** | Masukkan skor kecocokan terendah yang diizinkan berupa bilangan bulat 1–10. Nilai bawaannya 4. Yukari mulai dari batas atas yang dihitung dan menurunkan ambang satu poin bila perlu. Setelah pembagian ditemukan, ambang itu dipertahankan dan sisa waktu digunakan untuk menaikkan rata-rata. |
-| **Utamakan rata-rata kecocokan** | Mengutamakan rata-rata kecocokan keseluruhan. Beberapa pasangan mungkin memiliki skor rendah. |
+Dengan tiga tim, ada 12 pasangan dalam tim. Skor minimum tetap 6 dan rata-rata turun menjadi 7,83. Total naik dari 72 menjadi 94 karena jumlah pasangan bertambah. Karena itu, membandingkan total saja dapat menyesatkan.
 
-Jika rencana tim sudah tetap, total dan rata-rata naik bersama. Pesan pencarian eksak bahwa tidak ada pembagian yang memenuhi pengaturan saat ini berarti pengaturan tersebut terbukti tidak layak. Jika pencarian heuristik tidak menemukan pembagian dalam batas waktu, pesan tersebut menyatakan hasil pencarian selama waktu yang tersedia. Dalam pelonggaran otomatis, jika batas atas lebih rendah dari skor minimum, Yukari dapat menentukan bahwa pembagian tidak layak. Jika syarat skor minimum menghalangi hasil, pilih **Cari ulang dengan MAXIMIN** atau **Cari ulang dengan prioritas rata-rata**. Tujuan berubah hanya ketika Anda memilihnya.
+[Data contoh](<../Sample Data/>) tersedia untuk 10, 15, 30, dan 120 mahasiswa. Berkas untuk sepuluh mahasiswa sama dengan contoh bawaan. Gunakan contoh 15 mahasiswa untuk membandingkan pencarian eksak dengan pencarian heuristik. Coba ubah batas waktu pada contoh 30 atau 120 mahasiswa. Data simulasi ini dirancang untuk memperlihatkan efek optimisasi. Besarnya peningkatan di kelas Anda bisa berbeda.
 
-Nilai bawaan **Jumlah maksimum mahasiswa untuk pencarian eksak** adalah 20. Yukari memakai pencarian eksak hingga jumlah tersebut dan pencarian heuristik di atasnya. Masukkan bilangan bulat dari 0 sampai 25. Nilai 0 selalu memakai pencarian heuristik. Yukari menyimpan nilai ini secara otomatis jika penyimpanan lokal peramban tersedia.
+[questionnaire_10.csv](<../Sample Data/Questionnaire and Grades/questionnaire_10.csv>) · [grades_10.csv](<../Sample Data/Questionnaire and Grades/grades_10.csv>) · [compatibility_10.csv](<../Sample Data/Compatibility Matrices/compatibility_10.csv>)
 
-Pelonggaran otomatis memakai pencarian heuristik berbatas waktu untuk semua ukuran kelas. Waktu bawaan pencarian heuristik adalah 5 detik. Hasil pelonggaran otomatis menampilkan ambang yang dipakai, skor minimum aktual, dan rata-rata kecocokan. Aplikasi mencoba beberapa pembagian awal dan memindahkan mahasiswa antartim sambil menyimpan hingga 10 kandidat yang berbeda. **Jumlah maksimum kandidat** menentukan batas hasil yang disimpan. MAXIMIN memprioritaskan kecocokan minimum saat pencarian. Pemilih kandidat dan CSV semua kandidat menampilkan hasil dari total kecocokan tertinggi ke terendah. Jika totalnya sama, kandidat dengan kecocokan minimum lebih tinggi ditampilkan lebih dulu.
+## 3. Mengumpulkan jawaban kuesioner
 
-Pilih **Ekspor hasil (CSV)** untuk menyimpan kandidat yang dipilih. Jika ada beberapa kandidat, tahan Option di Mac atau Alt di Windows dan pilih **Ekspor semua kandidat (CSV)**.
+### 3.1 Contoh pertanyaan
 
-Saat pencarian dimulai, tombol yang sama berubah menjadi **Hentikan pencarian**, dengan waktu berjalan di sebelah kiri. Gunakan tombol ini untuk menghentikan salah satu metode. Berkas dan rencana tim tetap dimuat, sehingga Anda dapat mengubah pengaturan dan menjalankan kembali pencarian. Jika pencarian heuristik dihentikan, Yukari menampilkan kandidat layak yang telah ditemukan. Pencarian eksak memastikan optimalitas ketika selesai. Jika beberapa pembagian sama-sama optimal, Yukari menampilkan hingga 10 pembagian berbeda dan memberi tahu jika masih ada pembagian lainnya. Pilih **Peringkat kandidat** untuk melihat pembagian lain. Tahan Option atau Alt untuk mengekspor semua pembagian yang ditampilkan.
+Sesuaikan contoh ini dengan mata kuliah Anda. Pertanyaan berikut tidak dikutip secara harfiah dari penelitian asli. Jelaskan mata kuliah dan periode yang dimaksud, tujuan penggunaan jawaban, serta siapa yang dapat mengaksesnya.
 
-Pilih **Ekspor JSON pengaturan** untuk memindahkan matriks acuan dan nilai penyesuaian. Atur batas pencarian eksak secara terpisah di setiap peramban.
+| Pertanyaan | 1 | 3 | 5 |
+|---|---|---|---|
+| Seberapa aktif Anda ingin berpartisipasi dalam praktikum ini? | Kurang aktif | Cukup aktif | Sangat aktif |
+| Berapa banyak waktu yang dapat Anda luangkan untuk persiapan dan mengulang materi selama periode ini? | Sedikit | Sedang | Banyak |
+| Apakah Anda ingin bekerja dalam satu tim dengan mahasiswa ini? | Lebih suka berbeda tim | Tidak ada preferensi | Sangat ingin satu tim |
 
-## Skala dan hasil pengujian pencarian eksak
+Gunakan 2 dan 4 untuk jawaban di antara kategori tersebut. Catat waktu pada skala lima tingkat. Jika Anda menanyakan jumlah jam, tentukan dahulu rentang jam untuk setiap kategori. Ajukan pertanyaan terakhir untuk setiap teman sekelas selain responden sendiri.
 
-Pencarian eksak mencatat himpunan mahasiswa yang masih perlu dimasukkan ke tim. Dengan `N` mahasiswa, ada `2^N` kemungkinan himpunan, sekitar 1,05 juta untuk 20 mahasiswa dan 33,55 juta untuk 25. Algoritme juga mempertimbangkan ukuran tim yang tersisa dan membandingkan kandidat tim. Waktu pencarian bergantung pada rencana tim, skor kecocokan, dan ambang kecocokan minimum.
+### 3.2 Pengumpulan dan kerahasiaan data
 
-Pengukuran pengembangan menggunakan Mac dengan Apple Silicon dan 10–25 mahasiswa pertama dari matriks contoh 120 mahasiswa yang sama. Ukuran acuan adalah 4, jumlah tim ditentukan otomatis, dan tujuannya MAXIMIN. Untuk 19–25 mahasiswa, pencarian heuristik diulang dengan nilai awal acak yang berbeda. Kolom heuristik menunjukkan saat nilai minimum dan total pertama kali menyamai solusi eksak dalam pencarian 5 detik. Pencarian heuristik sendiri tidak membuktikan optimalitas.
+Gunakan formulir dengan autentikasi universitas atau cara lain untuk memastikan identitas responden. Kumpulkan satu jawaban per mahasiswa. Gunakan kode ID dan simpan daftar yang menghubungkan nama dengan ID secara terpisah. Batasi akses ke jawaban dan matriks hanya bagi petugas yang berwenang.
 
-| Mahasiswa | Pencarian eksak selesai (detik) | Heuristik mencapai skor yang sama (detik) |
-|---:|---:|---:|
-| 10 | 0.0018 | 0.0019 |
-| 11 | 0.0033 | 0.0021 |
-| 12 | 0.0051 | 0.0013 |
-| 13 | 0.011 | 0.0016 |
-| 14 | 0.028 | 0.014 |
-| 15 | 0.055 | 0.015 |
-| 16 | 0.096 | 0.0014 |
-| 17 | 0.26 | 0.0015 |
-| 18 | 0.59 | 0.027 |
-| 19 | 1.08 | 0.018–0.024 |
-| 20 | 1.81 | 1.14–2.13 |
-| 21 | 6.07 | 0.35–1.52 |
-| 22 | 12.40 | 0.0078–0.35 |
-| 23 | 22.59 | 0.11–0.20 |
-| 24 | 36.08 | 0.35–3.52 |
-| 25 | 131.83 | 0.20–0.89 |
+Yukari memproses berkas dan hasil di peramban tanpa mengirimkannya ke luar. Periksa juga lokasi penyimpanan jawaban formulir, folder unduhan, dan pengaturan sinkronisasi penyimpanan awan.
 
-Pencarian eksak memakan sekitar 1,81 detik untuk 20 mahasiswa dan 6,07 detik untuk 21. Batas bawaan 20 memakai sekitar lima detik sebagai patokan. Pengujian 25 mahasiswa memakan sekitar 132 detik. Tabel ini berisi hasil pengukuran pengembangan. Dalam uji terpisah pada Mac yang sama, HTML versi terbaru yang dibuka langsung di peramban web menyelesaikan pencarian eksak untuk 25 mahasiswa tersebut dalam sekitar 16 detik. Waktu pencarian berbeda menurut perangkat dan lingkungan eksekusi.
+### 3.3 Menyiapkan CSV kuesioner
+
+Simpan sebagai CSV dengan pengodean UTF-8. Pada contoh empat mahasiswa berikut, setiap baris mewakili satu responden. ID mahasiswa di bagian atas menunjukkan siapa yang dinilai.
+
+```csv
+Questionnaire Data
+ID,motivation,time,S01,S02,S03,S04
+S01,4,5,,5,4,3
+S02,5,3,4,,3,5
+S03,4,4,4,3,,4
+S04,3,3,3,5,4,
+```
+
+S01 memberi S02 skor 5, sedangkan S02 memberi S01 skor 4. Kedua penilaian ini boleh berbeda.
+
+- Baris pertama `Questionnaire Data` boleh dihilangkan. Awali baris judul dengan `ID,motivation,time`, lalu cantumkan seluruh ID mahasiswa.
+- Gunakan ID unik dengan kumpulan mahasiswa yang sama pada baris dan kolom. Awalan huruf seperti S pada S01 membantu mempertahankan angka nol di depan.
+- Kosongkan sel penilaian diri sendiri. Gunakan bilangan bulat 1–5. Sel kosong untuk motivasi, waktu, atau penilaian teman dibaca sebagai 3.
+- Jika satu baris mahasiswa hilang, berkas tidak dapat dibaca. Tentukan sejak awal cara menangani mahasiswa yang tidak menjawab, termasuk apakah pemberian skor netral dapat diterima.
+
+## 4. Menyiapkan data
+
+### 4.1 Membaca berkas dan menentukan ukuran tim
+
+Di **Siapkan Data → CSV Kuesioner**, seret berkas ke area yang tersedia atau klik **Pilih berkas**. Periksa jumlah mahasiswa. Gunakan **Hapus data** untuk melepas kuesioner sebelum memilih berkas lain.
+
+**Ukuran acuan tim** berkisar antara 2 dan 15. Nilai bawaan adalah 3 untuk kelas hingga 15 mahasiswa dan 4 untuk kelas yang lebih besar. Dengan pilihan **Otomatis**, selisih jumlah anggota antartim paling banyak satu orang. Setiap tim harus beranggotakan 2–15 orang dengan selisih paling banyak satu orang dari ukuran acuan. Pilih **Tentukan sendiri** untuk menetapkan jumlah tim. Jika susunan tidak memungkinkan, ubah ukuran acuan atau jumlah tim.
+
+### 4.2 Menyebarkan mahasiswa dengan nilai tertinggi
+
+Aktifkan pilihan untuk mengurangi kecocokan antarmahasiswa berperingkat teratas. Tentukan jumlah mahasiswa yang dipilih, paling banyak sebanyak jumlah tim. Jika Anda memilih nol atau satu mahasiswa, tidak ada pasangan yang perlu disesuaikan.
+
+Masukkan ID dan nilai setiap mahasiswa dalam dua kolom. Gunakan CSV nilai atau salin kedua kolom dari lembar kerja dan tempelkan ke formulir. Berikut contoh untuk empat mahasiswa tadi.
+
+```csv
+Student ID,Score
+S01,92
+S02,73
+S03,88
+S04,79
+```
+
+Jika Anda memilih dua mahasiswa teratas, hanya skor pasangan S01 dan S03 yang berkurang empat poin sesuai pengaturan bawaan. Jika ada nilai yang sama pada batas peringkat, urutan masukan menentukan siapa yang dipilih. Periksa daftar mahasiswa terpilih. Peringatan muncul jika jumlahnya melebihi 20% dari kelas.
+
+### 4.3 Menyesuaikan kecocokan mahasiswa tertentu
+
+Masukkan ekspresi reguler yang cocok dengan seluruh ID. Misalnya, `^(S01|S03)$` hanya memilih S01 dan S03. Secara bawaan, pilihan untuk menurunkan kecocokan mengurangi empat poin dan pilihan untuk meningkatkan kecocokan menambah tiga poin.
+
+Penyesuaian berlaku jika kedua ID dalam pasangan cocok dengan pola. Jika tiga mahasiswa terpilih, ketiga pasangan di antara mereka akan terpengaruh. Periksa kecocokan ID sebelum melanjutkan. Penyesuaian ini tidak menjamin mahasiswa akan berada dalam tim yang sama atau terpisah.
+
+### 4.4 Memeriksa matriks
+
+Buka **Pratinjau matriks kecocokan**. Pilih **Unduh CSV matriks kecocokan** untuk menyimpan skor setelah penyesuaian atau **Lanjut ke Pembagian Tim** untuk melanjutkan.
+
+## 5. Membagi tim
+
+### 5.1 Memilih sumber data
+
+- **Gunakan data yang disiapkan** memakai konfigurasi dan penyesuaian dari tab **Siapkan Data**. Kembali ke tab tersebut untuk mengubahnya.
+- **Unggah berkas CSV** memungkinkan Anda membuka matriks kecocokan dan menentukan konfigurasi di tab **Pembagian Tim**. Sel kiri atas harus berisi `ID`. Gunakan ID yang sama dengan urutan yang sama pada baris dan kolom. Diagonal harus bernilai nol. Sel lainnya harus berisi bilangan bulat 1–10. Skor A dengan B harus sama dengan skor B dengan A. Yukari menggunakan skor ini langsung tanpa mengulangi penyesuaian.
+
+### 5.2 Memilih metode optimasi
+
+Jika ragu, mulailah dengan metode yang sudah terpilih.
+
+| Metode | Kapan digunakan |
+|---|---|
+| Pencarian eksak | Memaksimalkan skor terendah dalam tim, lalu memaksimalkan total dengan mempertahankan skor minimum tersebut. Hasil dijamin optimal setelah pencarian selesai. |
+| Pencarian heuristik · MAXIMIN | Mencari susunan dengan prioritas yang sama dalam batas waktu tertentu. |
+| Pencarian heuristik · Pertahankan batas minimum (pelonggaran otomatis) | Jika Anda ingin menghindari skor di bawah 5, tetapkan batas bawah 5. Kandidat yang melanggar batas ini tidak ditampilkan. |
+| Pencarian heuristik · Utamakan rata-rata kecocokan | Mengutamakan rata-rata keseluruhan meskipun beberapa pasangan mungkin mendapat skor rendah. |
+
+Pencarian heuristik tidak menjamin hasil optimal. Pada pelonggaran otomatis, pilih batas bawah 1–10 dengan nilai bawaan 4. Yukari memulai dari batas atas hasil perhitungan. Jika belum menemukan susunan, Yukari menurunkan ambang satu poin setiap kali tanpa melewati batas bawah Anda. Setelah menemukan susunan yang memenuhi syarat, Yukari mempertahankan ambang tersebut dan menggunakan sisa waktu untuk meningkatkan total.
+
+| Jumlah mahasiswa | Pilihan bawaan | Metode yang tersedia |
+|---|---|---|
+| Hingga 10 | Pencarian eksak | Hanya pencarian eksak |
+| 11–20 | Pencarian eksak | Keempat metode |
+| 21–25 | MAXIMIN heuristik | Keempat metode |
+| 26 atau lebih | MAXIMIN heuristik | Tiga metode heuristik |
+
+### 5.3 Mengatur waktu dan menghentikan pencarian
+
+Secara bawaan, pencarian heuristik berlangsung lima detik dan menyimpan hingga sepuluh kandidat. **Jumlah maksimum kandidat** menentukan banyaknya susunan berbeda yang disimpan, dari 1 sampai 100. Klik **Jalankan optimisasi** untuk memulai. Waktu yang telah berlalu akan ditampilkan. Jika Anda memilih **Hentikan pencarian**, Anda dapat meninjau kandidat yang sudah memenuhi syarat dalam pencarian heuristik. Tunggu hingga pencarian eksak selesai untuk memperoleh hasil yang terbukti optimal.
+
+## 6. Membaca hasil
+
+### 6.1 Membandingkan kandidat dan skor
+
+Gunakan **Peringkat kandidat** untuk berpindah antarsusunan. Kandidat diurutkan mulai dari total tertinggi. Jika totalnya sama, skor minimum yang lebih tinggi didahulukan. Urutan tampilan ini juga berlaku untuk MAXIMIN. Periksa skor minimum setiap kandidat jika itu prioritas Anda. Pencarian eksak menampilkan hingga sepuluh susunan dengan nilai optimal yang sama.
+
+Skor minimum adalah skor terendah dari semua pasangan dalam tim. Rata-rata diperoleh dengan membagi total skor dengan jumlah pasangan dalam tim. Jika ukuran tim tetap, memaksimalkan total juga memaksimalkan rata-rata. Saat ukuran tim berubah, bandingkan rata-rata dan minimum karena jumlah pasangan dapat berubah.
+
+### 6.2 Menyimpan hasil
+
+- Tombol merah **Ekspor hasil (CSV)** di kanan menyimpan kandidat yang dipilih.
+- **Ekspor semua hasil (CSV)** di kiri menyimpan seluruh kandidat yang dipertahankan. Tombol ini dinonaktifkan jika hanya ada satu kandidat.
+
+Setiap baris CSV mewakili satu tim. Berkas gabungan memuat nomor `Candidate`. Kolom `Pair Scores` memuat ID pasangan dan skornya. Untuk membagikan daftar tim kepada mahasiswa, salin hanya kolom `Team` dan `Members` dari kandidat terpilih ke berkas terpisah. Simpan hasil sebelum mengubah data atau pengaturan.
+
+## 7. Pengaturan
+
+### 7.1 Menentukan metode awal
+
+Di **Pengaturan → Batas pemilihan otomatis pencarian eksak**, pilih batas 10–25 mahasiswa. Nilai bawaan adalah 20. Jika Anda memilih 15, MAXIMIN heuristik otomatis terpilih mulai dari 16 mahasiswa. Untuk 11–25 mahasiswa, Anda dapat mengganti pilihan tersebut. Pencarian eksak dibatasi hingga 25 mahasiswa karena waktu komputasi dan kebutuhan memori meningkat pesat seiring bertambahnya jumlah mahasiswa.
+
+### 7.2 Menghitung kecocokan pasangan
+
+Gunakan S01 dan S02 dari contoh sepuluh mahasiswa dengan matriks bawaan.
+
+1. Keduanya saling memberi skor 5. Baris 5 dan kolom 5 pada **Matriks preferensi** menghasilkan skor dasar 10.
+2. Pada **Penyesuaian motivasi dan waktu**, motivasi 4 dan 5 menghasilkan +2. Waktu 5 dan 3 menghasilkan −1.
+3. Tambahkan nilai penyesuaian yang lebih kecil. Hasilnya 10 − 1 = **9**.
+4. Batasi hasil pada rentang 1–10. Tambahkan semua penyesuaian yang berlaku untuk nilai akademik, pengurangan, dan peningkatan. Batasi kembali hasilnya pada rentang 1–10. Jika hanya pengurangan bawaan yang diterapkan pada pasangan ini, hasilnya 5.
+
+### 7.3 Menyimpan dan memindahkan pengaturan
+
+Di **Matriks acuan dan pengaturan**, Anda dapat mengubah dua matriks dan tiga nilai penyesuaian. Pengaturan disimpan di peramban jika penyimpanan lokal tersedia. Gunakan **Ekspor JSON pengaturan** untuk menyimpan matriks dan nilai penyesuaian, lalu **Impor JSON pengaturan** di perangkat lain. Batas pemilihan otomatis pencarian eksak tidak disertakan dalam JSON. Atur batas ini di setiap peramban. **Pulihkan setelan bawaan** mengembalikan matriks, nilai penyesuaian, dan batas jumlah mahasiswa ke nilai semula.
+
+## 8. Pertanyaan umum
+
+**Mengapa pencarian eksak tidak dapat dipilih?** Kelas dengan 26 mahasiswa atau lebih menggunakan pencarian heuristik. Untuk sepuluh mahasiswa atau kurang hanya tersedia pencarian eksak.
+
+**Mengapa pelonggaran otomatis tidak menghasilkan kandidat?** Jika batas atas hasil perhitungan lebih rendah daripada batas bawah Anda, syarat tersebut mustahil dipenuhi. Jika waktu habis, solusi mungkin masih ada. Tambah waktu atau tinjau kembali batas bawah. Jika batas tersebut dapat dilepas, pilih **Cari ulang dengan MAXIMIN** atau **Cari ulang dengan prioritas rata-rata**.
+
+**Mengapa CSV tidak terbaca?** Bandingkan dengan berkas contoh. Periksa pengodean, jumlah kolom, ID ganda, angka nol di depan, dan kolom tambahan. Untuk matriks, periksa juga urutan ID pada baris dan kolom.
+
+## 9. Referensi
+
+Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.

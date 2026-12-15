@@ -1,8 +1,8 @@
-# Yukari 3T development
+# Yukari 3 development
 
 ## Prerequisites and local development
 
-Use **Node.js 24**. The build and tests were verified with Node.js 24.22.3. Run the commands below from the top-level Yukari 3T folder. The runtime build uses Node.js built-in modules. Developers use npm for the locked Playwright and TypeScript test tools.
+Use **Node.js 24**. The build and tests were verified with Node.js 24.22.3. Run the commands below from the top-level Yukari 3 folder. The runtime build uses Node.js built-in modules. Developers use npm for the locked Playwright and TypeScript test tools.
 
 ```sh
 cd Developer
@@ -22,12 +22,14 @@ See [Quality and release procedure](QUALITY.md) for browser setup, the independe
 2. Load a compatibility matrix from **Sample Data**, run a search, and export a result CSV. If several candidates are available, select another candidate and verify that its assignment appears and is exported.
 3. Repeat with networking disabled. The shipped HTML permits the bundled worker and blocks network connections via Content Security Policy. The offline workflow above was tested in Chrome on macOS.
 
-## Search objectives in the verified build
+## Search methods and UI defaults
 
-- **MAXIMIN** maximizes the minimum in-team pair score, then the total.
-- **RELAX** runs a time-bounded heuristic search with a user-specified lower bound from 1 to 10, initially 4. It runs regardless of the class-size cutoff for exact search. The solver shares the exchange routine with MAXIMIN and SUM. The internal THRESHOLD objective is used to improve a feasible assignment at a fixed adopted floor.
-- **SUM** maximizes the sum of in-team pair scores. For a fixed team plan, maximizing the sum also maximizes the average.
-- The benchmark table in the user manuals uses development measurements from Node.js on Apple Silicon. The raw measurements and prototype are in `benchmarks/`.
+The UI offers exact MAXIMIN and three heuristic modes (MAXIMIN, RELAX, SUM). With up to 10 students only exact search is enabled. For 11–25 students all four methods are available. From 26 students only heuristic methods are available. The initial selection is exact through 20 students, then heuristic MAXIMIN. A browser-local setting changes that cutoff within 10–25. It is excluded from the settings JSON.
+
+- **Exact search** fixes the objective to MAXIMIN. The solver computes the highest attainable minimum and then the highest total at that minimum. It returns up to ten distinct optima.
+- **Heuristic MAXIMIN** seeks the same objective within the time budget. **SUM** seeks the highest total, equivalent to the highest pair-weighted mean for fixed team sizes. **RELAX** is described below. The heuristic defaults are five seconds and up to ten distinct candidates.
+- The displayed candidates are ordered by total descending, then minimum descending. The right export saves the selected assignment. The left export adds a Candidate column and is enabled only for multiple candidates.
+- See [historical benchmarks](benchmarks/README.md) for prototype measurements and limitations.
 
 ## Automatic relaxation
 
@@ -35,7 +37,7 @@ See [Quality and release procedure](QUALITY.md) for browser setup, the independe
 - Start at U and divide the remaining total time across the thresholds from the current threshold to the lower bound. If a stage expires, reuse its strongest candidate at the next threshold, one point lower. Rank provisional assignments by the number of under-threshold pairs and then by their total shortfall. After finding a feasible assignment, keep that threshold and use the remaining time to improve its total. Honor cancellation and the overall deadline.
 - When U is below the user’s bound, skip search and report infeasibility. When the search budget expires at or above the bound, report that the search found no feasible assignment in time. Keep below-bound assignments out of normal results and CSV exports. Offer explicit MAXIMIN and average-priority reruns for failures caused by the minimum score condition. Keep the selected mode until the user chooses a rerun. Prompt users to correct invalid team-planning inputs before searching.
 
-In the offline Chrome test on macOS, the synthetic 120-student matrix with 30 teams of four and a floor of 4 used about 5 seconds. It tested thresholds 9 through 4, adopted 4, and returned a minimum of 4. The total increased from 1290 at the first feasible assignment to 1372 (mean 7.62).
+In a historical offline Chrome test on macOS, the earlier synthetic 120-student matrix with 30 teams of four and a floor of 4 used about 5 seconds. It tested thresholds 9 through 4, adopted 4, and returned a minimum of 4. The total increased from 1290 at the first feasible assignment to 1372 (mean 7.62).
 
 ## Project files
 
