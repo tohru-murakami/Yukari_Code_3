@@ -279,11 +279,12 @@ type Job = {worker: Worker; url: string; data: Dataset; search: Search; latest: 
 let job: Job | null = null, output: SearchOutput | null = null;
 let searchMessage: Message | null = null, searchTone = "";
 let offerRelaxRetry = false;
-let exportModifier = false;
+
 const prepareTable = matrixPreview("prepared-table", () => prepared);
 const optimizeTable = matrixPreview("optimizer-table", () => activeData);
 
 function setQuestionnaire(state: FileState, demo = false) {
+  methodContext = "";
   questionnaire = null; questionnaireError = null; fileGrades = null; topCountEdited = false;
   gradePicker.clear();
   byId<HTMLTextAreaElement>("grades-paste").value = demo ? RESOURCES.demoGrades : "";
@@ -298,6 +299,7 @@ const questionnairePicker = fileControl("questionnaire-file", "questionnaire", "
   byId<HTMLButtonElement>("questionnaire-action"));
 const gradePicker = fileControl("grade-file", "gradesCSV", ".csv", state => { fileGrades = state; refresh(); });
 fileControl("matrix-file", "matrixCSV", ".csv", state => {
+  methodContext = "";
   uploadedMatrix = null; uploadedMatrixError = null;
   if (state && "error" in state) uploadedMatrixError = state.error;
   else if (state) {
@@ -376,17 +378,22 @@ function renderPrepare() {
   if (!byId("prepare").hidden) prepareTable();
 }
 
+let methodContext = "";
+const selectedMethod = () => document.querySelector<HTMLInputElement>('input[name="method"]:checked')!.value;
 function readSearch(data: Dataset, plan: Plan | null): Search | null {
   if (!plan?.sizes.length) return null;
-  const mode = select("objective").value as Mode;
+  const method = selectedMethod();
+  const mode = (method === "EXACT" ? select("criterion").value : method) as Mode;
   const search: Search = {values: data.values, sizes: plan.sizes, mode,
-    threshold: input("threshold").valueAsNumber, exactThrough: mode === "RELAX" ? undefined : input("exact-through").valueAsNumber,
+    threshold: input("threshold").valueAsNumber, exactThrough: method === "EXACT" ? MAX_EXACT_STUDENTS : 0,
     seconds: input("seconds").valueAsNumber,
     limit: input("limit").valueAsNumber};
   try { checkSearch(search); return search; } catch { return null; }
 }
 
 function renderOptimize() {
+  byId("exact-through-help").textContent = tr("exactThroughHelp", DEFAULT_EXACT_THROUGH, MAX_EXACT_STUDENTS);
+  renderMessage("cutoff-error", validCutoff(exactThroughField.valueAsNumber) ? null : ["exactThroughInvalid", MAX_EXACT_STUDENTS], "error");
   const usingPrepared = select("source").value === "prepared";
   activeData = usingPrepared ? prepared : uploadedMatrix;
   activeSearch = null;
@@ -404,21 +411,25 @@ function renderOptimize() {
   if (activeData && displayData) {
     const plan = usingPrepared ? planPrepared : optimizeControls.compute(activeData.ids.length);
     if (usingPrepared && plan) renderPlan(byId("prepared-plan-summary"), plan, activeData.ids.length);
-    const exactThrough = input("exact-through").valueAsNumber;
-    const relaxed = select("objective").value === "RELAX";
-    const validCutoff = relaxed || validExactThrough(exactThrough);
-    const heuristic = relaxed || (validCutoff && activeData.ids.length > exactThrough);
-    visible("exact-through-field", !relaxed);
-    visible("exact-through-help", !relaxed);
+    const n = activeData.ids.length;
+    const context = [usingPrepared, n, cutoff].join("/");
+    input("method-EXACT").disabled = n > MAX_EXACT_STUDENTS;
+    for (const name of ["MAXIMIN", "RELAX", "SUM"]) input("method-" + name).disabled = n <= 10;
+    visible("heuristic-disabled", n <= 10);
+    visible("exact-disabled", n > MAX_EXACT_STUDENTS);
+    if (methodContext !== context) {
+      methodContext = context;
+      input(n <= cutoff ? "method-EXACT" : "method-MAXIMIN").checked = true;
+      select("criterion").value = "MAXIMIN";
+    }
+    const relaxed = selectedMethod() === "RELAX";
+    const heuristic = selectedMethod() !== "EXACT";
+    visible("exact-options", !heuristic);
     visible("heuristic-fields", heuristic);
     visible("candidate-limit-help", heuristic);
     visible("threshold-field", relaxed);
-    visible("method", validCutoff);
-    byId("method").textContent = tr(relaxed ? "relaxMethod" : heuristic ? "heuristic" : "exact");
-    byId("exact-through-help").textContent = tr("exactThroughHelp", DEFAULT_EXACT_THROUGH, MAX_EXACT_STUDENTS);
     activeSearch = readSearch(activeData, plan);
-    if (!validCutoff) invalidOptions = ["exactThroughInvalid", MAX_EXACT_STUDENTS];
-    else if (plan?.sizes.length && !activeSearch) invalidOptions = ["invalidSearch"];
+    if (plan?.sizes.length && !activeSearch) invalidOptions = ["invalidSearch"];
     if (activeSearch) calculationKey = JSON.stringify([activeData.ids, activeSearch]);
   }
   if (runKey !== calculationKey && (runKey || job || output)) {
@@ -466,18 +477,9 @@ function histogram(data: Dataset, groups: Groups) {
   host.replaceChildren(item("h3", tr("histogram")), legend, plot, details);
 }
 
-function renderExportAction() {
-  const hasAlternatives = (output?.candidates.length ?? 0) > 1;
-  visible("export-hint", hasAlternatives);
-  const button = byId("export-result");
-  button.textContent = tr(hasAlternatives && exportModifier ? "exportAll" : "exportResult");
-  if (hasAlternatives) button.setAttribute("aria-describedby", "export-hint");
-  else button.removeAttribute("aria-describedby");
-}
-
 function renderResults() {
   visible("results", Boolean(output));
-  renderExportAction();
+  byId<HTMLButtonElement>("export-all").disabled = (output?.candidates.length ?? 0) < 2;
   if (!output) return;
   const selector = select("candidate"), selected = Math.min(Number(selector.value), output.candidates.length - 1) || 0;
   selector.replaceChildren();
@@ -600,13 +602,14 @@ function stop() {
 }
 
 function refresh() { renderPrepare(); renderOptimize(); renderResults(); }
-function changeTab(destination: "prepare" | "optimize", focus = false) {
-  for (const key of ["prepare", "optimize"]) {
+const tabs = ["prepare", "optimize", "defaults"] as const;
+function changeTab(destination: typeof tabs[number], focus = false) {
+  for (const key of tabs) {
     const active = key === destination, tab = byId("tab-" + key);
     visible(key, active); tab.setAttribute("aria-selected", String(active)); tab.tabIndex = active ? 0 : -1;
     if (active && focus) tab.focus();
   }
-  if (destination === "prepare") prepareTable(); else optimizeTable();
+  if (destination === "prepare") prepareTable(); else if (destination === "optimize") optimizeTable();
 }
 
 function applyLocale(next: Locale) {
@@ -623,17 +626,27 @@ function browserLocale(): Locale {
   return "en";
 }
 
+const validCutoff = (n: number) => validExactThrough(n) && n >= 10;
 const exactThroughField = input("exact-through");
 exactThroughField.max = String(MAX_EXACT_STUDENTS);
 exactThroughField.value = String(DEFAULT_EXACT_THROUGH);
 try {
   const saved = localStorage.getItem(exactThroughKey);
-  if (saved !== null && /^\d+$/.test(saved) && validExactThrough(Number(saved))) exactThroughField.value = saved;
+  if (saved !== null && /^\d+$/.test(saved) && validExactThrough(Number(saved))) exactThroughField.value = String(Math.max(10, Number(saved)));
 } catch { /* The session can still use a custom limit. */ }
-exactThroughField.addEventListener("input", refresh);
+let cutoff = exactThroughField.valueAsNumber;
+exactThroughField.addEventListener("input", () => {
+  if (validCutoff(exactThroughField.valueAsNumber)) cutoff = exactThroughField.valueAsNumber;
+  refresh();
+});
 exactThroughField.addEventListener("change", () => {
   const value = exactThroughField.valueAsNumber;
-  if (!validExactThrough(value)) return;
+  if (!validCutoff(value)) {
+    exactThroughField.value = String(cutoff);
+    refresh();
+    return;
+  }
+  cutoff = value;
   try { localStorage.setItem(exactThroughKey, String(value)); } catch { /* Session only. */ }
   refresh();
 });
@@ -648,12 +661,14 @@ select("language").addEventListener("change", event => {
   try { localStorage.setItem(languageKey, lang); } catch { /* Session only. */ }
   applyLocale(lang);
 });
-for (const key of ["prepare", "optimize"] as const) byId("tab-" + key).addEventListener("click", () => changeTab(key));
+for (const key of tabs) byId("tab-" + key).addEventListener("click", () => changeTab(key));
 document.querySelector(".tabs")!.addEventListener("keydown", event => {
   const key = (event as KeyboardEvent).key;
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
   event.preventDefault();
-  const destination = key === "Home" ? "prepare" : key === "End" ? "optimize" : byId("prepare").hidden ? "prepare" : "optimize";
+  const index = tabs.findIndex(name => !byId(name).hidden);
+  const destination = key === "Home" ? tabs[0] : key === "End" ? tabs[tabs.length - 1]
+    : tabs[(index + (key === "ArrowLeft" ? -1 : 1) + tabs.length) % tabs.length];
   changeTab(destination, true);
 });
 byId("continue").addEventListener("click", () => {
@@ -664,6 +679,8 @@ byId("demo").addEventListener("click", () => {
   setQuestionnaire({text: RESOURCES.demoQuestionnaire, name: ""}, true);
 });
 byId("reset-settings").addEventListener("click", () => {
+  exactThroughField.value = String(DEFAULT_EXACT_THROUGH);
+  exactThroughField.dispatchEvent(new Event("change"));
   settings = structuredClone(RESOURCES.defaults); syncSettingsInputs(); storeSettings(); refresh();
 });
 byId("export-settings").addEventListener("click", () => {
@@ -674,35 +691,29 @@ byId("download-matrix").addEventListener("click", () => {
 });
 input("top-count").addEventListener("input", () => { topCountEdited = true; refresh(); });
 for (const id of ["grade-enabled", "grades-paste", "suppress-enabled", "suppress-pattern",
-  "promote-enabled", "promote-pattern", "source", "objective", "threshold", "seconds", "limit"]) {
+  "promote-enabled", "promote-pattern", "source", "criterion", "threshold", "seconds", "limit"]) {
   byId(id).addEventListener("input", refresh);
 }
+document.querySelectorAll('input[name="method"]').forEach(field => field.addEventListener("change", refresh));
 byId("run").addEventListener("click", () => { if (job) stop(); else begin(); });
 select("candidate").addEventListener("change", renderResults);
 for (const [id, mode] of [["retry-maximin", "MAXIMIN"], ["retry-sum", "SUM"]]) {
   byId(id).addEventListener("click", () => {
     if (!offerRelaxRetry || job || activeSearch?.mode !== "RELAX") return;
-    select("objective").value = mode;
+    input("method-" + mode).checked = true;
     refresh();
     begin();
   });
 }
 
-function setExportModifier(pressed: boolean) {
-  if (exportModifier === pressed) return;
-  exportModifier = pressed;
-  renderExportAction();
-}
-window.addEventListener("keydown", event => setExportModifier(event.altKey && !event.getModifierState("AltGraph")));
-window.addEventListener("keyup", event => setExportModifier(event.altKey && !event.getModifierState("AltGraph")));
-window.addEventListener("blur", () => setExportModifier(false));
-byId("export-result").addEventListener("click", event => {
-  if (!output) return;
-  const all = output.candidates.length > 1 && (exportModifier || (event.altKey && !event.getModifierState("AltGraph")));
+function exportResults(all: boolean) {
+  if (!output || (all && output.candidates.length < 2)) return;
   const candidates = all ? output.candidates : [output.candidates[Number(select("candidate").value)]];
   const name = all ? "yukari_team_candidates.csv" : "yukari_team_assignment.csv";
   download(name, resultCSV(output.data, candidates, output.mode, all), "text/csv;charset=utf-8");
-});
+}
+byId("export-all").addEventListener("click", () => exportResults(true));
+byId("export-result").addEventListener("click", () => exportResults(false));
 changeTab("prepare");
 applyLocale(initialLocale);
 

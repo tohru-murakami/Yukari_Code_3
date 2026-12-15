@@ -59,16 +59,14 @@ test("CSV validates unicode identifiers and translations", async ({page})=>{
   for(const id of ids) expect(csv).toContain(id);
 });
 
-test("exact ties, result selection and modifier export @smoke", async ({page})=>{
+test("exact ties, result selection and separate CSV exports @smoke", async ({page})=>{
   await matrix(page,uniform(4));
   await page.locator("#run").click();
   await expect(page.locator("#candidate option")).toHaveCount(3);
   await page.locator("#candidate").selectOption("2");
   await expect(page.locator("#results-table")).toContainText("QA0; QA3");
-  await page.keyboard.down("Alt");
-  await expect(page.locator("#export-result")).toHaveText("Export all candidates (CSV)");
-  const csv=await download(page,()=>page.locator("#export-result").click({modifiers:["Alt"]}));
-  await page.keyboard.up("Alt");
+  await expect(page.locator("#export-all")).toHaveText("Export all results (CSV)");
+  const csv=await download(page,()=>page.locator("#export-all").click());
   await expect(page.locator("#export-result")).toHaveText("Export results (CSV)");
   expect(csv.split(/\r?\n/).filter(line=>/^[123],1,/.test(line))).toHaveLength(3);
   await page.locator("#matrix-file input").setInputFiles(uniform(6));
@@ -82,34 +80,37 @@ test("exact ties, result selection and modifier export @smoke", async ({page})=>
 });
 
 test("relaxation distinguishes impossibility from timeout and reruns by request", async ({page})=>{
-  await matrix(page,fixture("star.csv","ID,A,B,C,D\nA,0,8,8,8\nB,8,0,6,6\nC,8,6,0,6\nD,8,6,6,0\n"));
-  await page.locator("#objective").selectOption("RELAX");
+  // Three hubs give every student three neighbors at 8, but four triples cannot all contain a hub.
+  const ids=Array.from({length:12},(_,i)=>"S"+i);
+  const rows=ids.map((id,i)=>[id,...ids.map((_,j)=>i===j?0:i<3||j<3?8:6)]);
+  await matrix(page,fixture("star.csv",[["ID",...ids],...rows].map(row=>row.join(",")).join("\n")));
+  await page.locator("#method-RELAX").check();
   await expect(page.locator("#threshold")).toHaveValue("4");
   await page.locator("#seconds").fill("1");
   await page.locator("#threshold").fill("9");
   await page.locator("#run").click();
   await expect(page.locator("#search-note")).toContainText("No assignment can meet");
   await expect(page.locator("#results")).toBeHidden();
-  await expect(page.locator("#objective")).toHaveValue("RELAX");
+  await expect(page.locator("#method-RELAX")).toBeChecked();
   await page.locator("#retry-maximin").click();
   await expect(page.locator("#results")).toBeVisible();
-  await expect(page.locator("#objective")).toHaveValue("MAXIMIN");
-  await page.locator("#objective").selectOption("RELAX");
+  await expect(page.locator("#method-MAXIMIN")).toBeChecked();
+  await page.locator("#method-RELAX").check();
   await page.locator("#threshold").fill("8");
   await page.locator("#run").click();
   await expect(page.locator("#search-note")).toContainText("within the search time");
   await expect(page.locator("#results")).toBeHidden();
-  await expect(page.locator("#objective")).toHaveValue("RELAX");
+  await expect(page.locator("#method-RELAX")).toBeChecked();
   await page.locator("#retry-sum").click();
   await expect(page.locator("#results")).toBeVisible();
-  await expect(page.locator("#objective")).toHaveValue("SUM");
+  await expect(page.locator("#method-SUM")).toBeChecked();
 });
 
 test("invalid input is reported and 120-student search can stop and restart", async ({page})=>{
   await matrix(page,fixture("invalid.csv","ID,A,B\nA,0,3\nB,4,0\n"));
   await expect(page.locator("#matrix-note")).toContainText("not symmetric");
   await page.locator("#matrix-file input").setInputFiles(fileURLToPath(sample));
-  await expect(page.locator("#method")).toHaveText("Heuristic search");
+  await expect(page.locator("#method-MAXIMIN")).toBeChecked();
   await page.locator("#seconds").fill("3");
   await page.locator("#run").click();
   await expect(page.locator("#search-clock")).toBeVisible();
@@ -130,8 +131,21 @@ test("tab-separated grades accept pasted text and settings persist after reload"
   await page.keyboard.insertText(Array.from({length:10},(_,i)=>"S"+String(i+1).padStart(2,"0")+"\t"+(90-i)).join("\n"));
   await expect(page.locator("#grade-details tbody tr")).toHaveCount(2);
   await page.locator("#continue").click();
-  await page.locator("#exact-through").fill("9");
-  await page.locator("#objective").focus();
+  await page.locator("#tab-defaults").click();
+  await page.locator("#exact-through").fill("10");
+  await page.locator("#tab-optimize").click();
   await page.reload();
-  await expect(page.locator("#exact-through")).toHaveValue("9");
+  await expect(page.locator("#exact-through")).toHaveValue("10");
+});
+
+test("search defaults and manual selection limits", async ({page})=>{
+  for (const n of [10,11,20,21,25,26]) {
+    const file=uniform(n);
+    await matrix(page,{...file,name:"matrix-"+n+".csv"});
+    await expect(page.locator("#optimizer-plan")).toContainText(n+" students");
+    await expect(page.locator(n<=20?"#method-EXACT":"#method-MAXIMIN")).toBeChecked();
+    await expect(page.locator("#method-EXACT")).toHaveJSProperty("disabled",n>25);
+    for (const method of ["MAXIMIN","RELAX","SUM"])
+      await expect(page.locator("#method-"+method)).toHaveJSProperty("disabled",n<=10);
+  }
 });

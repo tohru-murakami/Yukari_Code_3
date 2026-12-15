@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EPA/driCCDRbfyULM7PJy23es5zRS4JO/fJzBq4o6T4='; style-src 'sha256-v8FxIImED9XQ/5BZj12E5lBGX4TZudtTAozy//Ao94I='; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KGpzWcOY5ATQulfyGRku7Lqslk9bngOuO53p2r8L1c8='; style-src 'sha256-n4VCpIp7pcldt2PLZzvjGehrhvVZfH7VUedFKPHJyCM='; worker-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Yukari 3 · Team Assignment</title>
 <style>:root {
   color-scheme: light;
@@ -31,8 +31,8 @@ p { margin: 8px 0; }
 .top select { min-width: 110px; }
 .tabs { display: flex; gap: 6px; margin-bottom: -1px; }
 button, select, input, textarea { font: inherit; }
-button, select, input:not([type="checkbox"]), textarea { color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: var(--paper); min-width: 0; }
-select, textarea, input:not([type="checkbox"]) { width: 100%; }
+button, select, input:not([type="checkbox"]):not([type="radio"]), textarea { color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: var(--paper); min-width: 0; }
+select, textarea, input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
 button { cursor: pointer; font-weight: 600; }
 button:hover:not(:disabled) { border-color: var(--accent); }
 button:disabled { opacity: .52; cursor: default; }
@@ -61,7 +61,7 @@ summary { cursor: pointer; font-weight: 650; }
 .actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .search-actions { flex-wrap: nowrap; }
 .search-clock { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.export-hint { text-align: right; }
+#export-all:disabled { background: #eee; color: #777; border-color: #ddd; opacity: 1; }
 .drop { border: 1px dashed #ada197; border-radius: 8px; padding: 12px; margin: 8px 0; background: #faf8f5; cursor: pointer; overflow-wrap: anywhere; }
 .drop:hover, .drop:focus-within, .drop.drag { border-color: var(--accent); background: var(--soft); }
 .drop small { color: var(--muted); }
@@ -104,6 +104,14 @@ progress.within::-moz-progress-bar { background: var(--accent); }
 @media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .tabs button { padding-inline: 11px; } .plan-controls { grid-template-columns: 1fr !important; } }
 
+
+
+.export-actions { flex-wrap: nowrap; }
+.check input[type="radio"] { accent-color: var(--accent); flex: none; }
+.check:has(input[type="radio"]:disabled) { color: #888; }
+.method-group { display: block; margin-top: 18px; font-size: .9rem; color: var(--muted); }
+.method-divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+@media (max-width: 540px) { .tabs button { flex: 1; padding-inline: 4px; font-size: .88rem; } }
 </style>
 <header class="top">
   <div><h1>Yukari <span>3</span></h1><p data-t="local"></p></div>
@@ -115,7 +123,28 @@ progress.within::-moz-progress-bar { background: var(--accent); }
   <div class="tabs" role="tablist" aria-label="Yukari">
     <button type="button" id="tab-prepare" role="tab" aria-controls="prepare" data-t="prepare"></button>
     <button type="button" id="tab-optimize" role="tab" aria-controls="optimize" data-t="optimize"></button>
+    <button type="button" id="tab-defaults" role="tab" aria-controls="defaults" data-t="defaults"></button>
   </div>
+  <section class="panel" id="defaults" role="tabpanel" aria-labelledby="tab-defaults" hidden>
+    <section class="card"><h2 data-t="autoMethod"></h2>
+          <label class="compact" id="exact-through-field"><span data-t="exactThrough"></span>
+            <input type="number" id="exact-through" min="10" step="1" aria-describedby="exact-through-help">
+          </label>
+          <p id="exact-through-help" class="field-help"></p>
+      <p id="cutoff-error" class="message error" role="alert" hidden></p>
+    </section>
+        <section class="card">
+          <h2 data-t="settings"></h2>
+          <div id="reference-inputs"></div>
+          <div class="control-grid points" id="points-inputs"></div>
+          <div class="actions">
+            <button type="button" id="reset-settings" data-t="resetSettings"></button>
+            <button type="button" class="primary" id="export-settings" data-t="exportSettings"></button>
+          </div>
+          <div id="settings-file"></div>
+          <p class="message" id="settings-note" aria-live="polite" hidden></p>
+        </section>
+  </section>
   <section class="panel" id="prepare" role="tabpanel" aria-labelledby="tab-prepare">
     <div class="columns">
       <div>
@@ -127,17 +156,7 @@ progress.within::-moz-progress-bar { background: var(--accent); }
           <p id="questionnaire-note" class="message" aria-live="polite" hidden></p>
         </section>
         <section class="card" id="prepare-plan-card" hidden><h2 data-t="plan"></h2><div id="prepare-plan"></div></section>
-        <details class="card">
-          <summary data-t="settings"></summary>
-          <div id="reference-inputs"></div>
-          <div class="control-grid points" id="points-inputs"></div>
-          <div class="actions">
-            <button type="button" id="reset-settings" data-t="resetSettings"></button>
-            <button type="button" class="primary" id="export-settings" data-t="exportSettings"></button>
-          </div>
-          <div id="settings-file"></div>
-          <p class="message" id="settings-note" aria-live="polite" hidden></p>
-        </details>
+
       </div>
       <div id="prepare-data-card" hidden>
         <section class="card">
@@ -192,15 +211,18 @@ progress.within::-moz-progress-bar { background: var(--accent); }
       </div>
       <div>
         <section class="card" id="search-card" hidden>
-          <h2 data-t="objective"></h2>
-          <p id="method" class="badge"></p>
-          <label class="compact" id="exact-through-field"><span data-t="exactThrough"></span>
-            <input type="number" id="exact-through" min="0" step="1" aria-describedby="exact-through-help">
-          </label>
-          <p id="exact-through-help" class="field-help"></p>
-          <label><select id="objective" aria-labelledby="objective-label">
-            <option value="MAXIMIN" data-t="maximin"></option><option value="RELAX" data-t="relax"></option><option value="SUM" data-t="sum"></option>
-          </select><span id="objective-label" class="visually-hidden" data-t="objective"></span></label>
+          <h2 id="objective-label" data-t="objective"></h2>
+          <div role="radiogroup" aria-labelledby="objective-label">
+            <label class="check"><input type="radio" name="method" id="method-EXACT" value="EXACT"><span data-t="exact"></span></label>
+            <p class="field-help" id="exact-disabled" data-t="exactDisabled" hidden></p>
+            <strong class="method-group" data-t="heuristic"></strong>
+            <p class="field-help" id="heuristic-disabled" data-t="heuristicDisabled" hidden></p>
+            <label class="check"><input type="radio" name="method" id="method-MAXIMIN" value="MAXIMIN"><span data-t="maximin"></span></label>
+            <label class="check"><input type="radio" name="method" id="method-RELAX" value="RELAX"><span data-t="relax"></span></label>
+            <label class="check"><input type="radio" name="method" id="method-SUM" value="SUM"><span data-t="sum"></span></label>
+          </div>
+          <hr class="method-divider">
+          <label id="exact-options"><span data-t="criterion"></span><select id="criterion"><option value="MAXIMIN" data-t="maximin"></option><option value="SUM" data-t="sum"></option></select></label>
           <label id="threshold-field" class="compact" hidden><span data-t="relaxFloor"></span><input type="number" id="threshold" min="1" max="10" step="1" value="4"></label>
           <div id="heuristic-fields" class="control-grid" hidden>
             <label><span data-t="seconds"></span><input type="number" id="seconds" min="1" value="5" step="1"></label>
@@ -229,10 +251,10 @@ progress.within::-moz-progress-bar { background: var(--accent); }
       <p id="candidate-order" class="field-help" hidden></p>
       <div class="metrics" id="scores"></div>
       <p id="relax-note" class="message" hidden></p>
-      <div class="actions">
-        <button type="button" class="primary" id="export-result"></button>
+      <div class="actions export-actions">
+        <button type="button" id="export-all" data-t="exportAll" disabled></button>
+        <button type="button" class="primary" id="export-result" data-t="exportResult"></button>
       </div>
-      <p id="export-hint" class="field-help export-hint" data-t="exportAllHint" hidden></p>
       <div id="histogram"></div>
       <div class="scroll-table" id="results-table"></div>
     </section>
@@ -852,7 +874,7 @@ const messages                                           = {
   upload: ["Upload CSV files", "CSVを読み込む", "Unggah berkas CSV"],
   matrixCSV: ["Compatibility matrix CSV", "相性行列CSV", "CSV matriks kecocokan"],
   noPrepared: ["Complete a valid team plan and matrix in Prepare Data.", "データ準備で有効な相性行列と班構成を作成してください。", "Selesaikan matriks dan rencana tim yang valid di Siapkan Data."],
-  objective: ["Objective", "最適化の目的", "Tujuan"],
+  objective: ["Optimization method", "最適化の方法", "Metode optimasi"],
   maximin: ["MAXIMIN: maximize minimum, then total", "MAXIMIN：最低相性を最大化し、次に総和を最大化", "MAXIMIN: maksimalkan minimum, lalu total"],
   relax: ["Respect a minimum score (automatic relaxation)", "最低点の下限を守る（自動緩和）", "Pertahankan batas minimum (pelonggaran otomatis)"],
   relaxFloor: ["Lowest compatibility allowed", "これより下げない最低相性", "Kecocokan terendah yang diizinkan"],
@@ -866,9 +888,14 @@ const messages                                           = {
   retrySum: ["Search again for the best average", "平均相性優先で再探索", "Cari ulang dengan prioritas rata-rata"],
   retrySumHelp: ["Average priority favors overall compatibility even when some pairs have low scores.", "平均相性優先では、低い相性のペアが残っても全体の平均を優先します。", "Prioritas rata-rata mengutamakan kecocokan keseluruhan meski ada pasangan berskor rendah."],
   sum: ["Prioritize average compatibility", "平均相性優先", "Utamakan rata-rata kecocokan"],
-  exactThrough: ["Use exact search through this many students", "厳密探索を使う上限人数", "Jumlah maksimum mahasiswa untuk pencarian eksak"],
-  exactThroughHelp: ["Default: {0}. Above this limit, Yukari uses heuristic search. Enter 0 to always use heuristic search. Maximum: {1}.", "既定値は{0}人です。指定人数を超えると発見的探索になります。0なら常に発見的探索です。設定上限は{1}人です。", "Bawaan: {0}. Di atas batas ini, Yukari memakai pencarian heuristik. Masukkan 0 untuk selalu memakai heuristik. Maksimum: {1}."],
-  exactThroughInvalid: ["Enter a whole number from 0 to {0} for the exact search limit.", "厳密探索の上限を0〜{0}の整数で指定してください。", "Masukkan bilangan bulat dari 0 hingga {0} sebagai batas pencarian eksak."],
+  defaults: ["Settings", "初期設定", "Pengaturan"],
+  autoMethod: ["Default search method", "探索方法の自動選択", "Metode pencarian awal"],
+  criterion: ["Evaluation criterion", "評価基準", "Kriteria penilaian"],
+  exactDisabled: ["Exact search is limited to 25 students.", "厳密探索は25人まで利用できます。", "Pencarian eksak tersedia hingga 25 mahasiswa."],
+  exactThrough: ["Preselect exact search up to", "厳密探索を自動選択する上限人数", "Batas pemilihan otomatis pencarian eksak"],
+  heuristicDisabled: ["For 10 or fewer students, only exact search is available.", "10人以下では厳密探索のみ利用できます。", "Untuk 10 mahasiswa atau kurang, hanya pencarian eksak yang tersedia."],
+  exactThroughHelp: ["Default {0} students. Above this limit, MAXIMIN is preselected. Range 10–{1}. Exact search is limited to {1} students because computation time and memory use grow rapidly as the number of students increases.", "既定値は{0}人です。上限を超えると発見的探索のMAXIMINを選択します。設定範囲は10〜{1}人です。厳密探索では、人数が増えると計算時間とメモリ使用量が急増するため、上限を{1}人としています。", "Bawaan {0} mahasiswa. Di atas batas ini, MAXIMIN dipilih. Rentang 10–{1}. Pencarian eksak dibatasi hingga {1} mahasiswa karena waktu komputasi dan penggunaan memori meningkat pesat seiring bertambahnya jumlah mahasiswa."],
+  exactThroughInvalid: ["Enter a whole number from 10 to {0}.", "10〜{0}の整数で指定してください。", "Masukkan bilangan bulat dari 10 hingga {0}."],
   seconds: ["Search time (seconds)", "探索時間（秒）", "Waktu pencarian (detik)"],
   candidates: ["Maximum candidates", "候補数の上限", "Jumlah maksimum kandidat"],
   candidateLimitHelp: ["The time limit controls the search. This setting caps how many distinct assignments are kept.", "探索の長さは探索時間で決まり、候補数の上限で異なる班分けを何件まで残すかを指定します。", "Batas waktu mengatur lama pencarian. Pengaturan ini membatasi jumlah pembagian berbeda yang disimpan."],
@@ -892,8 +919,7 @@ const messages                                           = {
   scoreTotal: ["Total compatibility", "相性の総和", "Total kecocokan"],
   scoreMean: ["Mean compatibility", "平均相性", "Rata-rata kecocokan"],
   exportResult: ["Export results (CSV)", "結果をCSVで書き出す", "Ekspor hasil (CSV)"],
-  exportAll: ["Export all candidates (CSV)", "すべての候補をCSVで書き出す", "Ekspor semua kandidat (CSV)"],
-  exportAllHint: ["Hold Option (Mac) or Alt (Windows) to export all candidates.", "Option（Mac）またはAlt（Windows）を押しながら、すべての候補を書き出せます。", "Tahan Option (Mac) atau Alt (Windows) untuk mengekspor semua kandidat."],
+  exportAll: ["Export all results (CSV)", "すべての結果をCSVで書き出す", "Ekspor semua hasil (CSV)"],
   histogram: ["Pair compatibility distribution", "ペア相性の分布", "Distribusi kecocokan pasangan"],
   allPairs: ["All pairs", "全ペア", "Semua pasangan"],
   teamPairs: ["Within teams", "班内のペア", "Pasangan dalam tim"],
@@ -1243,11 +1269,12 @@ let topCountEdited = false;
 let job             = null, output                      = null;
 let searchMessage                 = null, searchTone = "";
 let offerRelaxRetry = false;
-let exportModifier = false;
+
 const prepareTable = matrixPreview("prepared-table", () => prepared);
 const optimizeTable = matrixPreview("optimizer-table", () => activeData);
 
 function setQuestionnaire(state           , demo = false) {
+  methodContext = "";
   questionnaire = null; questionnaireError = null; fileGrades = null; topCountEdited = false;
   gradePicker.clear();
   byId                     ("grades-paste").value = demo ? RESOURCES.demoGrades : "";
@@ -1262,6 +1289,7 @@ const questionnairePicker = fileControl("questionnaire-file", "questionnaire", "
   byId                   ("questionnaire-action"));
 const gradePicker = fileControl("grade-file", "gradesCSV", ".csv", state => { fileGrades = state; refresh(); });
 fileControl("matrix-file", "matrixCSV", ".csv", state => {
+  methodContext = "";
   uploadedMatrix = null; uploadedMatrixError = null;
   if (state && "error" in state) uploadedMatrixError = state.error;
   else if (state) {
@@ -1340,17 +1368,22 @@ function renderPrepare() {
   if (!byId("prepare").hidden) prepareTable();
 }
 
+let methodContext = "";
+const selectedMethod = () => document.querySelector                  ('input[name="method"]:checked') .value;
 function readSearch(data         , plan             )                {
   if (!plan?.sizes.length) return null;
-  const mode = select("objective").value        ;
+  const method = selectedMethod();
+  const mode = (method === "EXACT" ? select("criterion").value : method)        ;
   const search         = {values: data.values, sizes: plan.sizes, mode,
-    threshold: input("threshold").valueAsNumber, exactThrough: mode === "RELAX" ? undefined : input("exact-through").valueAsNumber,
+    threshold: input("threshold").valueAsNumber, exactThrough: method === "EXACT" ? MAX_EXACT_STUDENTS : 0,
     seconds: input("seconds").valueAsNumber,
     limit: input("limit").valueAsNumber};
   try { checkSearch(search); return search; } catch { return null; }
 }
 
 function renderOptimize() {
+  byId("exact-through-help").textContent = tr("exactThroughHelp", DEFAULT_EXACT_THROUGH, MAX_EXACT_STUDENTS);
+  renderMessage("cutoff-error", validCutoff(exactThroughField.valueAsNumber) ? null : ["exactThroughInvalid", MAX_EXACT_STUDENTS], "error");
   const usingPrepared = select("source").value === "prepared";
   activeData = usingPrepared ? prepared : uploadedMatrix;
   activeSearch = null;
@@ -1368,21 +1401,25 @@ function renderOptimize() {
   if (activeData && displayData) {
     const plan = usingPrepared ? planPrepared : optimizeControls.compute(activeData.ids.length);
     if (usingPrepared && plan) renderPlan(byId("prepared-plan-summary"), plan, activeData.ids.length);
-    const exactThrough = input("exact-through").valueAsNumber;
-    const relaxed = select("objective").value === "RELAX";
-    const validCutoff = relaxed || validExactThrough(exactThrough);
-    const heuristic = relaxed || (validCutoff && activeData.ids.length > exactThrough);
-    visible("exact-through-field", !relaxed);
-    visible("exact-through-help", !relaxed);
+    const n = activeData.ids.length;
+    const context = [usingPrepared, n, cutoff].join("/");
+    input("method-EXACT").disabled = n > MAX_EXACT_STUDENTS;
+    for (const name of ["MAXIMIN", "RELAX", "SUM"]) input("method-" + name).disabled = n <= 10;
+    visible("heuristic-disabled", n <= 10);
+    visible("exact-disabled", n > MAX_EXACT_STUDENTS);
+    if (methodContext !== context) {
+      methodContext = context;
+      input(n <= cutoff ? "method-EXACT" : "method-MAXIMIN").checked = true;
+      select("criterion").value = "MAXIMIN";
+    }
+    const relaxed = selectedMethod() === "RELAX";
+    const heuristic = selectedMethod() !== "EXACT";
+    visible("exact-options", !heuristic);
     visible("heuristic-fields", heuristic);
     visible("candidate-limit-help", heuristic);
     visible("threshold-field", relaxed);
-    visible("method", validCutoff);
-    byId("method").textContent = tr(relaxed ? "relaxMethod" : heuristic ? "heuristic" : "exact");
-    byId("exact-through-help").textContent = tr("exactThroughHelp", DEFAULT_EXACT_THROUGH, MAX_EXACT_STUDENTS);
     activeSearch = readSearch(activeData, plan);
-    if (!validCutoff) invalidOptions = ["exactThroughInvalid", MAX_EXACT_STUDENTS];
-    else if (plan?.sizes.length && !activeSearch) invalidOptions = ["invalidSearch"];
+    if (plan?.sizes.length && !activeSearch) invalidOptions = ["invalidSearch"];
     if (activeSearch) calculationKey = JSON.stringify([activeData.ids, activeSearch]);
   }
   if (runKey !== calculationKey && (runKey || job || output)) {
@@ -1430,18 +1467,9 @@ function histogram(data         , groups        ) {
   host.replaceChildren(item("h3", tr("histogram")), legend, plot, details);
 }
 
-function renderExportAction() {
-  const hasAlternatives = (output?.candidates.length ?? 0) > 1;
-  visible("export-hint", hasAlternatives);
-  const button = byId("export-result");
-  button.textContent = tr(hasAlternatives && exportModifier ? "exportAll" : "exportResult");
-  if (hasAlternatives) button.setAttribute("aria-describedby", "export-hint");
-  else button.removeAttribute("aria-describedby");
-}
-
 function renderResults() {
   visible("results", Boolean(output));
-  renderExportAction();
+  byId                   ("export-all").disabled = (output?.candidates.length ?? 0) < 2;
   if (!output) return;
   const selector = select("candidate"), selected = Math.min(Number(selector.value), output.candidates.length - 1) || 0;
   selector.replaceChildren();
@@ -1564,13 +1592,14 @@ function stop() {
 }
 
 function refresh() { renderPrepare(); renderOptimize(); renderResults(); }
-function changeTab(destination                        , focus = false) {
-  for (const key of ["prepare", "optimize"]) {
+const tabs = ["prepare", "optimize", "defaults"]         ;
+function changeTab(destination                     , focus = false) {
+  for (const key of tabs) {
     const active = key === destination, tab = byId("tab-" + key);
     visible(key, active); tab.setAttribute("aria-selected", String(active)); tab.tabIndex = active ? 0 : -1;
     if (active && focus) tab.focus();
   }
-  if (destination === "prepare") prepareTable(); else optimizeTable();
+  if (destination === "prepare") prepareTable(); else if (destination === "optimize") optimizeTable();
 }
 
 function applyLocale(next        ) {
@@ -1587,17 +1616,27 @@ function browserLocale()         {
   return "en";
 }
 
+const validCutoff = (n        ) => validExactThrough(n) && n >= 10;
 const exactThroughField = input("exact-through");
 exactThroughField.max = String(MAX_EXACT_STUDENTS);
 exactThroughField.value = String(DEFAULT_EXACT_THROUGH);
 try {
   const saved = localStorage.getItem(exactThroughKey);
-  if (saved !== null && /^\d+$/.test(saved) && validExactThrough(Number(saved))) exactThroughField.value = saved;
+  if (saved !== null && /^\d+$/.test(saved) && validExactThrough(Number(saved))) exactThroughField.value = String(Math.max(10, Number(saved)));
 } catch { /* The session can still use a custom limit. */ }
-exactThroughField.addEventListener("input", refresh);
+let cutoff = exactThroughField.valueAsNumber;
+exactThroughField.addEventListener("input", () => {
+  if (validCutoff(exactThroughField.valueAsNumber)) cutoff = exactThroughField.valueAsNumber;
+  refresh();
+});
 exactThroughField.addEventListener("change", () => {
   const value = exactThroughField.valueAsNumber;
-  if (!validExactThrough(value)) return;
+  if (!validCutoff(value)) {
+    exactThroughField.value = String(cutoff);
+    refresh();
+    return;
+  }
+  cutoff = value;
   try { localStorage.setItem(exactThroughKey, String(value)); } catch { /* Session only. */ }
   refresh();
 });
@@ -1612,12 +1651,14 @@ select("language").addEventListener("change", event => {
   try { localStorage.setItem(languageKey, lang); } catch { /* Session only. */ }
   applyLocale(lang);
 });
-for (const key of ["prepare", "optimize"]         ) byId("tab-" + key).addEventListener("click", () => changeTab(key));
+for (const key of tabs) byId("tab-" + key).addEventListener("click", () => changeTab(key));
 document.querySelector(".tabs") .addEventListener("keydown", event => {
   const key = (event                 ).key;
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
   event.preventDefault();
-  const destination = key === "Home" ? "prepare" : key === "End" ? "optimize" : byId("prepare").hidden ? "prepare" : "optimize";
+  const index = tabs.findIndex(name => !byId(name).hidden);
+  const destination = key === "Home" ? tabs[0] : key === "End" ? tabs[tabs.length - 1]
+    : tabs[(index + (key === "ArrowLeft" ? -1 : 1) + tabs.length) % tabs.length];
   changeTab(destination, true);
 });
 byId("continue").addEventListener("click", () => {
@@ -1628,6 +1669,8 @@ byId("demo").addEventListener("click", () => {
   setQuestionnaire({text: RESOURCES.demoQuestionnaire, name: ""}, true);
 });
 byId("reset-settings").addEventListener("click", () => {
+  exactThroughField.value = String(DEFAULT_EXACT_THROUGH);
+  exactThroughField.dispatchEvent(new Event("change"));
   settings = structuredClone(RESOURCES.defaults); syncSettingsInputs(); storeSettings(); refresh();
 });
 byId("export-settings").addEventListener("click", () => {
@@ -1638,35 +1681,29 @@ byId("download-matrix").addEventListener("click", () => {
 });
 input("top-count").addEventListener("input", () => { topCountEdited = true; refresh(); });
 for (const id of ["grade-enabled", "grades-paste", "suppress-enabled", "suppress-pattern",
-  "promote-enabled", "promote-pattern", "source", "objective", "threshold", "seconds", "limit"]) {
+  "promote-enabled", "promote-pattern", "source", "criterion", "threshold", "seconds", "limit"]) {
   byId(id).addEventListener("input", refresh);
 }
+document.querySelectorAll('input[name="method"]').forEach(field => field.addEventListener("change", refresh));
 byId("run").addEventListener("click", () => { if (job) stop(); else begin(); });
 select("candidate").addEventListener("change", renderResults);
 for (const [id, mode] of [["retry-maximin", "MAXIMIN"], ["retry-sum", "SUM"]]) {
   byId(id).addEventListener("click", () => {
     if (!offerRelaxRetry || job || activeSearch?.mode !== "RELAX") return;
-    select("objective").value = mode;
+    input("method-" + mode).checked = true;
     refresh();
     begin();
   });
 }
 
-function setExportModifier(pressed         ) {
-  if (exportModifier === pressed) return;
-  exportModifier = pressed;
-  renderExportAction();
-}
-window.addEventListener("keydown", event => setExportModifier(event.altKey && !event.getModifierState("AltGraph")));
-window.addEventListener("keyup", event => setExportModifier(event.altKey && !event.getModifierState("AltGraph")));
-window.addEventListener("blur", () => setExportModifier(false));
-byId("export-result").addEventListener("click", event => {
-  if (!output) return;
-  const all = output.candidates.length > 1 && (exportModifier || (event.altKey && !event.getModifierState("AltGraph")));
+function exportResults(all         ) {
+  if (!output || (all && output.candidates.length < 2)) return;
   const candidates = all ? output.candidates : [output.candidates[Number(select("candidate").value)]];
   const name = all ? "yukari_team_candidates.csv" : "yukari_team_assignment.csv";
   download(name, resultCSV(output.data, candidates, output.mode, all), "text/csv;charset=utf-8");
-});
+}
+byId("export-all").addEventListener("click", () => exportResults(true));
+byId("export-result").addEventListener("click", () => exportResults(false));
 changeTab("prepare");
 applyLocale(initialLocale);
 

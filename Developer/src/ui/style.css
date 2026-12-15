@@ -25,8 +25,8 @@ p { margin: 8px 0; }
 .top select { min-width: 110px; }
 .tabs { display: flex; gap: 6px; margin-bottom: -1px; }
 button, select, input, textarea { font: inherit; }
-button, select, input:not([type="checkbox"]), textarea { color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: var(--paper); min-width: 0; }
-select, textarea, input:not([type="checkbox"]) { width: 100%; }
+button, select, input:not([type="checkbox"]):not([type="radio"]), textarea { color: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: var(--paper); min-width: 0; }
+select, textarea, input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
 button { cursor: pointer; font-weight: 600; }
 button:hover:not(:disabled) { border-color: var(--accent); }
 button:disabled { opacity: .52; cursor: default; }
@@ -55,7 +55,7 @@ summary { cursor: pointer; font-weight: 650; }
 .actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .search-actions { flex-wrap: nowrap; }
 .search-clock { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.export-hint { text-align: right; }
+#export-all:disabled { background: #eee; color: #777; border-color: #ddd; opacity: 1; }
 .drop { border: 1px dashed #ada197; border-radius: 8px; padding: 12px; margin: 8px 0; background: #faf8f5; cursor: pointer; overflow-wrap: anywhere; }
 .drop:hover, .drop:focus-within, .drop.drag { border-color: var(--accent); background: var(--soft); }
 .drop small { color: var(--muted); }
@@ -98,3 +98,11 @@ progress.within::-moz-progress-bar { background: var(--accent); }
 @media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .tabs button { padding-inline: 11px; } .plan-controls { grid-template-columns: 1fr !important; } }
 
+
+
+.export-actions { flex-wrap: nowrap; }
+.check input[type="radio"] { accent-color: var(--accent); flex: none; }
+.check:has(input[type="radio"]:disabled) { color: #888; }
+.method-group { display: block; margin-top: 18px; font-size: .9rem; color: var(--muted); }
+.method-divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+@media (max-width: 540px) { .tabs button { flex: 1; padding-inline: 4px; font-size: .88rem; } }

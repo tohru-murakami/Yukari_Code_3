@@ -15,7 +15,28 @@
   <div class="tabs" role="tablist" aria-label="Yukari">
     <button type="button" id="tab-prepare" role="tab" aria-controls="prepare" data-t="prepare"></button>
     <button type="button" id="tab-optimize" role="tab" aria-controls="optimize" data-t="optimize"></button>
+    <button type="button" id="tab-defaults" role="tab" aria-controls="defaults" data-t="defaults"></button>
   </div>
+  <section class="panel" id="defaults" role="tabpanel" aria-labelledby="tab-defaults" hidden>
+    <section class="card"><h2 data-t="autoMethod"></h2>
+          <label class="compact" id="exact-through-field"><span data-t="exactThrough"></span>
+            <input type="number" id="exact-through" min="10" step="1" aria-describedby="exact-through-help">
+          </label>
+          <p id="exact-through-help" class="field-help"></p>
+      <p id="cutoff-error" class="message error" role="alert" hidden></p>
+    </section>
+        <section class="card">
+          <h2 data-t="settings"></h2>
+          <div id="reference-inputs"></div>
+          <div class="control-grid points" id="points-inputs"></div>
+          <div class="actions">
+            <button type="button" id="reset-settings" data-t="resetSettings"></button>
+            <button type="button" class="primary" id="export-settings" data-t="exportSettings"></button>
+          </div>
+          <div id="settings-file"></div>
+          <p class="message" id="settings-note" aria-live="polite" hidden></p>
+        </section>
+  </section>
   <section class="panel" id="prepare" role="tabpanel" aria-labelledby="tab-prepare">
     <div class="columns">
       <div>
@@ -27,17 +48,7 @@
           <p id="questionnaire-note" class="message" aria-live="polite" hidden></p>
         </section>
         <section class="card" id="prepare-plan-card" hidden><h2 data-t="plan"></h2><div id="prepare-plan"></div></section>
-        <details class="card">
-          <summary data-t="settings"></summary>
-          <div id="reference-inputs"></div>
-          <div class="control-grid points" id="points-inputs"></div>
-          <div class="actions">
-            <button type="button" id="reset-settings" data-t="resetSettings"></button>
-            <button type="button" class="primary" id="export-settings" data-t="exportSettings"></button>
-          </div>
-          <div id="settings-file"></div>
-          <p class="message" id="settings-note" aria-live="polite" hidden></p>
-        </details>
+
       </div>
       <div id="prepare-data-card" hidden>
         <section class="card">
@@ -92,15 +103,18 @@
       </div>
       <div>
         <section class="card" id="search-card" hidden>
-          <h2 data-t="objective"></h2>
-          <p id="method" class="badge"></p>
-          <label class="compact" id="exact-through-field"><span data-t="exactThrough"></span>
-            <input type="number" id="exact-through" min="0" step="1" aria-describedby="exact-through-help">
-          </label>
-          <p id="exact-through-help" class="field-help"></p>
-          <label><select id="objective" aria-labelledby="objective-label">
-            <option value="MAXIMIN" data-t="maximin"></option><option value="RELAX" data-t="relax"></option><option value="SUM" data-t="sum"></option>
-          </select><span id="objective-label" class="visually-hidden" data-t="objective"></span></label>
+          <h2 id="objective-label" data-t="objective"></h2>
+          <div role="radiogroup" aria-labelledby="objective-label">
+            <label class="check"><input type="radio" name="method" id="method-EXACT" value="EXACT"><span data-t="exact"></span></label>
+            <p class="field-help" id="exact-disabled" data-t="exactDisabled" hidden></p>
+            <strong class="method-group" data-t="heuristic"></strong>
+            <p class="field-help" id="heuristic-disabled" data-t="heuristicDisabled" hidden></p>
+            <label class="check"><input type="radio" name="method" id="method-MAXIMIN" value="MAXIMIN"><span data-t="maximin"></span></label>
+            <label class="check"><input type="radio" name="method" id="method-RELAX" value="RELAX"><span data-t="relax"></span></label>
+            <label class="check"><input type="radio" name="method" id="method-SUM" value="SUM"><span data-t="sum"></span></label>
+          </div>
+          <hr class="method-divider">
+          <label id="exact-options"><span data-t="criterion"></span><select id="criterion"><option value="MAXIMIN" data-t="maximin"></option><option value="SUM" data-t="sum"></option></select></label>
           <label id="threshold-field" class="compact" hidden><span data-t="relaxFloor"></span><input type="number" id="threshold" min="1" max="10" step="1" value="4"></label>
           <div id="heuristic-fields" class="control-grid" hidden>
             <label><span data-t="seconds"></span><input type="number" id="seconds" min="1" value="5" step="1"></label>
@@ -129,10 +143,10 @@
       <p id="candidate-order" class="field-help" hidden></p>
       <div class="metrics" id="scores"></div>
       <p id="relax-note" class="message" hidden></p>
-      <div class="actions">
-        <button type="button" class="primary" id="export-result"></button>
+      <div class="actions export-actions">
+        <button type="button" id="export-all" data-t="exportAll" disabled></button>
+        <button type="button" class="primary" id="export-result" data-t="exportResult"></button>
       </div>
-      <p id="export-hint" class="field-help export-hint" data-t="exportAllHint" hidden></p>
       <div id="histogram"></div>
       <div class="scroll-table" id="results-table"></div>
     </section>
