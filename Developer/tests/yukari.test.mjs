@@ -34,6 +34,29 @@ test("development and public samples match their questionnaires", () => {
   }
 });
 
+test("synthetic response styles and adjacent friendships survive CSV import", () => {
+  for (const n of counts) {
+    const raw = read("../Sample Data/Questionnaire and Grades/questionnaire_" + n + ".csv");
+    const rows = core.parseCSV(raw).slice(2).filter(row => row.length > 1);
+    const parsed = core.readQuestionnaire(raw);
+    let omitted = 0, adjacent = 0;
+    for (const [i, row] of rows.entries()) {
+      const ratings = row.slice(3);
+      const blank = ratings.filter((v,j) => i !== j && !v).length;
+      if (blank) {
+        omitted++;
+        assert.ok(blank >= 4 * ratings.filter(v => v === "3").length);
+        ratings.forEach((v,j) => {
+          if (!v && i !== j) assert.equal(parsed.ratings.get(row[0])[j+2], 3);
+        });
+      }
+      if (i+1 < n && +ratings[i+1] >= 4 && +rows[i+1][i+3] >= 4) adjacent++;
+    }
+    assert.equal(omitted, Math.round(n/5));
+    assert.ok(adjacent >= 2);
+  }
+});
+
 test("the bundled demo can export a valid compatibility matrix", () => {
   const questionnaire = core.readQuestionnaire(sample("Questionnaire and Grades/questionnaire_10.csv"));
   assert.equal(questionnaire.ids.length, 10);

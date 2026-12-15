@@ -24,10 +24,10 @@ function generate(n,seed){
   let offset=0;
   // Shuffled study circles. The closest peers share similar availability.
   for(const [k,size] of sizesFor(n).entries()){
-    const profile=n===120?pick([[3,3],[3,4],[4,3],[4,4],[3,2],[2,3]]):pick([[2,3],[3,3],[4,3],[3,4],[4,4],[5,4],[2,2]]);
+    const profile=n===120?pick([[3,3],[3,4],[4,3],[4,4],[3,3],[3,4]]):pick([[2,3],[3,3],[4,3],[3,4],[4,4],[5,4],[2,2]]);
     for(const i of order.slice(offset,offset+size)){
       circle[i]=k;
-      profiles[i]=profile.map(v=>rng()<(n===120 ? .08 : .25)?Math.max(1,Math.min(5,v+pick([-1,1]))):v);
+      profiles[i]=profile.map(v=>rng()<(n===120 ? .03 : .25)?Math.max(1,Math.min(5,v+pick([-1,1]))):v);
     }
     offset+=size;
   }
@@ -43,14 +43,49 @@ function generate(n,seed){
     }else if(close){
       a=pick([4,4,5,5,5]); b=pick([3,4,4,5,5]);
     }else{
-      const base=n===120?pick([1,2,2,3,3,3,3,3,4,4,4,5,5]):pick([1,2,2,3,3,3,3,3,4,4,5]);
+      const base=n===120?pick([1,2,3,3,3,3,3,3,4,4,4,5,5]):pick([1,2,2,3,3,3,3,3,4,4,5]);
       a=base; b=rng()<.46?base:pick([1,2,2,3,3,3,4,4,5]);
     }
     if(rng()<.5)[a,b]=[b,a];
     prefs[i][j]=a; prefs[j][i]=b;
   }
-  const questionnaire=csv([['Questionnaire Data'],['ID','motivation','time',...ids],...ids.map((id,i)=>[id,...profiles[i],...prefs[i]])]);
   const grades=csv([['Student ID','Score'],...ids.map(id=>[id,Math.round(45+26*(rng()+rng()))])]);
+  // Keep grades independent of the response styles and friendship clusters.
+  const count=Math.round(n/5);
+  const people=shuffle(order.slice(1));
+  const strict=people.slice(0,count);
+  const generous=people.slice(count,2*count);
+  for(const [students,ratings] of [[strict,[1,2,2]],[generous,[4,4,5]]]){
+    for(const i of students){
+      const intensity=n===120 ? .25+.18*rng() : .38+.24*rng();
+      for(let j=0;j<n;j++){
+        if(j!==neutral && circle[i]!==circle[j] && rng()<intensity)
+          prefs[i][j]=pick(ratings);
+      }
+    }
+  }
+  // Non-overlapping groups of consecutive IDs with mutual ratings of 4 or 5.
+  const used=new Set([neutral]);
+  const starts=shuffle(ids.slice(0,-1).map((_,i)=>i));
+  let remaining=Math.max(2,Math.ceil(n/14));
+  for(const start of starts){
+    if(used.has(start)||used.has(start+1)) continue;
+    const group=[start,start+1];
+    if(start+2<n && !used.has(start+2) && rng()<.55) group.push(start+2);
+    for(const i of group){
+      used.add(i);
+      for(const j of group) if(i!==j) prefs[i][j]=pick([4,5]);
+    }
+    if(--remaining===0) break;
+  }
+  // Only peer ratings can be omitted. The importer interprets blanks as 3.
+  const eligible=shuffle(ids.map((_,i)=>i)).filter(i=>prefs[i].filter(x=>x===3).length>=2);
+  for(const i of eligible.slice(0,count)){
+    const threes=shuffle(prefs[i].flatMap((x,j)=>x===3?[j]:[]));
+    const omit=Math.round(threes.length*(.90+.10*rng()));
+    for(const j of threes.slice(0,omit)) prefs[i][j]='';
+  }
+  const questionnaire=csv([['Questionnaire Data'],['ID','motivation','time',...ids],...ids.map((id,i)=>[id,...profiles[i],...prefs[i]])]);
   const data=core.buildMatrix(core.readQuestionnaire(questionnaire),settings,[]);
   return {questionnaire,grades,data};
 }
