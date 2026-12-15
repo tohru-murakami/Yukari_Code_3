@@ -1,0 +1,101 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {stripTypeScriptTypes} from 'node:module';
+import {runInNewContext} from 'node:vm';
+const read = p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const core=runInNewContext(['data','solver','relax'].map(x=>stripTypeScriptTypes(read('src/core/'+x+'.ts'))).join('\n')+
+  '\n({seededRandom,readQuestionnaire,buildMatrix,matrixCSV,teamPlan,exactSearch,heuristicSearch,rankCandidates,checkAssignment})',{performance,setTimeout});
+const settings=JSON.parse(read('src/core/default_settings.json'));
+const csv=rows=>rows.map(r=>r.join(',')).join('\n')+'\n';
+const distributed=[10,15,30,120];
+const sizesFor=n=>core.teamPlan(n,n<16?3:4,null).sizes;
+function generate(n,seed){
+  const rng=core.seededRandom(seed);
+  const pick=a=>a[Math.floor(rng()*a.length)];
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(rng()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  const ids=Array.from({length:n},(_,i)=>'S'+String(i+1).padStart(String(n).length,'0'));
+  const order=shuffle(ids.map((_,i)=>i));
+  const circle=[],profiles=[];
+  let offset=0;
+  // Shuffled study circles. The closest peers share similar availability.
+  for(const [k,size] of sizesFor(n).entries()){
+    const profile=n===120?pick([[3,3],[3,4],[4,3],[4,4],[3,2],[2,3]]):pick([[2,3],[3,3],[4,3],[3,4],[4,4],[5,4],[2,2]]);
+    for(const i of order.slice(offset,offset+size)){
+      circle[i]=k;
+      profiles[i]=profile.map(v=>rng()<(n===120 ? .08 : .25)?Math.max(1,Math.min(5,v+pick([-1,1]))):v);
+    }
+    offset+=size;
+  }
+  const neutral=order[0];
+  profiles[neutral]=[3,3];
+  const prefs=ids.map(()=>Array(n).fill(''));
+  for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+    const close=circle[i]===circle[j];
+    let a,b;
+    if(i===neutral||j===neutral){
+      a=b=3;
+      if(!close&&rng()<.45)b=pick([1,2]);
+    }else if(close){
+      a=pick([4,4,5,5,5]); b=pick([3,4,4,5,5]);
+    }else{
+      const base=n===120?pick([1,2,2,3,3,3,3,3,4,4,4,5,5]):pick([1,2,2,3,3,3,3,3,4,4,5]);
+      a=base; b=rng()<.46?base:pick([1,2,2,3,3,3,4,4,5]);
+    }
+    if(rng()<.5)[a,b]=[b,a];
+    prefs[i][j]=a; prefs[j][i]=b;
+  }
+  const questionnaire=csv([['Questionnaire Data'],['ID','motivation','time',...ids],...ids.map((id,i)=>[id,...profiles[i],...prefs[i]])]);
+  const grades=csv([['Student ID','Score'],...ids.map(id=>[id,Math.round(45+26*(rng()+rng()))])]);
+  const data=core.buildMatrix(core.readQuestionnaire(questionnaire),settings,[]);
+  return {questionnaire,grades,data};
+}
+function summarize(values,groups){
+  const h=Array(11).fill(0);
+  for(const g of groups)for(const i of g)for(const j of g)if(j<i)h[values[i][j]]++;
+  const pairs=h.reduce((a,b)=>a+b);
+  return [h.findIndex(x=>x>0),+(h.reduce((s,c,i)=>s+c*i,0)/pairs).toFixed(2),+((h[9]+h[10])*100/pairs).toFixed(1),h.slice(1).join('/')];
+}
+
+for(const n of [10,11,15,20,21,25,26,30,120].filter(n=>!process.argv.includes("--large")||n===120)){
+  const seed=20261215+n*211;
+  const {questionnaire,grades,data}=generate(n,seed);
+  const {values}=data,sizes=sizesFor(n);
+  const all=summarize(values,[values.map((_,i)=>i)]);
+  const search={values,sizes,mode:'MAXIMIN',threshold:6,seconds:5,limit:10,seed:0};
+  const candidates=n<=20?core.exactSearch(search).candidates:await core.heuristicSearch(search,()=>false,()=>{});
+  const best=core.rankCandidates(values,candidates)[0];
+  core.checkAssignment(search,best);
+  const result=summarize(values,best);
+  const rng=core.seededRandom(834+n);
+  const minima=[];
+  for(let trial=0;trial<10000;trial++){
+    const order=values.map((_,i)=>i);
+    for(let i=n-1;i>0;i--){
+      const j=Math.floor(rng()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    let start=0,min=11;
+    for(const size of sizes){
+      for(let i=start;i<start+size;i++)for(let j=start;j<i;j++)
+        min=Math.min(min,values[order[i]][order[j]]);
+      start+=size;
+    }
+    minima.push(min);
+  }
+  minima.sort((a,b)=>a-b);
+  console.log(n,all.join(' '),'->',result.join(' '),'random median minimum',(minima[4999]+minima[5000])/2);
+  if(process.argv.includes('--write')){
+    for(const dir of distributed.includes(n)?['./','../']:['./']){
+      for(const [name,content] of [['Questionnaire and Grades/questionnaire_',questionnaire],['Questionnaire and Grades/grades_',grades],['Compatibility Matrices/compatibility_',core.matrixCSV(data)]]){
+        const file=new URL(dir+'Sample Data/'+name+n+'.csv',import.meta.url);
+        mkdirSync(new URL('.',file),{recursive:true});
+        writeFileSync(file,content);
+      }
+    }
+  }
+}

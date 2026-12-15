@@ -8,7 +8,7 @@ type Verdict = Score & { groups: Groups };
 type Mode = "SUM" | "MAXIMIN";
 
 function loadMatrix(repo: string, students: number): Matrix {
-  const data = readFileSync(join(repo, "Sample Data", "Compatibility Matrices",
+  const data = readFileSync(join(repo, "Developer", "benchmarks", "fixtures",
     `compatibility_${students}.csv`), "utf8").trim().split(/\r?\n/);
   return data.slice(1).map((line) => line.split(",").slice(1).map(Number));
 }

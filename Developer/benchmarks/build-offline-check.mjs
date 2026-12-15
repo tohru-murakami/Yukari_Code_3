@@ -8,7 +8,7 @@ const [repo = fileURLToPath(new URL("../../", import.meta.url)),
 const source = readFileSync(new URL("bench.ts", import.meta.url), "utf8");
 const core = stripTypeScriptTypes(source.slice(source.indexOf("type Matrix"), source.indexOf("const [repo, run, input]")));
 const examples = [14, 120].map(n =>
-  readFileSync(join(repo, "Sample Data", "Compatibility Matrices", `compatibility_${n}.csv`), "utf8"));
+  readFileSync(join(repo, "Developer", "benchmarks", "fixtures", `compatibility_${n}.csv`), "utf8"));
 
 // This probe uses a Blob URL so it has no network destination even if CSP fails.
 const probe = `

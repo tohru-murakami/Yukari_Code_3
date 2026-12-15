@@ -14,7 +14,9 @@ Untuk data kelas sendiri, jatuhkan CSV kuesioner UTF-8 ke area unggah, atau klik
 
 Pengoperasian dasar di Safari pada iPad telah dilaporkan berjalan. Impor dan ekspor CSV, pemilihan kandidat, dan pembukaan berkas secara luring di iPad berada di luar cakupan pengujian ini.
 
-[Data contoh](<../Sample Data/>) tersedia untuk kelas berisi 7–15 dan 120 mahasiswa. Gunakan kuesioner dan nilai untuk ukuran kelas yang sama, atau mulai langsung dari matriks kecocokan.
+[Data contoh](<../Sample Data/>) tersedia untuk kelas berisi 10, 15, 30 dan 120 mahasiswa. Gunakan kuesioner dan nilai untuk ukuran kelas yang sama, atau mulai langsung dari matriks kecocokan.
+
+Contoh sintetis ini dirancang untuk memperlihatkan efek optimasi. Gunakan pengaturan bawaan tanpa penyesuaian nilai dan bandingkan semua pasangan dengan pasangan dalam tim. Hasil pada kelas nyata dapat berbeda.
 
 ## Memilih tujuan pembagian tim
 

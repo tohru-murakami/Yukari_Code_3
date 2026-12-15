@@ -12,24 +12,30 @@ const core = runInNewContext(source + "\n({" +
   "})", {performance, setTimeout});
 const sample = path => read("../../Sample Data/" + path);
 const defaults = core.validateSettings(JSON.parse(read("../src/core/default_settings.json")));
-const counts = [7, 8, 9, 10, 11, 12, 13, 14, 15, 120];
+const counts = [10, 11, 15, 20, 21, 25, 26, 30, 120];
 
-test("all public sample data match their cohort", () => {
+test("development and public samples match their questionnaires", () => {
   for (const n of counts) {
-    const questionnaire = core.readQuestionnaire(sample("Questionnaire and Grades/questionnaire_" + n + ".csv"));
-    const matrix = core.readMatrix(sample("Compatibility Matrices/compatibility_" + n + ".csv"));
+    const example = path => {
+      const text = read("../Sample Data/" + path);
+      if ([10, 15, 30, 120].includes(n)) assert.equal(text, sample(path));
+      return text;
+    };
+    const questionnaire = core.readQuestionnaire(example("Questionnaire and Grades/questionnaire_" + n + ".csv"));
+    const matrix = core.readMatrix(example("Compatibility Matrices/compatibility_" + n + ".csv"));
     assert.equal(questionnaire.ids.length, n);
     assert.equal(matrix.ids.length, n);
-    assert.deepEqual(matrix.ids, questionnaire.ids);
+    assert.deepEqual(matrix, core.buildMatrix(questionnaire, defaults, []));
+    assert.equal(core.compatibilityUpperBound(matrix.values, core.teamPlan(n, n < 16 ? 3 : 4, null).sizes), 6);
     const plan = core.teamPlan(n, n < 16 ? 3 : 4, null);
     assert.equal(plan.issues.length, 0);
-    const grades = core.rankGrades(sample("Questionnaire and Grades/grades_" + n + ".csv"), questionnaire.ids, 2, plan.teams);
+    const grades = core.rankGrades(example("Questionnaire and Grades/grades_" + n + ".csv"), questionnaire.ids, 2, plan.teams);
     assert.equal(grades.ranked.length, 2);
   }
 });
 
 test("the bundled demo can export a valid compatibility matrix", () => {
-  const questionnaire = core.readQuestionnaire(sample("Questionnaire and Grades/questionnaire_demo.csv"));
+  const questionnaire = core.readQuestionnaire(sample("Questionnaire and Grades/questionnaire_10.csv"));
   assert.equal(questionnaire.ids.length, 10);
   const grades = core.rankGrades(sample("Questionnaire and Grades/grades_10.csv"), questionnaire.ids, 2, 4);
   const result = core.buildMatrix(questionnaire, defaults, [{
@@ -43,7 +49,7 @@ test("exact cutoffs and masks above 16 bits preserve the optimal score", () => {
   assert.equal(core.usesHeuristic({values: Array(20)}), false);
   assert.equal(core.usesHeuristic({values: Array(21)}), true);
   assert.equal(core.usesHeuristic({values: Array(21), exactThrough: 21}), false);
-  const data = core.readMatrix(sample("Compatibility Matrices/compatibility_120.csv"));
+  const data = core.readMatrix(read("../benchmarks/fixtures/compatibility_120.csv"));
   const values = data.values.slice(0, 17).map(row => row.slice(0, 17));
   const search = {values, sizes: core.teamPlan(17, 4, null).sizes,
     mode: "MAXIMIN", threshold: 5, seconds: 5, limit: 10};

@@ -52,3 +52,9 @@ Run these commands from the top-level folder to rebuild the benchmark prototype 
 node Developer/benchmarks/build-offline-check.mjs
 node Developer/benchmarks/bench.ts . exact
 ```
+
+## Synthetic samples
+
+Run `node samples.mjs` from Developer to compare the all-pair distribution with within-team scores under default MAXIMIN. Use `node samples.mjs --write` to regenerate CSVs. The nine sizes are 10, 11, 15, 20, 21, 25, 26, 30 and 120. Only 10, 15, 30 and 120 are copied to the public Sample Data folder. The built-in demo uses the public 10-person files. Run `npm run build` after regenerating.
+
+The examples use shuffled study circles and one student whose best compatibility is 6. They illustrate what optimization can do under favorable conditions. They do not estimate performance on real classes. The frozen matrices in benchmarks/fixtures retain the inputs used for older timing and regression checks.

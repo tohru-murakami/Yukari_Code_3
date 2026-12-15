@@ -12,7 +12,7 @@ const solver = js("src/core/solver.ts");
 const worker = [data, solver, js("src/core/relax.ts"), js("src/core/worker.ts")].join("\n");
 const resources = {
   defaults: JSON.parse(read("src/core/default_settings.json")),
-  demoQuestionnaire: read("../Sample Data/Questionnaire and Grades/questionnaire_demo.csv"),
+  demoQuestionnaire: read("../Sample Data/Questionnaire and Grades/questionnaire_10.csv"),
   demoGrades: read("../Sample Data/Questionnaire and Grades/grades_10.csv"),
 };
 const script = "const RESOURCES = " + json(resources) + ";\nconst WORKER_SOURCE = " + json(worker) + ";\n" +

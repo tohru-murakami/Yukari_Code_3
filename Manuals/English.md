@@ -14,7 +14,9 @@ For your own class, drop a UTF-8 questionnaire CSV into the upload area, or sele
 
 Basic operation has been reported in Safari on iPad. CSV import and export, switching candidates, and opening the file offline on iPad were outside this verification.
 
-The [sample data](<../Sample Data/>) cover classes of 7–15 and 120 students. Use the questionnaire and grades for the same class size, or start directly from a compatibility matrix.
+The [sample data](<../Sample Data/>) cover classes of 10, 15, 30 and 120 students. Use the questionnaire and grades for the same class size, or start directly from a compatibility matrix.
+
+These synthetic examples are designed to illustrate optimization. Use the defaults without grade adjustments and compare all pairs with within-team pairs. Results in real classes may differ.
 
 ## Choose a team assignment objective
 
