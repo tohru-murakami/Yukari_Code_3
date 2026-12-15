@@ -21,6 +21,8 @@ Yukariは、実習やグループ学習の班分けを支援するアプリで�
 
 **マニュアル**　[日本語](Manuals/日本語.md) · [English](Manuals/English.md) · [Bahasa Indonesia](<Manuals/Bahasa Indonesia.md>)
 
+[アンケート設計ガイド（日本語草案）](Manuals/Questionnaire_Guide_JA.md)　教員向けの手引きと学生向けの文例
+
 - [サンプルデータ](<Sample Data/>)　10・15・30・120人のアンケート、成績、相性行列
 - [開発者向け資料とソースコード](Developer/)
 
