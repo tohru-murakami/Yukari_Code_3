@@ -35,4 +35,4 @@ Metode Yukari telah diteliti dalam pembentukan tim praktikum diseksi anatomi. Ku
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
-Yukari didistribusikan dengan lisensi MIT. Lihat `Developer/LICENSE` di repositori atau `LICENSE` dalam paket distribusi.
+Yukari 3 didistribusikan dengan lisensi MIT. Lihat `LICENSE` di folder hasil ekstraksi ZIP distribusi atau `Developer/LICENSE` di repositori GitHub.

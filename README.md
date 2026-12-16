@@ -40,4 +40,4 @@ Yukari methodは、解剖実習の班編成を対象に研究された方法で�
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
-MITライセンスで配布しています。リポジトリでは `Developer/LICENSE`、配布用フォルダーでは `LICENSE` をご覧ください。
+Yukari 3はMITライセンスで配布しています。ライセンス全文は、配布ZIPを展開したフォルダー内の `LICENSE`、またはGitHubリポジトリ内の `Developer/LICENSE` をご覧ください。

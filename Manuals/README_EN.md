@@ -35,4 +35,4 @@ The Yukari method was studied in anatomy dissection teams. Cite the paper for th
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
-Distributed under the MIT License. See `Developer/LICENSE` in the repository or `LICENSE` in the distribution.
+Yukari 3 is distributed under the MIT License. See `LICENSE` in the folder extracted from the distribution ZIP or `Developer/LICENSE` in the GitHub repository.
