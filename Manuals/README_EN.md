@@ -25,6 +25,8 @@ Start in **Prepare Data** with a questionnaire or in **Team Assignment** with a 
 
 ## Privacy and system requirements
 
+Use an up-to-date version of Edge or Chrome on Windows 10 or 11, or Safari 15.4 or later on macOS. Browser feature support suggests approximate minimum versions of Chrome or Edge 98, Firefox 94, and Safari 15.4. These minimum versions have not been tested. Automated pre-release browser tests ran on Windows 11, macOS 15, and Ubuntu 24.04. [Test results](https://github.com/tohru-murakami/Yukari_Code_3/actions/runs/49693304487)
+
 Open the local HTML file in a desktop browser. Yukari works offline and processes input and results on your device without transmitting them. Keep responses, matrices and result files private. Prepare a separate roster for students.
 
 ## Background, citation and license

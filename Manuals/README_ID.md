@@ -25,6 +25,8 @@ Mulailah dari **Siapkan Data** jika menggunakan kuesioner atau **Pembagian Tim**
 
 ## Lingkungan penggunaan dan privasi
 
+Gunakan Edge atau Chrome yang sudah diperbarui pada Windows 10 atau 11, atau Safari 15.4 ke atas pada macOS. Berdasarkan dukungan fitur peramban, perkiraan versi minimum adalah Chrome atau Edge 98, Firefox 94, dan Safari 15.4. Versi minimum ini belum diuji. Uji peramban otomatis sebelum rilis dijalankan pada Windows 11, macOS 15, dan Ubuntu 24.04. [Hasil pengujian](https://github.com/tohru-murakami/Yukari_Code_3/actions/runs/49693304487)
+
 Buka berkas HTML lokal di peramban komputer. Yukari dapat digunakan secara luring. Data dan hasil diproses di perangkat Anda tanpa dikirim ke luar. Jaga kerahasiaan jawaban, matriks, dan berkas hasil. Buat daftar anggota tim terpisah untuk mahasiswa.
 
 ## Latar belakang, sitasi, dan lisensi
