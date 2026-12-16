@@ -5,6 +5,8 @@ message: >-
   Murakami et al. (2025), https://doi.org/10.1002/ase.70124.
 type: software
 title: Yukari 3
+version: "3.261216.0"
+date-released: 2026-12-16
 authors:
   - family-names: Murakami
     given-names: Tohru
