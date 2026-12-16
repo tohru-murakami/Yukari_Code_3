@@ -45,3 +45,23 @@ For a private repository, check included minutes and failure-artifact storage be
 Once hosted checks have names and a run history, require **core** and **smoke** on the default branch in repository rules where the plan allows. The release-candidate job creates a downloadable bundle only after all required jobs succeed. It does not publish a GitHub Release. The owner checks the manual results, confirms the commit, and makes the final release decision. Use the artifact from that green run.
 
 When a check fails, inspect `test-output/core.log`, the Playwright JSON or HTML report, and the failure screenshot and trace. The workflow keeps artifacts for 14 days. Fix implementation issues within the agreed specification. Record test changes, including any deleted, skipped, disabled, or loosened assertion, in the PR and Japanese verification report. Ask the owner before changing product requirements. When a second reviewer is available, ask them to review the specification and independently derived expectations before merging.
+
+## Zenodo archiving from the first release
+
+### Before the first public release
+
+- [ ] Review the repository, including its history, for private data and material that cannot be redistributed. Obtain the owner's approval before changing visibility to public.
+- [ ] Once the repository is public, link the owner's GitHub account to the intended [Zenodo account](https://zenodo.org/). Use the production service for published releases.
+- [ ] In the Zenodo profile menu, open **GitHub**, click **Sync now**, and enable the slider for `tohru-murakami/Yukari_Code_3`. Refresh and confirm that the repository is still enabled. See [Zenodo's setup guide](https://help.zenodo.org/docs/vcs/enable-repository/).
+
+### Before publishing each GitHub Release
+
+- [ ] Confirm that the repository is enabled in Zenodo before publishing the release, including the first one. A successful Actions run alone does not confirm this.
+- [ ] Update and validate [CITATION.cff](../CITATION.cff) using the [release numbering policy](README.md#release-numbering). Check the author, license, version and release date. Keep the article DOI under references. Do not reuse the article DOI or an earlier version DOI as the new software DOI.
+- [ ] Use CITATION.cff as the metadata source. Adding a root-level .zenodo.json would [override it](https://help.zenodo.org/docs/vcs/describe-software/citation-file/).
+- [ ] Complete the release checks above on the tagged commit. Attach the tested distribution ZIP to the GitHub Release and obtain the owner's final approval before publishing.
+
+### After publication
+
+- [ ] Check Zenodo for the archived source and verify the title, creator, version, license, and corresponding GitHub release. If the record is missing, inspect the integration status before attempting another release or a manual upload.
+- [ ] Verify that the version DOI resolves to this release. Add it to the GitHub release notes and use it for studies that used this version. Record the all-versions DOI separately for project-wide links.
