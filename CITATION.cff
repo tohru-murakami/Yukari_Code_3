@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: >-
+  Please cite Yukari 3 if you use this software. Report the version or commit
+  and the settings used. If you describe the Yukari method, please also cite
+  Murakami et al. (2025), https://doi.org/10.1002/ase.70124.
+type: software
+title: Yukari 3
+authors:
+  - family-names: Murakami
+    given-names: Tohru
+repository-code: "https://github.com/tohru-murakami/Yukari_Code_3"
+license: MIT
+abstract: >-
+  Yukari 3 is an offline browser application for assigning students to teams
+  in practical classes and group learning. It calculates pairwise compatibility
+  from questionnaire responses or accepts a precomputed compatibility matrix.
+  It supports exact and heuristic optimization for specified team sizes.
+keywords:
+  - team assignment
+  - group learning
+  - medical education
+  - peer compatibility
+  - combinatorial optimization
+references:
+  - type: article
+    title: "Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach"
+    authors:
+      - family-names: Murakami
+        given-names: Tohru
+      - family-names: Araki
+        given-names: Toru
+      - family-names: Tajika
+        given-names: Yuki
+      - family-names: Ueno
+        given-names: Hitoshi
+      - family-names: Ichinose
+        given-names: Sotaro
+      - family-names: Iwasaki
+        given-names: Hirohide
+      - family-names: Yorifuji
+        given-names: Hiroshi
+    journal: Anatomical Sciences Education
+    year: 2025
+    volume: 18
+    issue: 11
+    start: 1262
+    end: 1277
+    doi: "10.1002/ase.70124"
