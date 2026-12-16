@@ -2,7 +2,7 @@
 
 [日本語](../README.md) · [English](README_EN.md) · [Bahasa Indonesia](README_ID.md)
 
-Yukari helps instructors form teams for laboratory classes and group learning. It combines students’ preferences for working together, their motivation and the time they can commit into a compatibility score of 1–10 for each pair. You choose the team sizes. Yukari searches for assignments using the scores of students placed together.
+Yukari helps instructors form teams for practical classes and group learning. It uses questionnaire responses about students’ preferences, motivation, and available time to calculate a compatibility score from 1 to 10 for each pair. Once you set the team sizes, Yukari searches for the best assignments based on the scores of pairs within each team.
 
 ## Try a class of ten
 
@@ -18,6 +18,8 @@ The synthetic example was designed to illustrate the contrast. Results in your c
 Start in **Prepare Data** with a questionnaire or in **Team Assignment** with a compatibility matrix. The manual explains how to split ten students into three teams and how to discourage placing high scorers together.
 
 **Manuals** · [日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
+
+[Questionnaire Design Guide](Questionnaire_Guide_EN.md) — Guidance for instructors and a sample questionnaire for students.
 
 [Sample data](<../Sample Data/>) include questionnaires, grades and matrices for 10, 15, 30 and 120 students.
 

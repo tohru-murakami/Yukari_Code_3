@@ -2,7 +2,7 @@
 
 [日本語](../README.md) · [English](README_EN.md) · [Bahasa Indonesia](README_ID.md)
 
-Yukari membantu pengajar membentuk tim untuk praktikum dan kegiatan belajar kelompok. Yukari menghitung skor kecocokan setiap pasangan mahasiswa pada skala 1–10 berdasarkan preferensi untuk bekerja bersama, motivasi, dan waktu yang dapat mereka luangkan. Pengajar menentukan ukuran tim. Yukari mencari susunan tim berdasarkan skor pasangan dalam tim.
+Yukari membantu pengajar membentuk tim untuk praktikum dan pembelajaran kelompok. Berdasarkan jawaban kuesioner tentang preferensi mahasiswa, motivasi, dan waktu yang tersedia, Yukari menghitung skor kecocokan setiap pasangan mahasiswa pada skala 1–10. Setelah pengajar menentukan ukuran tim, Yukari mencari susunan terbaik berdasarkan skor pasangan dalam setiap tim.
 
 ## Coba dengan sepuluh mahasiswa
 
@@ -18,6 +18,8 @@ Data simulasi ini dirancang agar perbedaannya mudah terlihat. Hasil di kelas And
 Mulailah dari **Siapkan Data** jika menggunakan kuesioner atau **Pembagian Tim** jika sudah memiliki matriks kecocokan. Panduan menjelaskan cara membagi sepuluh mahasiswa menjadi tiga tim dan mengurangi kemungkinan mahasiswa dengan nilai tertinggi berada dalam satu tim.
 
 **Panduan** · [日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
+
+[Panduan Penyusunan Kuesioner](Questionnaire_Guide_ID.md) — Petunjuk bagi pengajar dan contoh kuesioner untuk mahasiswa.
 
 [Data contoh](<../Sample Data/>) mencakup kuesioner, nilai, dan matriks untuk 10, 15, 30, dan 120 mahasiswa.
 

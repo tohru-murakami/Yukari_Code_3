@@ -33,17 +33,25 @@ The [sample data](<../Sample Data/>) cover 10, 15, 30 and 120 students. The ten-
 
 ## 3. Collect questionnaire responses
 
-### 3.1 Suggested questions
+Use a questionnaire to record students’ preferences numerically. The [Questionnaire Design Guide](Questionnaire_Guide_EN.md) includes sample wording for students.
 
-Adapt these examples to your course. They are not verbatim items from the published study. Tell students which course and time period to consider, how responses will be used and who can see them.
+### 3.1 Question formats
 
-| Question | 1 | 3 | 5 |
-|---|---|---|---|
-| How actively would you like to participate in this lab? | Very little | Moderately | Very actively |
-| How much time can you devote to preparation and review during this period? | Little | A moderate amount | A great deal |
-| Would you like to work with this student? | Prefer separate teams | No preference | Strongly prefer working together |
+For motivation, use a five-point Likert-type item to ask how strongly students agree with a statement.
 
-Use 2 and 4 for intermediate responses. Record time on a five-point scale. If you ask about hours, define the five intervals in advance. Ask the last question about each classmate, excluding the respondent.
+> How strongly do you agree with the statement “I’m looking forward to the anatomy lab and want to do my best”?
+
+For a question about availability, give five concrete options.
+
+> The anatomy lab is scheduled to end at 17:30. How late could you stay?
+
+| Score | Motivation | Availability |
+|---|---|---|
+| 5 | Agree | Past 20:00 |
+| 4 | Somewhat agree | Until about 19:00 |
+| 3 | Neither agree nor disagree | Prefer to finish on time, by 18:00 at the latest |
+| 2 | Somewhat disagree | Prefer to finish around 16:45 |
+| 1 | Disagree | Prefer to finish around 16:00 |
 
 ### 3.2 Collect and protect the data
 
@@ -53,7 +61,7 @@ Yukari processes files and results in your browser without transmitting them. Ch
 
 ### 3.3 Prepare the questionnaire CSV
 
-Save the file as UTF-8 CSV. In the four-student example below, each row identifies the respondent. The student IDs across the top identify the classmates being rated.
+Save as UTF-8 CSV. The first three columns give the respondent’s ID, motivation, and available time. Each remaining column is headed by the ID of a student in the roster. This example shows four students.
 
 ```csv
 Questionnaire Data
@@ -68,7 +76,7 @@ S01 gives S02 a 5. S02 gives S01 a 4. The two ratings may differ.
 
 - The first line, `Questionnaire Data`, is optional. Start the header with `ID,motivation,time`, followed by all student IDs.
 - Use unique IDs and the same set of students in rows and columns. A prefix such as S in S01 helps preserve leading zeros.
-- Leave self-ratings blank. Use integers from 1 to 5. A blank motivation, time or peer rating is read as 3.
+- Leave self-ratings blank. Yukari ignores self-ratings of 1–5 when calculating compatibility. Use integers from 1 to 5. A blank motivation, time or peer rating is read as 3.
 - A missing row prevents import. Decide how to handle nonrespondents before collecting data, including whether assigning neutral ratings would be appropriate.
 
 ## 4. Prepare data
@@ -135,6 +143,8 @@ Heuristic search does not guarantee optimality. Automatic relaxation accepts a l
 ### 5.3 Set the time limit or stop a search
 
 Heuristic search defaults to five seconds and up to ten candidates. **Maximum candidates** controls how many distinct assignments are retained, from 1 to 100. Select **Run optimization** to start the timer. **Stop search** lets you inspect valid candidates already found by a heuristic search. Let exact search finish to obtain a proven optimum.
+
+Repeated heuristic searches may produce different candidates. Increasing the time limit to about 30 seconds may yield better assignments.
 
 ## 6. Review the results
 

@@ -33,17 +33,25 @@ Dengan tiga tim, ada 12 pasangan dalam tim. Skor minimum tetap 6 dan rata-rata t
 
 ## 3. Mengumpulkan jawaban kuesioner
 
-### 3.1 Contoh pertanyaan
+Gunakan kuesioner untuk mencatat preferensi mahasiswa dalam bentuk angka. Lihat [Panduan Penyusunan Kuesioner](Questionnaire_Guide_ID.md) untuk contoh pertanyaan bagi mahasiswa.
 
-Sesuaikan contoh ini dengan mata kuliah Anda. Pertanyaan berikut tidak dikutip secara harfiah dari penelitian asli. Jelaskan mata kuliah dan periode yang dimaksud, tujuan penggunaan jawaban, serta siapa yang dapat mengaksesnya.
+### 3.1 Bentuk pertanyaan
 
-| Pertanyaan | 1 | 3 | 5 |
-|---|---|---|---|
-| Seberapa aktif Anda ingin berpartisipasi dalam praktikum ini? | Kurang aktif | Cukup aktif | Sangat aktif |
-| Berapa banyak waktu yang dapat Anda luangkan untuk persiapan dan mengulang materi selama periode ini? | Sedikit | Sedang | Banyak |
-| Apakah Anda ingin bekerja dalam satu tim dengan mahasiswa ini? | Lebih suka berbeda tim | Tidak ada preferensi | Sangat ingin satu tim |
+Untuk mengukur motivasi, gunakan butir tipe Likert dengan lima pilihan yang menunjukkan tingkat persetujuan terhadap suatu pernyataan.
 
-Gunakan 2 dan 4 untuk jawaban di antara kategori tersebut. Catat waktu pada skala lima tingkat. Jika Anda menanyakan jumlah jam, tentukan dahulu rentang jam untuk setiap kategori. Ajukan pertanyaan terakhir untuk setiap teman sekelas selain responden sendiri.
+> Sejauh mana Anda setuju dengan pernyataan “Saya menantikan praktikum anatomi dan ingin berusaha sebaik mungkin”?
+
+Untuk pertanyaan tentang ketersediaan waktu, berikan lima pilihan yang konkret.
+
+> Praktikum anatomi dijadwalkan selesai pukul 17.30. Sampai pukul berapa Anda bisa mengikuti praktikum?
+
+| Skor | Motivasi | Ketersediaan waktu |
+|---|---|---|
+| 5 | Setuju | Bisa lewat pukul 20.00 |
+| 4 | Agak setuju | Sampai sekitar pukul 19.00 |
+| 3 | Netral | Ingin selesai sesuai jadwal, paling lambat pukul 18.00 |
+| 2 | Agak tidak setuju | Ingin selesai sekitar pukul 16.45 |
+| 1 | Tidak setuju | Ingin selesai sekitar pukul 16.00 |
 
 ### 3.2 Pengumpulan dan kerahasiaan data
 
@@ -53,7 +61,7 @@ Yukari memproses berkas dan hasil di peramban tanpa mengirimkannya ke luar. Peri
 
 ### 3.3 Menyiapkan CSV kuesioner
 
-Simpan sebagai CSV dengan pengodean UTF-8. Pada contoh empat mahasiswa berikut, setiap baris mewakili satu responden. ID mahasiswa di bagian atas menunjukkan siapa yang dinilai.
+Simpan sebagai CSV dengan pengodean UTF-8. Tiga kolom pertama memuat ID responden, motivasi, dan ketersediaan waktu. Judul setiap kolom berikutnya adalah ID seorang mahasiswa dalam daftar. Berikut contoh untuk empat mahasiswa.
 
 ```csv
 Questionnaire Data
@@ -68,7 +76,7 @@ S01 memberi S02 skor 5, sedangkan S02 memberi S01 skor 4. Kedua penilaian ini bo
 
 - Baris pertama `Questionnaire Data` boleh dihilangkan. Awali baris judul dengan `ID,motivation,time`, lalu cantumkan seluruh ID mahasiswa.
 - Gunakan ID unik dengan kumpulan mahasiswa yang sama pada baris dan kolom. Awalan huruf seperti S pada S01 membantu mempertahankan angka nol di depan.
-- Kosongkan sel penilaian diri sendiri. Gunakan bilangan bulat 1–5. Sel kosong untuk motivasi, waktu, atau penilaian teman dibaca sebagai 3.
+- Kosongkan sel penilaian diri sendiri. Yukari mengabaikan skor diri sendiri dari 1 hingga 5 saat menghitung kecocokan. Gunakan bilangan bulat 1–5. Sel kosong untuk motivasi, waktu, atau penilaian teman dibaca sebagai 3.
 - Jika satu baris mahasiswa hilang, berkas tidak dapat dibaca. Tentukan sejak awal cara menangani mahasiswa yang tidak menjawab, termasuk apakah pemberian skor netral dapat diterima.
 
 ## 4. Menyiapkan data
@@ -135,6 +143,8 @@ Pencarian heuristik tidak menjamin hasil optimal. Pada pelonggaran otomatis, pil
 ### 5.3 Mengatur waktu dan menghentikan pencarian
 
 Secara bawaan, pencarian heuristik berlangsung lima detik dan menyimpan hingga sepuluh kandidat. **Jumlah maksimum kandidat** menentukan banyaknya susunan berbeda yang disimpan, dari 1 sampai 100. Klik **Jalankan optimisasi** untuk memulai. Waktu yang telah berlalu akan ditampilkan. Jika Anda memilih **Hentikan pencarian**, Anda dapat meninjau kandidat yang sudah memenuhi syarat dalam pencarian heuristik. Tunggu hingga pencarian eksak selesai untuk memperoleh hasil yang terbukti optimal.
+
+Pencarian heuristik yang diulang dapat menghasilkan kandidat yang berbeda. Memperpanjang batas waktu menjadi sekitar 30 detik dapat menghasilkan susunan tim yang lebih baik.
 
 ## 6. Membaca hasil
 
