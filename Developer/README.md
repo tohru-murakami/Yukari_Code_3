@@ -18,6 +18,14 @@ Open the generated **`Yukari.html` at the top level** in a browser. The build st
 
 See [Quality and release procedure](QUALITY.md) for browser setup, the independent oracle, the GitHub Actions matrix and release rules.
 
+## Release numbering
+
+Yukari uses `G.YYMMDD.R` for public releases. `G` is the software generation (currently 3). `YYMMDD` is the release date in Japan Standard Time, with two digits each for year, month and day. `R` starts at 0 for the first release of the day and increases by one for each subsequent release that day. Reset it to 0 on a new release date.
+
+For example, the first release on 16 December 2026 would be `3.261216.0`, followed by `3.261216.1` for a same-day revision. The first release on 5 January 2027 would be `3.270105.0`.
+
+At release time, set `version` in [CITATION.cff](../CITATION.cff) to the version without a prefix and `date-released` to the full date (`YYYY-MM-DD`). Use the same version for the Git tag (`vG.YYMMDD.R`) and the distribution archive (`Yukari-G.YYMMDD.R.zip`).
+
 ## Verify the distribution
 
 1. Open the generated `Yukari.html` as a local file. Select **Prepare Data → Use demo sample → Continue to Team Assignment → Run optimization**.
