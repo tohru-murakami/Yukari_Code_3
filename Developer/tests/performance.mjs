@@ -1,3 +1,4 @@
+// Measure elapsed time and validate candidates for a fixed synthetic cohort. Timed scores can vary by machine.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {stripTypeScriptTypes} from "node:module";

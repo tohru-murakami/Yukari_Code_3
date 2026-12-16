@@ -1,3 +1,4 @@
+// Stage the standalone app, documentation, images, sample data and license without developer dependencies.
 import {cpSync,mkdirSync,readFileSync,writeFileSync} from "node:fs";
 const top=new URL("../",import.meta.url), out=new URL("release-output/",import.meta.url);
 mkdirSync(out,{recursive:true});

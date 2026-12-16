@@ -1,5 +1,7 @@
 # Yukari 3 development
 
+See [Algorithms and reproducibility](ALGORITHMS.md) for the scoring equations, search methods, limits and validation strategy.
+
 ## Prerequisites and local development
 
 Use **Node.js 24**. The build and tests were verified with Node.js 24.22.3. Run the commands below from the top-level Yukari 3 folder. The runtime build uses Node.js built-in modules. Developers use npm for the locked Playwright and TypeScript test tools.

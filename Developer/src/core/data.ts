@@ -1,3 +1,4 @@
+// [Yukari] Input and scoring. Student IDs connect files; integer indices connect the matrix to the solver.
 type Matrix = number[][];
 type Dataset = {ids: string[]; values: Matrix};
 type Questionnaire = {ids: string[]; ratings: Map<string, number[]>; columns: Map<string, number>};
@@ -9,6 +10,7 @@ function fail(key: string, ...args: (number | string)[]): never {
   throw new Error(JSON.stringify([key, ...args]));
 }
 
+/** [Yukari] Parse quoted fields before interpreting IDs, missing responses or numeric values. */
 function parseCSV(source: string, delimiter = ","): string[][] {
   const text = source.replace(/^\uFEFF/, "");
   const rows: string[][] = [];
@@ -44,6 +46,7 @@ function csvText(rows: (number | string)[][], newline = "\r\n"): string {
   }).join(",")).join(newline) + newline;
 }
 
+/** [Yukari] Map directional responses by ID. A blank cell contributes 3, but a missing student row is invalid. */
 function readQuestionnaire(text: string): Questionnaire {
   const rows = parseCSV(text).filter(row => row.some(Boolean));
   if (rows[0]?.length === 1) rows.shift();
@@ -63,6 +66,7 @@ function readQuestionnaire(text: string): Questionnaire {
   return {ids: [...ratings.keys()], ratings, columns: new Map(peers.map((id, i) => [id, i + 2]))};
 }
 
+/** [Yukari] Accept a precomputed symmetric matrix as final scores. No questionnaire adjustments are reapplied. */
 function readMatrix(text: string): Dataset {
   const rows = parseCSV(text);
   const header = rows.shift();
@@ -87,6 +91,7 @@ function readMatrix(text: string): Dataset {
   return {ids, values};
 }
 
+/** [Yukari] Fix team sizes before scoring. A null team count requests automatic sizing. */
 function teamPlan(n: number, m: number, requested: number | null): Plan {
   const invalid = (key: string): Plan => ({counts: [], sizes: [], teams: 0, issues: [[key]], above: false});
   if (n < 2) return invalid("studentsMin");
@@ -95,11 +100,13 @@ function teamPlan(n: number, m: number, requested: number | null): Plan {
   let teams = requested;
   let above = false;
   if (teams === null) {
+    // [Yukari] Prefer enough teams to stay at or below m. If that makes teams too small, try the largest feasible count.
     const preferred = Math.ceil(n / Math.min(m, high)), most = Math.floor(n / low);
     if (preferred <= most) teams = preferred;
     else if (Math.ceil(n / high) <= most) { teams = most; above = true; }
     else return invalid("autoInvalid");
   } else if (!Number.isSafeInteger(teams) || teams < 2) return invalid("teamCountRange");
+  // [Yukari] The remainder gives exactly the number of teams that need one additional student.
   const q = Math.floor(n / teams), r = n % teams;
   const counts: [number, number][] = [[q, teams - r]];
   if (r) counts.push([q + 1, r]);
@@ -134,6 +141,7 @@ function compareDecimal(a: Decimal, b: Decimal): number {
   return a.sign * (left === right ? 0 : left > right ? 1 : -1);
 }
 
+/** [Yukari] Select exactly k eligible IDs when k >= 2. Flag ties spanning the cutoff without expanding the set. */
 function rankGrades(text: string, ids: string[], k: number, teams: number) {
   if (!Number.isInteger(k) || k < 0 || k > teams) fail("gradeCount");
   if (k <= 1) return {ranked: [] as [string, string][], tie: false};
@@ -165,6 +173,7 @@ function matchingIds(ids: string[], pattern: string): string[] {
   } catch { return fail("regexInvalid"); }
 }
 
+/** [Yukari] Check the scoring tables before using their entries as pairwise contributions. */
 function validateSettings(input: unknown): Settings {
   const keys = ["preference", "adjustment", "grade_points", "suppression_points", "promotion_points"];
   if (typeof input !== "object" || !input || Object.keys(input).length !== keys.length ||
@@ -183,15 +192,20 @@ function validateSettings(input: unknown): Settings {
 }
 
 const clip = (value: number) => Math.min(10, Math.max(1, value));
+/** [Yukari] Combine reciprocal ratings and shared adjustments into one symmetric matrix with a zero diagonal. */
 function buildMatrix(questionnaire: Questionnaire, settings: Settings, adjustments: Adjustment[]): Dataset {
   const {ids, ratings, columns} = questionnaire;
   const values = ids.map(() => Array<number>(ids.length).fill(0));
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
     const a = ids[i], b = ids[j], left = ratings.get(a)!, right = ratings.get(b)!;
+    // [Yukari] Look up A’s response about B and B’s about A. The two column positions follow IDs, not row order.
     const base = settings.preference[left[columns.get(b)!] - 1][right[columns.get(a)!] - 1];
     const motivation = settings.adjustment[left[0] - 1][right[0] - 1];
     const time = settings.adjustment[left[1] - 1][right[1] - 1];
+    // [Yukari] Each optional rule contributes once if both IDs belong to its set. Overlapping rules accumulate.
     const adjusted = adjustments.reduce((sum, item) => item.ids.has(a) && item.ids.has(b) ? sum + BigInt(item.points) : sum, 0n);
+    // [Yukari] Use only the smaller motivation/time adjustment. Clip before adding optional points and again afterwards.
+    // [Yukari] Combining the two clipping steps would change results near 1 and 10.
     values[i][j] = values[j][i] = clip(Number(BigInt(clip(base + Math.min(motivation, time))) + adjusted));
   }
   return {ids, values};

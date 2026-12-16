@@ -1,3 +1,4 @@
+// [Yukari] Browser controller. Keep data preparation, solver requests and presentation separate from scoring rules.
 declare const RESOURCES: {defaults: Settings; demoQuestionnaire: string; demoGrades: string};
 declare const WORKER_SOURCE: string;
 
@@ -47,6 +48,7 @@ function download(name: string, value: string, type: string) {
 }
 
 type FileState = {text: string; name: string} | {error: Message; name: string} | null;
+/** [Yukari] Handle user-selected files and demo inputs through the same control lifecycle. */
 function fileControl(id: string, labelKey: string, accept: string,
                      update: (state: FileState) => void, primaryAction?: HTMLButtonElement) {
   const outer = byId(id);
@@ -162,6 +164,7 @@ try {
   settingsMessage = errorMessage(error, error instanceof SyntaxError ? "settingsFormat" : "storageUnavailable");
   settingsError = true;
 }
+/** [Yukari] Persist configuration independently of the current roster and search results. */
 function storeSettings(note?: Message) {
   settingsError = false;
   try {
@@ -322,6 +325,7 @@ const settingsPicker = fileControl("settings-file", "importSettings", ".json", s
   refresh();
 });
 
+/** [Yukari] Translate questionnaire data and optional rules into the matrix previewed before optimization. */
 function renderPrepare() {
   renderMessage("questionnaire-note", questionnaireError ?? (questionnaire ? ["planTotalStudents", questionnaire.ids.length] : null),
     questionnaireError ? "error" : "");
@@ -380,6 +384,7 @@ function renderPrepare() {
 
 let methodContext = "";
 const selectedMethod = () => document.querySelector<HTMLInputElement>('input[name="method"]:checked')!.value;
+/** [Yukari] Encode an explicit method choice. EXACT uses MAXIMIN with the exact solver enabled through its hard cap. */
 function readSearch(data: Dataset, plan: Plan | null): Search | null {
   if (!plan?.sizes.length) return null;
   const method = selectedMethod();
@@ -391,6 +396,7 @@ function readSearch(data: Dataset, plan: Plan | null): Search | null {
   try { checkSearch(search); return search; } catch { return null; }
 }
 
+/** [Yukari] Resolve the active data source and reflect the available search methods in the controls. */
 function renderOptimize() {
   byId("exact-through-help").textContent = tr("exactThroughHelp", DEFAULT_EXACT_THROUGH, MAX_EXACT_STUDENTS);
   renderMessage("cutoff-error", validCutoff(exactThroughField.valueAsNumber) ? null : ["exactThroughInvalid", MAX_EXACT_STUDENTS], "error");
@@ -448,6 +454,7 @@ function renderOptimize() {
   visible("relax-retry", offerRelaxRetry && !job && !invalidOptions && activeSearch?.mode === "RELAX");
 }
 
+/** [Yukari] Normalize all pairs and within-team pairs separately so their histograms are comparable. */
 function histogram(data: Dataset, groups: Groups) {
   const labels = [tr("allPairs"), tr("teamPairs")];
   const all = Array<number>(11).fill(0), assigned = Array<number>(11).fill(0);
@@ -523,6 +530,7 @@ function dispose(current: Job) {
   if (current.timer !== undefined) clearTimeout(current.timer);
   if (job === current) job = null;
 }
+/** [Yukari] Finalize a search and prepare the retained candidates for display. */
 function finish(current: Job, candidates: Groups[], interrupted: boolean, seconds: number, hasMore = false,
                 relaxation?: Relaxation) {
   if (job !== current) return;
@@ -543,6 +551,7 @@ function finish(current: Job, candidates: Groups[], interrupted: boolean, second
   renderOptimize(); renderResults();
 }
 
+/** [Yukari] Start the worker for the current search and handle progress, completion and error messages. */
 function begin() {
   if (!activeSearch || !activeData || job) return;
   const data = activeData, search = activeSearch;
@@ -586,6 +595,7 @@ function begin() {
   renderOptimize(); renderResults();
 }
 
+/** [Yukari] End exact search immediately. Give a heuristic worker time to return its latest feasible candidates. */
 function stop() {
   const current = job;
   if (!current || current.stopping) return;
@@ -705,6 +715,7 @@ for (const [id, mode] of [["retry-maximin", "MAXIMIN"], ["retry-sum", "SUM"]]) {
   });
 }
 
+/** [Yukari] Choose between the current assignment and the full retained list. */
 function exportResults(all: boolean) {
   if (!output || (all && output.candidates.length < 2)) return;
   const candidates = all ? output.candidates : [output.candidates[Number(select("candidate").value)]];

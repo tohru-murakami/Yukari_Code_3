@@ -1,3 +1,4 @@
+// Drive the distribution file directly so tests cover the embedded worker, local file handling and controls.
 import {test, expect} from "@playwright/test";
 import {readFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
@@ -5,6 +6,7 @@ import {fileURLToPath} from "node:url";
 const artifact = new URL("../../../Yukari.html", import.meta.url).href;
 const sample = new URL("../../../Sample Data/Compatibility Matrices/compatibility_120.csv", import.meta.url);
 const fixture = (name, text) => ({name,mimeType:"text/csv",buffer:Buffer.from(text,"utf8")});
+// Identical off-diagonal scores make every valid assignment tie, exercising the candidate cap.
 function uniform(n){
   const ids=Array.from({length:n},(_,i)=>"QA"+i);
   return fixture("synthetic.csv",[["ID",...ids],...ids.map((id,i)=>[id,...ids.map((_,j)=>i===j?0:5)])].map(row=>row.join(",")).join("\n"));

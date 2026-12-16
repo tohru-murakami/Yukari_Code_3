@@ -3,7 +3,11 @@ import {readFileSync, writeFileSync} from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
 
 const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
-const js = name => stripTypeScriptTypes(read(name), {mode: "strip"});
+// Reserve standalone [Yukari] note lines for source readers. Remove their line endings too,
+// before stripping types, so the embedded scripts and CSP hashes remain byte-for-byte stable.
+// The marker is reserved in these sources. Do not put a marked line inside a template literal.
+const sourceNotes = /^[ \t]*(?:\/\/ \[Yukari\] [^\r\n]*|\/\*\* \[Yukari\] [^*\r\n]* \*\/)\r?\n/gm;
+const js = name => stripTypeScriptTypes(read(name).replace(sourceNotes, ""), {mode: "strip"});
 const json = value => JSON.stringify(value).replaceAll("<", "\\u003c");
 const hash = value => "sha256-" + createHash("sha256").update(value).digest("base64");
 

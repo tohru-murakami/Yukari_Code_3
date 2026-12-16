@@ -1,3 +1,4 @@
+// [Yukari] Team assignment for fixed sizes. See ALGORITHMS.md for notation, guarantees and validation.
 type Mode = "MAXIMIN" | "THRESHOLD" | "SUM" | "RELAX";
 type Groups = number[][];
 type Score = {minimum: number; total: number; pairs: number};
@@ -19,6 +20,7 @@ function eachPair(group: number[], visit: (a: number, b: number) => void) {
   for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) visit(group[i], group[j]);
 }
 
+/** [Yukari] Count each unordered within-team pair once. The denominator is fixed for a given size plan. */
 function scoreGroups(values: Matrix, groups: Groups): Score {
   const score = {minimum: 11, total: 0, pairs: 0};
   for (const team of groups) eachPair(team, (a, b) => {
@@ -46,6 +48,7 @@ function checkSearch(search: Search) {
       !Number.isInteger(limit) || limit < 1 || limit > 100)) fail("invalidSearch");
 }
 
+/** [Yukari] Verify roster coverage, team sizes and any required floor independently of search ranking. */
 function checkAssignment(search: Search, groups: Groups) {
   const {values, sizes} = search;
   const used = groups.flat().sort((a, b) => a - b);
@@ -56,15 +59,18 @@ function checkAssignment(search: Search, groups: Groups) {
   if ((search.mode === "THRESHOLD" || search.mode === "RELAX") && scoreGroups(values, groups).minimum < search.threshold) fail("invalidResult");
 }
 
+/** [Yukari] Optimize over unordered partitions by subset dynamic programming, then recover tied solutions. */
 function exactSearch(search: Search): {candidates: Groups[]; hasMore: boolean} {
   checkSearch(search);
   const {values, sizes, mode} = search, n = values.length;
   if (mode === "RELAX" || n > MAX_EXACT_STUDENTS) fail("invalidSearch");
+  // [Yukari] One bit per student. Every extra student doubles the number of subsets, even before memoization.
   const states = 1 << n, requestedFloor = minimumAllowedScore(search);
   const counts = new Map<number, number>();
   for (const size of [...sizes].sort((a, b) => a - b)) counts.set(size, (counts.get(size) ?? 0) + 1);
   const kinds = [...counts.keys()], remaining = [...counts.values()];
   const smallCount = kinds.length === 2 ? remaining[0] : 0;
+  // [Yukari] For scores in 1..10, 11 is the identity for a minimum over an empty set of pairs.
   const scores = new Int16Array(states), lows = new Int8Array(states), members = new Uint8Array(states);
   lows[0] = 11;
   const bitIndex = (bit: number) => 31 - Math.clz32(bit);
@@ -73,6 +79,7 @@ function exactSearch(search: Search): {candidates: Groups[]; hasMore: boolean} {
     const first = mask & -mask, rest = mask ^ first, a = bitIndex(first);
     members[mask] = members[rest] + 1;
     let minimum = lows[rest], total = scores[rest];
+    // [Yukari] Once a subset violates the fixed floor, its partial total will never be used in a feasible solution.
     for (let tail = rest; tail && minimum >= requestedFloor; tail &= tail - 1) {
       const b = bitIndex(tail & -tail);
       minimum = Math.min(minimum, values[a][b]);
@@ -100,10 +107,13 @@ function exactSearch(search: Search): {candidates: Groups[]; hasMore: boolean} {
     return members[mask] > kinds[0] * smallLeft && combinations(rest, first, kinds[1] - 1, smallLeft);
   }
 
+  // [Yukari] Compute either the best attainable minimum or the largest total at a fixed floor.
   function pass(floor: number, bottleneck: boolean) {
     const memo = new Int16Array(states * (smallCount + 1)).fill(-2);
     function solve(mask: number, smallLeft: number): number {
       if (!mask) return bottleneck ? 11 : 0;
+      // [Yukari] With two consecutive sizes, the mask and remaining small-team count determine the large-team count.
+      // [Yukari] Memo entries use -2 for unseen, -1 for infeasible and nonnegative values for attainable objectives.
       const key = mask + smallLeft * states;
       if (memo[key] !== -2) return memo[key];
       let best = -1;
@@ -121,12 +131,15 @@ function exactSearch(search: Search): {candidates: Groups[]; hasMore: boolean} {
     return {value: solve(states - 1, smallCount), solve};
   }
 
+  // [Yukari] First establish the best minimum. Once fixed, any gain in the total is a valid tie-break.
+  // [Yukari] A locally superior minimum in a child can be irrelevant when the parent already fixes the bottleneck.
   const floor = mode === "MAXIMIN" ? pass(requestedFloor, true).value : requestedFloor;
   if (floor < 1) fail("noExact");
   const result = pass(floor, false);
   if (result.value < 0) fail("noExact");
 
   const candidates: Groups[] = [], groups: Groups = [];
+  // [Yukari] Follow only transitions matching the optimal total. One extra solution proves the output cap was exceeded.
   function collect(mask: number, smallLeft: number, total: number): boolean {
     if (!mask) {
       if (candidates.length === MAX_EXACT_CANDIDATES) return true;
@@ -151,6 +164,7 @@ function exactSearch(search: Search): {candidates: Groups[]; hasMore: boolean} {
   return {candidates, hasMore};
 }
 
+/** [Yukari] Generate a repeatable sequence. Wall-clock limits can still change how much of it is used. */
 function seededRandom(seed: number) {
   let x = (seed >>> 0) || 0x9e3779b9;
   return () => {
@@ -159,6 +173,7 @@ function seededRandom(seed: number) {
   };
 }
 
+/** [Yukari] Preserve both team sizes. Periodically enumerate small two-team splits, otherwise propose one swap. */
 function visitExchanges(a: number[], b: number[], step: number, integer: (max: number) => number,
                         consider: (a: number[], b: number[]) => void, preferred?: number) {
   if (a.length + b.length <= 7 && step % 4 === 0) {
@@ -176,6 +191,7 @@ function visitExchanges(a: number[], b: number[], step: number, integer: (max: n
   }
 }
 
+/** [Yukari] Search from randomized starts, optionally continuing from a feasible assignment under the original deadline. */
 async function heuristicSearch(search: Search, stoppedByUser: () => boolean,
                                progress: (candidates: Groups[]) => void,
                                warm?: {groups: Groups; deadline: number}): Promise<Groups[]> {
@@ -191,6 +207,7 @@ async function heuristicSearch(search: Search, stoppedByUser: () => boolean,
   }
   const degrees = values.map((row, i) => row.reduce((sum, score, j) => sum + Number(i !== j && score < floor), 0));
   const maxTotal = 10 * sizes.reduce((sum, size) => sum + size * (size - 1) / 2, 0);
+  // [Yukari] One unit of minimum compatibility outweighs every possible change in total compatibility.
   const objective = (low: number, total: number) => mode === "MAXIMIN" ? low * (maxTotal + 1) + total : total;
   const pool = new Map<string, {groups: Groups; key: number}>();
   const ranked = () => [...pool.values()].sort((a, b) => b.key - a.key).map(item => item.groups);
@@ -208,6 +225,7 @@ async function heuristicSearch(search: Search, stoppedByUser: () => boolean,
     return {minimum, total, pairs};
   }
 
+  // [Yukari] Canonicalize member and team order so equivalent assignments occupy one slot in the candidate pool.
   function remember(groups: Groups, key: number) {
     if (pool.size === limit && key <= cutoff) return;
     const ordered = groups.map(group => [...group].sort((a, b) => a - b)).sort((a, b) => a[0] - b[0]);
@@ -222,6 +240,7 @@ async function heuristicSearch(search: Search, stoppedByUser: () => boolean,
     changed = true;
   }
 
+  // [Yukari] Prioritize students with more forbidden partners, adding noise to vary successive starts.
   function initial(attempt: number): Groups | null {
     const order = degrees.map((degree, i) => ({i, rank: degree + rng() * (1 + attempt % 5)}))
       .sort((a, b) => b.rank - a.rank);
@@ -280,6 +299,7 @@ async function heuristicSearch(search: Search, stoppedByUser: () => boolean,
       scores.forEach((score, i) => { if (i !== left && i !== right) outside = Math.min(outside, score.minimum); });
       const outsideTotal = total - scores[left].total - scores[right].total;
       let move: {a: number[]; b: number[]; first: Score; second: Score; low: number; total: number} | undefined;
+      // [Yukari] Only the two selected teams change. Reuse the outside minimum and total, accepting strict improvements.
       function consider(nextA: number[], nextB: number[]) {
         const first = teamScore(nextA), second = teamScore(nextB);
         if (!first || !second) return;
@@ -303,6 +323,7 @@ async function heuristicSearch(search: Search, stoppedByUser: () => boolean,
   return candidates;
 }
 
+/** [Yukari] Display by descending total, then minimum. This can differ from the MAXIMIN search order. */
 function rankCandidates(values: Matrix, candidates: Groups[]): Groups[] {
   return candidates.map(groups => ({groups, score: scoreGroups(values, groups)}))
     .sort((a, b) => b.score.total - a.score.total || b.score.minimum - a.score.minimum)
@@ -318,6 +339,7 @@ function formattedMean({total, pairs}: Score): string {
   return (total / pairs).toFixed(2);
 }
 
+/** [Yukari] Serialize retained solutions using the same within-team scores used for comparison. */
 function resultCSV(data: Dataset, candidates: Groups[], mode: Mode, all: boolean): string {
   const rows: (string | number)[][] = [[...(all ? ["Candidate"] : []),
     "Team", "Team Size", "Members", "Pair Scores", "Team Total", "Team Mean", "Team Minimum",

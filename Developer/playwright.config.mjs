@@ -1,3 +1,4 @@
+// Define browser projects for the distribution tests. The tablet profile simulates touch and viewport dimensions.
 import {defineConfig, devices} from "@playwright/test";
 
 export default defineConfig({

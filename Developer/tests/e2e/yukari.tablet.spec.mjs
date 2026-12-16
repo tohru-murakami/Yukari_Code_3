@@ -1,3 +1,4 @@
+// Exercise touch and layout in an emulated viewport. Physical iPad file handling requires a separate check.
 import {expect, test} from "@playwright/test";
 
 test("tablet WebKit can run a sample with touch and fit both screen orientations",async({page})=>{

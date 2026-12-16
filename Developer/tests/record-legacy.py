@@ -1,3 +1,4 @@
+# Keep the reference revision with the scores so a later solver can be checked against the same baseline.
 """Record the former Python solver's outputs for synthetic fixtures only."""
 from collections import Counter
 import json
@@ -15,6 +16,7 @@ from optimizer import NoFeasibleAssignmentError, optimize
 
 fixtures = Path(__file__).with_name("fixtures")
 results = []
+# Compare objective values across implementations; tied assignments may differ in membership.
 for case in json.loads((fixtures / "exact.json").read_text(encoding="utf-8"))["cases"]:
     for mode, floor in [("MAXIMIN", 4), ("SUM", 4), ("THRESHOLD", 5), ("THRESHOLD", 10)]:
         try:

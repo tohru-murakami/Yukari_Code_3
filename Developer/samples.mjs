@@ -1,3 +1,4 @@
+// Generate synthetic teaching examples. Their score distributions are design choices, not estimates of educational effects.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import {runInNewContext} from 'node:vm';
@@ -17,6 +18,7 @@ function centered(xs){
   const scale=Math.hypot(...xs.map(x=>x-mean));
   return xs.map(x=>(x-mean)/scale);
 }
+// Permute a fixed grade distribution until Pearson and Spearman correlations with time both lie in [0.20, 0.30].
 function assignGrades(time,scores,shuffle){
   const x=centered(time), ranks=centered(midranks(time));
   const y=centered(scores), order=centered(midranks(scores));
@@ -111,6 +113,7 @@ function generate(n,seed){
   // Fixed shuffles preserve the six-point demonstration in small boundary cases.
   const variant=({10:1,11:1,25:5})[n]??0;
   for(let i=0;i<variant;i++) rng();
+  // Assign fixed category counts by rank, except where a seeded shuffle varies the demonstration.
   function reshape(column, cumulative){
     const ranked=order.filter(i=>i!==neutral).sort((a,b)=>profiles[a][column]-profiles[b][column]);
     if(variant) shuffle(ranked);
@@ -144,6 +147,7 @@ for(const n of [10,11,15,20,21,25,26,30,120].filter(n=>!process.argv.includes("-
   core.checkAssignment(search,best);
   const result=summarize(values,best);
   const rng=core.seededRandom(834+n);
+  // Random partitions preserve the team sizes. Their minima differ from the distribution over all possible pairs.
   const minima=[];
   for(let trial=0;trial<10000;trial++){
     const order=values.map((_,i)=>i);

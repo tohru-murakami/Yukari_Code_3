@@ -1,3 +1,4 @@
+// Use small instances so every permutation fits in the test budget. Compare objectives across tied partitions.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
@@ -80,6 +81,7 @@ test("exact optimizer agrees with independent brute force and input permutations
   }
 });
 
+// The legacy fixtures record scores at a pinned Python revision. They do not define automatic relaxation.
 test("exact objectives match the pinned legacy Python results", () => {
   assert.match(legacy.pythonCommit,/^[0-9a-f]{40}$/);
   for (const result of legacy.results) {

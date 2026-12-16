@@ -1,3 +1,4 @@
+// Standalone timing prototype. Consult src/core for the production solver and its current search policies.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

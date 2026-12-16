@@ -1,3 +1,4 @@
+// Embed the benchmark kernel and fixtures in a separate offline probe. This is not the distribution build.
 import { readFileSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { join } from "node:path";

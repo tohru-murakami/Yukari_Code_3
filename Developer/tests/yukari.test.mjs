@@ -1,3 +1,4 @@
+// Exercise the same TypeScript sources used by the browser, with synthetic inputs and no student records.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
@@ -104,6 +105,7 @@ test("exact cutoffs and masks above 16 bits preserve the optimal score", () => {
   assert.equal(score.total, 144);
 });
 
+// The display order can differ from the optimization objective even when both rankings are correct.
 test("results rank by total, then minimum, even for a MAXIMIN export", () => {
   const values = [[0, 3, 6, 4], [3, 0, 6, 6], [6, 6, 0, 9], [4, 6, 9, 0]];
   const candidates = [[[0, 3], [1, 2]], [[0, 1], [2, 3]], [[0, 2], [1, 3]]];
@@ -186,6 +188,7 @@ const relaxedRequest = (values, sizes, options = {}) => ({
 const star = Array.from({length: 4}, (_, i) => Array.from({length: 4}, (_, j) =>
   i === j ? 0 : i * j === 0 ? 8 : 6));
 
+// Mixed team sizes need distinct degree requirements for different seats.
 test("compatibility upper bound uses peer counts for uniform and mixed sizes", () => {
   const uniform = Array.from({length: 8}, (_, i) => Array.from({length: 8}, (_, j) =>
     i === j ? 0 : i * j === 0 ? (Math.max(i, j) <= 2 ? 9 : 6) : 9));
@@ -210,6 +213,7 @@ test("relaxation starts at the bound, steps down by one, and returns only compli
   assert.equal(observed.at(-1).status, "success");
 });
 
+// A timeout leaves feasibility unknown. A failed upper-bound check rules out the requested floor.
 test("bound-based infeasibility skips search; deadline and cancellation publish no infeasible candidates", async () => {
   const skip = await core.relaxedSearch(relaxedRequest(star, [2, 2], {threshold: 9}), () => false,
     () => assert.fail("must skip search"));

@@ -1,4 +1,8 @@
+// [Yukari] Automatic threshold relaxation separates finding a feasible assignment from improving its total.
+/** [Yukari] Bound the best possible minimum by matching sorted eligible-peer counts to sorted seat requirements. */
 function compatibilityUpperBound(values: Matrix, sizes: number[]): number {
+  // [Yukari] Each seat in a team of size s needs s - 1 eligible peers. Passing this test does not imply that
+  // [Yukari] the eligible edges form disjoint complete teams of the required sizes.
   const needs = sizes.flatMap(size => Array<number>(size).fill(size - 1)).sort((a, b) => a - b);
   const histograms = values.map((row, i) => {
     const counts = Array<number>(11).fill(0);
@@ -24,12 +28,14 @@ function teamDeficit(values: Matrix, group: number[], threshold: number): Defici
   return {count, shortfall, total};
 }
 
+// [Yukari] First reduce the number of violating pairs, then their summed shortfall, then favor a higher total.
 const compareDeficit = (a: Deficit, b: Deficit) => a.count - b.count || a.shortfall - b.shortfall || b.total - a.total;
 const addDeficit = (a: Deficit, b: Deficit): Deficit =>
   ({count: a.count + b.count, shortfall: a.shortfall + b.shortfall, total: a.total + b.total});
 const subtractDeficit = (a: Deficit, b: Deficit): Deficit =>
   ({count: a.count - b.count, shortfall: a.shortfall - b.shortfall, total: a.total - b.total});
 
+/** [Yukari] Try floors in descending order. Only a failed necessary condition establishes impossibility here. */
 async function relaxedSearch(search: Search, stoppedByUser: () => boolean,
   progress: (candidates: Groups[], details: Relaxation) => void): Promise<{candidates: Groups[]; relaxation: Relaxation}> {
   const deadline = performance.now() + search.seconds * 1000;
@@ -68,8 +74,10 @@ async function relaxedSearch(search: Search, stoppedByUser: () => boolean,
 
   for (let target = upper; target >= lower && !stoppedByUser() && performance.now() < deadline; target--) {
     attempted.push(target);
+    // [Yukari] Share the remaining time among all untried floors, including the current one.
     const stageEnd = performance.now() + Math.max(0, deadline - performance.now()) / (target - lower + 1);
     progress([], {upper, attempted: [...attempted], status: "searching"});
+    // [Yukari] Reuse the best previous partition but recompute its violations at the new target.
     const groups = carry ?? initial(target);
     const scores = groups.map(team => teamDeficit(values, team, target));
     let score = scores.reduce(addDeficit, {count: 0, shortfall: 0, total: 0});
@@ -80,6 +88,7 @@ async function relaxedSearch(search: Search, stoppedByUser: () => boolean,
         const relaxation: Relaxation = {upper, attempted, adopted: target, firstTotal: score.total, status: "success"};
         checkAssignment({...search, threshold: target}, groups);
         progress([groups], relaxation);
+        // [Yukari] Lock the first feasible floor and spend the remaining budget improving the total.
         const candidates = await heuristicSearch({...search, mode: "THRESHOLD", threshold: target}, stoppedByUser,
           candidates => progress(candidates, relaxation), {groups, deadline});
         return {candidates, relaxation};
@@ -91,6 +100,7 @@ async function relaxedSearch(search: Search, stoppedByUser: () => boolean,
         if (stoppedByUser() || performance.now() >= stageEnd) break;
       }
       const weakTeams = scores.flatMap((item, i) => item.count ? [i] : []);
+      // [Yukari] After stalled repairs, allow temporary setbacks. Only zero-violation assignments are published.
       const perturb = stagnation >= 100;
       const left = perturb ? integer(groups.length) : weakTeams[integer(weakTeams.length)];
       let right = integer(groups.length - 1);
