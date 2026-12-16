@@ -1,6 +1,6 @@
 ![Yukari 3](Images/yukari-v3-banner.png)
 
-バナーの企画・修正指示・最終選定は Tohru Murakami が担当しました。[画像の制作記録](Images/README.md)
+*バナーの企画・修正指示・最終選定は Tohru Murakami が担当しました。[画像の制作記録](Images/README.md)*
 
 # Yukari 3
 
