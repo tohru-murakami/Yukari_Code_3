@@ -21,6 +21,8 @@ Data simulasi ini dirancang agar perbedaannya mudah terlihat. Hasil di kelas And
 
 Mulailah dari **Siapkan Data** jika menggunakan kuesioner atau **Pembagian Tim** jika sudah memiliki matriks kecocokan. Panduan menjelaskan cara membagi sepuluh mahasiswa menjadi tiga tim dan mengurangi kemungkinan mahasiswa dengan nilai tertinggi berada dalam satu tim.
 
+Jika pembagian tim menggunakan kuesioner, sebaiknya gunakan aplikasi pendamping [Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/README_ID.md). Gunakan YDT untuk memberikan kode kepada mahasiswa, menyiapkan kuesioner, dan mengonversi jawaban menjadi CSV untuk Yukari 3. Setelah optimisasi di Yukari 3, gunakan YDT untuk mengembalikan nomor induk dan nama mahasiswa pada daftar tim. [Panduan Mulai Cepat YDT](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_ID.md) · [Panduan Google Forms](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_ID.md)
+
 **Panduan** · [日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
 
 [Panduan Penyusunan Kuesioner](Questionnaire_Guide_ID.md) — Petunjuk bagi pengajar dan contoh kuesioner untuk mahasiswa.
@@ -31,11 +33,11 @@ Mulailah dari **Siapkan Data** jika menggunakan kuesioner atau **Pembagian Tim**
 
 Gunakan Edge atau Chrome yang sudah diperbarui pada Windows 10 atau 11, atau Safari 15.4 ke atas pada macOS. Berdasarkan dukungan fitur peramban, perkiraan versi minimum adalah Chrome atau Edge 98, Firefox 94, dan Safari 15.4. Versi minimum ini belum diuji. Uji peramban otomatis sebelum rilis dijalankan pada Windows 11, macOS 15, dan Ubuntu 24.04. [Hasil pengujian](https://github.com/tohru-murakami/Yukari_Code_3/actions/runs/49693304487)
 
-Buka berkas HTML lokal di peramban komputer. Yukari dapat digunakan secara luring. Data dan hasil diproses di perangkat Anda tanpa dikirim ke luar. Jaga kerahasiaan jawaban, matriks, dan berkas hasil. Buat daftar anggota tim terpisah untuk mahasiswa.
+Buka berkas HTML lokal di peramban komputer. Yukari dapat digunakan secara luring. Data dan hasil diproses di perangkat Anda tanpa dikirim ke luar. Jaga kerahasiaan jawaban, matriks, dan berkas hasil. Jika menggunakan YDT, berikan kepada petugas pembagian tim hanya CSV untuk perhitungan yang tidak memuat nama, nomor induk mahasiswa, atau alamat surel. Batasi akses ke daftar asli, tabel pemetaan kode, dan jawaban kepada petugas yang membutuhkannya. Bagikan hanya daftar tim yang dipilih kepada mahasiswa.
 
 ## Latar belakang, sitasi, dan lisensi
 
-Metode Yukari telah diteliti dalam pembentukan tim praktikum diseksi anatomi. Kutip artikel berikut untuk menjelaskan metode tersebut. Catat versi atau commit Yukari 3 beserta pengaturan yang digunakan.
+Metode Yukari telah diteliti dalam pembentukan tim praktikum diseksi anatomi. Kutip artikel berikut untuk menjelaskan metode tersebut. Catat versi atau commit Yukari 3 beserta pengaturan yang digunakan. Jika menggunakan YDT, catat pula versi atau commit dan pengaturannya.
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 

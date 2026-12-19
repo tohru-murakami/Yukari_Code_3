@@ -21,11 +21,11 @@ Yukari 3 menghitung kecocokan dan mengoptimalkan pembagian tim. Yukari Data Tool
 | 5 | Yukari 3 | Muat CSV kuesioner di **Siapkan Data**, sesuaikan kecocokan jika diperlukan, lalu optimalkan pembagian tim. Simpan kandidat yang dipilih dengan **Ekspor hasil (CSV)** (Bagian 4–6). |
 | 6 | YDT: Pemulihan hasil | Cocokkan CSV hasil Yukari 3 dengan daftar berkode yang semula digunakan, lalu simpan CSV daftar tim dengan nomor induk dan nama mahasiswa. |
 
-Kode mahasiswa (`code`) yang diberikan YDT sesuai dengan identitas untuk perhitungan (`ID`) di Yukari 3. Jika tim dibentuk di dalam kelompok yang sudah ada, simpan CSV kuesioner terpisah pada langkah 4 dan ulangi langkah 5 dan 6 untuk setiap kelompok.
+Kode mahasiswa (`code`) yang diberikan YDT sesuai dengan identitas untuk perhitungan (`ID`) di Yukari 3. Saat mengimpor daftar berkode atau tabel pemetaan kode, YDT juga menerima `ID` atau `Code`. Kode ini berbeda dari nomor induk mahasiswa (`studentID`). Jika tim dibentuk di dalam kelompok yang sudah ada, simpan CSV kuesioner terpisah pada langkah 4 dan ulangi langkah 5 dan 6 untuk setiap kelompok.
 
 Jika petugas pengelola jawaban dan petugas pembagian tim berbeda, berikan kepada petugas pembagian tim hanya CSV untuk perhitungan, bukan tabel pemetaan kode atau jawaban asli. Gunakan daftar berkode yang sama selama seluruh proses tanpa menetapkan ulang kode. Bagikan hanya daftar tim kepada mahasiswa; jaga kerahasiaan jawaban individu dan skor kecocokan.
 
-YDT merupakan aplikasi terpisah yang sedang dipersiapkan untuk rilis publik. Yukari 3 juga dapat digunakan secara mandiri. Jika YDT belum tersedia, siapkan CSV kuesioner sesuai Bagian 3.3.
+Unduh YDT dari [repositori publik](https://github.com/tohru-murakami/Yukari_Data_Tools) melalui **Code → Download ZIP**, ekstrak arsipnya, lalu buka **Yukari_Data_Tools.html** di peramban. [Panduan Mulai Cepat YDT](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_ID.md) menjelaskan alur kerja dengan data sintetis, sedangkan [Panduan Google Forms](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_ID.md) menjelaskan pembuatan formulir dan pemeriksaan sebelum publikasi. Yukari 3 juga dapat digunakan secara mandiri. Jika tidak menggunakan YDT, siapkan CSV kuesioner sesuai Bagian 3.3.
 
 ## 2. Mencoba contoh sepuluh mahasiswa
 

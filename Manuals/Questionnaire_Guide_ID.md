@@ -6,7 +6,7 @@ Panduan ini membantu pengajar menyusun pertanyaan dan mengelola jawaban. Lampira
 
 [Bagian bersama: desain kuesioner](#shared-guide) · [Bagian praktik: Siapkan data untuk Yukari 3](#application-guide)
 
-Bagian bersama ini sama dengan bagian pada panduan Google Forms Yukari Data Tools. Jika Anda telah membacanya, langsung lanjutkan ke [bagian praktik](#application-guide).
+Bagian bersama ini sama dengan bagian pada [Panduan Google Forms Yukari Data Tools](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_ID.md#shared-guide). Jika Anda telah membacanya, langsung lanjutkan ke [bagian praktik](#application-guide).
 
 <a name="shared-guide"></a>
 
@@ -96,6 +96,8 @@ Uji formulir di ponsel sebelum membagikannya. Pastikan kedua ujung skala terliha
 ### 4. Menyiapkan CSV untuk Yukari
 
 Sebelum membagikan formulir, uji seluruh proses dengan daftar fiktif, mulai dari pengisian hingga impor data.
+
+[Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools) mengotomatiskan pemberian kode mahasiswa, persiapan kuesioner, dan konversi jawaban. Lihat [bagian praktik Panduan Google Forms](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_ID.md#application-guide) dan [Panduan Mulai Cepat YDT](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_ID.md). Impor langsung CSV kuesioner yang diekspor oleh YDT melalui **Siapkan Data** di Yukari 3. Langkah-langkah berikut digunakan untuk menyiapkan CSV secara manual tanpa YDT.
 
 1. Cocokkan responden dengan daftar mahasiswa. Jika pengiriman ulang diperbolehkan, simpan satu jawaban per mahasiswa sesuai aturan yang telah diumumkan.
 2. Gunakan daftar ID yang sama untuk responden dan mahasiswa yang tercantum dalam pertanyaan.

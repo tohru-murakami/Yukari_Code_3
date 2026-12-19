@@ -6,7 +6,7 @@ This guide helps instructors design questions and handle responses. The appendix
 
 [Shared section: questionnaire design](#shared-guide) · [Practical section: Prepare data for Yukari 3](#application-guide)
 
-The shared section is identical to the one in the Yukari Data Tools Google Forms guide. If you have already read it, go directly to the [practical section](#application-guide).
+The shared section is identical to the one in the [Yukari Data Tools Google Forms Guide](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_EN.md#shared-guide). If you have already read it, go directly to the [practical section](#application-guide).
 
 <a name="shared-guide"></a>
 
@@ -96,6 +96,8 @@ Test the form on a phone. Check that both ends of the scale are visible, that st
 ### 4. Prepare a CSV file for Yukari
 
 Try the entire process with a fictitious roster before distributing the form.
+
+[Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools) automates student coding, questionnaire preparation, and response conversion. See the [practical section of the Google Forms Guide](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_EN.md#application-guide) and the [YDT Quick Start](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_EN.md). Import the questionnaire CSV exported by YDT directly under **Prepare Data** in Yukari 3. The following steps are for preparing the CSV manually, without YDT.
 
 1. Match respondents to the roster. If multiple submissions are allowed, keep one per student according to the rule announced in advance.
 2. Use the same ID list for respondents and the people named in the questions.

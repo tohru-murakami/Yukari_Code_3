@@ -21,11 +21,11 @@ Yukari 3は相性の計算と班編成の最適化を担当します。別アプ
 | 5 | Yukari 3 | 「データ準備」でアンケートCSVを読み込み、必要に応じて相性を調整し、班編成を最適化する。採用した候補を**結果をCSVで書き出す**で保存する（4〜6節）。 |
 | 6 | YDT：結果の復元 | Yukari 3の結果CSVと最初に保存した確定名簿を照合して、学籍番号・氏名付きの配布用班名簿CSVを作成する。 |
 
-YDTで割り付けた学生コード（`code`）は、Yukari 3の計算用ID（`ID`）に対応します。既存グループ内で班を作る場合は、第4段階でグループ別のCSVを保存し、第5・6段階をグループごとに行います。
+YDTで割り付けた学生コード（`code`）は、Yukari 3の計算用ID（`ID`）に対応します。YDTは確定名簿やコード対応表の入力で `ID` または `Code` も受け付けます。学籍番号（`studentID`）とは別の識別子です。既存グループ内で班を作る場合は、第4段階でグループ別のCSVを保存し、第5・6段階をグループごとに行います。
 
 アンケート・確定名簿を扱う担当者と班編成担当者を分ける場合は、後者には計算用CSVのみを渡し、対応表と元の回答は共有しません。フォーム作成から結果の復元まで、学生コードを振り直さず、同じ確定名簿を使ってください。学生には班名簿だけを配布し、回答・相性の点数は知らせません。
 
-YDTは別途公開準備中のアプリです。Yukari 3は単独でも使えます。YDTを使用しない場合は、3.3節に従ってアンケートCSVを作成してください。
+[YDTの公開リポジトリ](https://github.com/tohru-murakami/Yukari_Data_Tools)から **Code → Download ZIP** で取得し、展開したフォルダーの **Yukari_Data_Tools.html** をブラウザで開いてください。[YDT操作ガイド](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_JA.md)には架空データを使った一連の手順が、[Googleフォーム作成ガイド](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_JA.md)にはフォームの作成・公開前の確認手順が記載されています。Yukari 3は単独でも使えます。YDTを使用しない場合は、3.3節に従ってアンケートCSVを作成してください。
 
 ## 2. 10人のサンプルで試す
 

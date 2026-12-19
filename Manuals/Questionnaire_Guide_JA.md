@@ -6,7 +6,7 @@ Yukari 3 アンケート設計ガイド
 
 [共通編：アンケートの設計](#shared-guide) · [実践編：Yukari 3の入力データの準備](#application-guide)
 
-共通編はYukari Data ToolsのGoogleフォーム作成ガイドにも同じ内容を収録しています。すでにお読みの方は、[実践編](#application-guide)からお進みください。
+共通編は[Yukari Data ToolsのGoogleフォーム作成ガイド](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_JA.md#shared-guide)にも同じ内容を収録しています。すでにお読みの方は、[実践編](#application-guide)からお進みください。
 
 <a name="shared-guide"></a>
 
@@ -96,6 +96,8 @@ Yukari 3 アンケート設計ガイド
 ### 4　回答をYukari用のCSVにまとめる
 
 フォームを配布する前に、架空の名簿で回答から読み込みまでを一度試しておきます。
+
+[Yukari Data Tools（YDT）](https://github.com/tohru-murakami/Yukari_Data_Tools)を使えば、名簿のコード化、フォームの作成準備、回答の変換を自動化できます。[Googleフォーム作成ガイドの実践編](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_JA.md#application-guide)と[YDT操作ガイド](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_JA.md)を参照してください。YDTが出力するYukari 3用アンケートCSVはそのまま「データ準備」に読み込めます。以下はYDTを使わず、手作業でCSVを作成する場合の手順です。
 
 1. 回答者を名簿と照合します。再回答を認めた場合は、あらかじめ案内したルールに従って一人につき1件を残します。
 2. 回答者と、名簿に載せた相手の両方に、同じ対応表でIDを割り当てます。

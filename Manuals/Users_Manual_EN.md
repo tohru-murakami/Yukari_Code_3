@@ -21,11 +21,11 @@ Yukari 3 calculates compatibility and optimizes team assignments. Yukari Data To
 | 5 | Yukari 3 | Load the questionnaire CSV in **Prepare Data**, adjust compatibility if necessary, and optimize the assignment. Save the chosen candidate with **Export results (CSV)** (Sections 4–6). |
 | 6 | YDT: Restore results | Match the Yukari 3 result CSV to the original coded roster and save a team roster CSV with institutional student IDs and names. |
 
-The student code (`code`) assigned by YDT corresponds to the calculation identifier (`ID`) in Yukari 3. When forming teams within existing groups, save separate questionnaire CSVs in step 4 and repeat steps 5 and 6 for each group.
+The student code (`code`) assigned by YDT corresponds to the calculation identifier (`ID`) in Yukari 3. YDT also accepts `ID` or `Code` when importing a coded roster or code mapping. This identifier is distinct from the institutional student ID (`studentID`). When forming teams within existing groups, save separate questionnaire CSVs in step 4 and repeat steps 5 and 6 for each group.
 
 If different staff handle questionnaire responses and team assignment, give the assignment operator only the calculation CSV, not the code mapping or original responses. Use the same coded roster throughout the process without reassigning codes. Distribute only the team roster to students; keep individual responses and compatibility scores private.
 
-YDT is a separate application being prepared for public release. Yukari 3 can also be used on its own. If YDT is unavailable, prepare the questionnaire CSV as described in Section 3.3.
+Download YDT from its [public repository](https://github.com/tohru-murakami/Yukari_Data_Tools) using **Code → Download ZIP**, extract the archive, and open **Yukari_Data_Tools.html** in a browser. The [YDT Quick Start](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_EN.md) walks through the workflow with synthetic data, and the [Google Forms Guide](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_EN.md) explains form creation and pre-publication checks. Yukari 3 can also be used on its own. To work without YDT, prepare the questionnaire CSV as described in Section 3.3.
 
 ## 2. Try the ten-student example
 

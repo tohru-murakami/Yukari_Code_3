@@ -18,6 +18,10 @@ Open the generated **`Yukari.html` at the top level** in a browser. The build st
 
 See [Quality and release procedure](QUALITY.md) for browser setup, the independent oracle, the GitHub Actions matrix and release rules.
 
+## Integration with Yukari Data Tools
+
+[Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools) is the companion application for preparing questionnaires, converting responses, and restoring student IDs and names to team assignments. Its calculation CSV uses `ID` for the student code; the institutional identifier `studentID` is kept separately. See [YDT quality assurance](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Developer/QUALITY.md) for the cross-application regression test against the published Yukari 3 HTML. The [detailed test run](https://github.com/tohru-murakami/Yukari_Data_Tools/actions/runs/50492669923) passed with the Y3 release v3.261216.0 as its reference. Use synthetic data to verify this workflow whenever the CSV interface changes.
+
 ## Release numbering
 
 Yukari uses `G.YYMMDD.R` for public releases. `G` is the software generation (currently 3). `YYMMDD` is the release date in Japan Standard Time, with two digits each for year, month and day. `R` starts at 0 for the first release of the day and increases by one for each subsequent release that day. Reset it to 0 on a new release date.

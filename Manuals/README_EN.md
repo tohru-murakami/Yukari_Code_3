@@ -21,6 +21,8 @@ The synthetic example was designed to illustrate the contrast. Results in your c
 
 Start in **Prepare Data** with a questionnaire or in **Team Assignment** with a compatibility matrix. The manual explains how to split ten students into three teams and how to discourage placing high scorers together.
 
+For questionnaire-based assignments, we recommend using [Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/README_EN.md), a separate application. Use YDT to assign student codes, prepare the questionnaire, and convert responses to a CSV for Yukari 3. After optimization in Yukari 3, use YDT to restore student IDs and names to the team roster. [YDT Quick Start](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Quick_Start_EN.md) · [Google Forms Guide](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Manuals/Google_Forms_Guide_EN.md)
+
 **Manuals** · [日本語](Users_Manual_JA.md) · [English](Users_Manual_EN.md) · [Bahasa Indonesia](<Users_Manual_ID.md>)
 
 [Questionnaire Design Guide](Questionnaire_Guide_EN.md) — Guidance for instructors and a sample questionnaire for students.
@@ -31,11 +33,11 @@ Start in **Prepare Data** with a questionnaire or in **Team Assignment** with a 
 
 Use an up-to-date version of Edge or Chrome on Windows 10 or 11, or Safari 15.4 or later on macOS. Browser feature support suggests approximate minimum versions of Chrome or Edge 98, Firefox 94, and Safari 15.4. These minimum versions have not been tested. Automated pre-release browser tests ran on Windows 11, macOS 15, and Ubuntu 24.04. [Test results](https://github.com/tohru-murakami/Yukari_Code_3/actions/runs/49693304487)
 
-Open the local HTML file in a desktop browser. Yukari works offline and processes input and results on your device without transmitting them. Keep responses, matrices and result files private. Prepare a separate roster for students.
+Open the local HTML file in a desktop browser. Yukari works offline and processes input and results on your device without transmitting them. Keep responses, matrices, and result files private. If you use YDT, give the team-assignment operator only the calculation CSV without names, institutional student IDs, or email addresses. Restrict access to original rosters, code mappings, and responses to the staff who need them. Share only the selected team roster with students.
 
 ## Background, citation and license
 
-The Yukari method was studied in anatomy dissection teams. Cite the paper for the method and record the Yukari 3 version or commit and settings for your analysis.
+The Yukari method was studied in anatomy dissection teams. Cite the paper for the method and record the Yukari 3 version or commit and settings for your analysis. If you also use YDT, record its version or commit and settings as well.
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
