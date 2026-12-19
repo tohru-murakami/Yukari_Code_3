@@ -2,19 +2,27 @@
 
 Yukari 3 Questionnaire Design Guide
 
+This guide helps instructors design questions and handle responses. The appendix provides a student questionnaire for an anatomy lab.
+
+[Shared section: questionnaire design](#shared-guide) · [Practical section: Prepare data for Yukari 3](#application-guide)
+
+The shared section is identical to the one in the Yukari Data Tools Google Forms guide. If you have already read it, go directly to the [practical section](#application-guide).
+
+<a name="shared-guide"></a>
+
+## Shared section — Questionnaire design and management
+
 Who students work with can affect how freely they discuss ideas and how easily they get things done. They may not do their best work with their closest friends.
 
 Before assigning teams, ask each student, “If we were on the same team, how comfortably and effectively could I learn with this person?” Also ask about their motivation and the time they can devote to the activity.
 
-This guide helps instructors design questions and handle responses. The appendix provides a student questionnaire for an anatomy lab.
+### 1. Before you begin
 
-## 1. Before you begin
-
-### Who might work together?
+#### Who might work together?
 
 List everyone who could be assigned to the same team. If teams are formed across a class, include the whole class. If you are forming subteams within a fixed team of ten, a list of those ten students is enough.
 
-### Who handles responses?
+#### Who handles responses?
 
 Students may share information they want to keep private. **Set up the process so that staff can assign teams without investigating personal relationships.**
 
@@ -24,18 +32,18 @@ Students may share information they want to keep private. **Set up the process s
 - Give each student a unique ID for the calculations. Store the list linking names to IDs separately.
 - Announce team membership only. Keep responses and compatibility scores private.
 
-Decide in advance how to explain the purpose of the survey, whether participation is voluntary, how responses relate to grading, how to handle nonresponse, and when and how to delete the data. The sample below assumes that responses are used only for team assignment. Obtain separate consent from each individual for any additional use, such as research.
+Decide in advance how to explain the purpose of the survey, whether participation is voluntary, how responses relate to grading, how to handle nonresponse, and when and how to delete the data. The standard questionnaire examples assume that responses are used only for team assignment. Obtain separate consent from each individual for any additional use, such as research.
 
-## 2. What to ask
+### 2. What to ask
 
-### Motivation (`motivation`)
+#### Motivation (`motivation`)
 
 Name the activity and ask students to choose the response closest to how they feel now. A reminder next to the question that responses will not affect grades can encourage candid answers.
 
 > **Anatomy lab example**  
 > How strongly do you agree with the statement “I’m looking forward to the anatomy lab and want to do my best”?
 
-### Available time (`time`)
+#### Available time (`time`)
 
 Even highly motivated students may have difficulty staying late because of commuting or paid work. Ask about availability separately. Students need not explain their circumstances.
 
@@ -44,7 +52,7 @@ If teams decide when to finish, use the scheduled end time as a reference. For p
 > **Anatomy lab example**  
 > The lab is scheduled to end at 17:30, but the actual finish time varies by team and day. How late could you stay?
 
-### Preferences for working together
+#### Preferences for working together
 
 Ask students to imagine working with each person on the roster. Explain what “good” and “poor” mean immediately before showing the list.
 
@@ -52,11 +60,11 @@ Ask students to imagine working with each person on the roster. Explain what “
 
 Ask each student independently about every other student. For example, A answers about working with B, and B answers about working with A. Yukari uses both responses to calculate compatibility for the pair.
 
-## 3. Make the form easy to complete
+### 3. Make the form easy to complete
 
 The questionnaire incorporates principles of behavioral design informed by more than a decade of practical experience. Visual cues, including emojis, are deliberately used to guide respondents intuitively and reduce response errors, rather than as decoration.
 
-### Pair numbers with facial expressions
+#### Pair numbers with facial expressions
 
 Reversing 5 and 1 gives the program the opposite of the student’s intended response. Add an emoji to each number and keep the order consistent on every page.
 
@@ -69,19 +77,23 @@ Reversing 5 and 1 gives the program the opposite of the student’s intended res
 
 Just before submission, ask students to check the direction of the scale and explain how to go back to correct an entry.
 
-### Allow blanks
+#### Allow blanks
 
 Explain that a blank preference counts as 3 (neutral). Students can skip someone they barely know. Make each row optional.
 
 A large number of 1s and 2s can make optimization harder. You may suggest keeping the two ratings combined to around 10–20% of the entire roster at most. This is a guideline. Run the optimization with the original responses even if the proportion is higher.
 
-### Long rosters
+#### Long rosters
 
 Use a familiar order, such as student ID order. For 100 students, you could use four pages of 25 and label each range, such as “Students 1–25.” Repeat the scale and the meaning of blanks at the top of each page.
 
 Test the form on a phone. Check that both ends of the scale are visible, that students can continue with blank rows, and that they can return to earlier pages to make corrections.
 
-## 4. Prepare a CSV file for Yukari
+<a name="application-guide"></a>
+
+## Practical section — Yukari 3
+
+### 4. Prepare a CSV file for Yukari
 
 Try the entire process with a fictitious roster before distributing the form.
 
@@ -91,7 +103,7 @@ Try the entire process with a fictitious roster before distributing the form.
 4. Put respondents in rows and classmates in columns. Exclude names, email addresses, timestamps, and the final confirmation question.
 5. Save as UTF-8 CSV and import the file under **Prepare Data** in Yukari.
 
-### Example for four students
+#### Example for four students
 
 ```csv
 Questionnaire Data
@@ -108,11 +120,11 @@ The 5 in row S01, column S02 is S01’s response about working with S02. The rev
 
 ---
 
-## Appendix. Sample student questionnaire for anatomy lab teams
+### Appendix. Sample student questionnaire for anatomy lab teams
 
 This example assumes one coordinator handles the responses and students may resubmit until the deadline. Fill in the brackets and check that the form settings match the instructions.
 
-### Introduction
+#### Introduction
 
 You will spend several months working together in anatomy lab, usually in teams of four. We would like to hear your preferences to help everyone work comfortably.
 
@@ -128,7 +140,7 @@ A computer program will use your answers to find team assignments that accommoda
 
 For help with the form, contact [name and contact details].
 
-### 1. Motivation
+#### 1. Motivation
 
 How strongly do you agree with the statement “I’m looking forward to the anatomy lab and want to do my best”? Choose the answer closest to how you feel now.
 
@@ -138,7 +150,7 @@ How strongly do you agree with the statement “I’m looking forward to the ana
 - 😰 Somewhat disagree
 - 😱 Disagree
 
-### 2. Available time
+#### 2. Available time
 
 The scheduled end time is 17:30. Depending on the team and the day, lab work can sometimes continue past 20:00. Considering your commute, work, clubs, and other commitments, how late could you stay?
 
@@ -148,7 +160,7 @@ The scheduled end time is 17:30. Depending on the team and the day, lab work can
 - 🐰 I would like to finish a little early, around 16:45.
 - 🐔 I would like to finish early, around 16:00.
 
-### 3. What would it be like to work together in anatomy lab?
+#### 3. What would it be like to work together in anatomy lab?
 
 For each person on the list, consider **how comfortably and effectively you could learn if you were on the same team**. Your answer may differ from how close you are as friends.
 
@@ -162,7 +174,7 @@ Leave your own row blank. You can also skip people you hardly know or have no pr
 
 If you cannot see all the choices on your phone, turn it sideways or scroll horizontally.
 
-### 4. Before you submit
+#### 4. Before you submit
 
 **Please check that you used 5 😀 for “good” and 1 😱 for “poor.”**
 

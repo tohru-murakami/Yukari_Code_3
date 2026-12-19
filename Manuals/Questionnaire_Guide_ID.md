@@ -2,19 +2,27 @@
 
 Panduan Penyusunan Kuesioner Yukari 3
 
+Panduan ini membantu pengajar menyusun pertanyaan dan mengelola jawaban. Lampiran memuat contoh kuesioner untuk mahasiswa yang mengikuti praktikum anatomi.
+
+[Bagian bersama: desain kuesioner](#shared-guide) · [Bagian praktik: Siapkan data untuk Yukari 3](#application-guide)
+
+Bagian bersama ini sama dengan bagian pada panduan Google Forms Yukari Data Tools. Jika Anda telah membacanya, langsung lanjutkan ke [bagian praktik](#application-guide).
+
+<a name="shared-guide"></a>
+
+## Bagian bersama — Desain dan pengelolaan kuesioner
+
 Kelancaran diskusi dan kerja sama dapat dipengaruhi oleh siapa saja yang tergabung dalam satu tim. Belajar bersama sahabat terdekat belum tentu memberikan hasil terbaik.
 
 Sebelum membentuk tim, mintalah setiap mahasiswa membayangkan, “Jika saya satu tim dengan orang ini, seberapa nyaman dan efektif saya bisa belajar?” Tanyakan juga motivasi dan waktu yang dapat mereka luangkan untuk kegiatan tersebut.
 
-Panduan ini membantu pengajar menyusun pertanyaan dan mengelola jawaban. Lampiran memuat contoh kuesioner untuk mahasiswa yang mengikuti praktikum anatomi.
+### 1. Sebelum memulai
 
-## 1. Sebelum memulai
-
-### Siapa saja yang mungkin tergabung dalam satu tim?
+#### Siapa saja yang mungkin tergabung dalam satu tim?
 
 Siapkan daftar mahasiswa yang berpeluang bekerja dalam satu tim. Jika pembagian tim mencakup seluruh kelas, cantumkan semua mahasiswa di kelas tersebut. Jika Anda hanya membentuk kelompok kecil dalam tim tetap beranggotakan sepuluh mahasiswa, cukup cantumkan kesepuluh anggota tim itu.
 
-### Siapa yang mengelola jawaban?
+#### Siapa yang mengelola jawaban?
 
 Jawaban dapat memuat informasi pribadi yang ingin dirahasiakan mahasiswa. **Atur proses pembentukan tim agar pengelola dapat menjalankannya tanpa menelusuri hubungan pribadi antarmahasiswa.**
 
@@ -24,18 +32,18 @@ Jawaban dapat memuat informasi pribadi yang ingin dirahasiakan mahasiswa. **Atur
 - Gunakan ID unik untuk setiap mahasiswa dalam data perhitungan. Simpan daftar pasangan nama dan ID secara terpisah.
 - Umumkan hanya susunan tim. Rahasiakan jawaban dan skor kecocokan.
 
-Tentukan sejak awal tujuan survei, apakah pengisian bersifat sukarela, kaitannya dengan penilaian akademik, penanganan mahasiswa yang tidak mengisi, serta jangka waktu penyimpanan dan cara penghapusan data. Contoh pada lampiran mengasumsikan bahwa jawaban hanya digunakan untuk pembentukan tim. Mintalah persetujuan terpisah dari setiap mahasiswa untuk penggunaan lain, termasuk penelitian.
+Tentukan sejak awal tujuan survei, apakah pengisian bersifat sukarela, kaitannya dengan penilaian akademik, penanganan mahasiswa yang tidak mengisi, serta jangka waktu penyimpanan dan cara penghapusan data. Contoh kuesioner standar mengasumsikan bahwa jawaban hanya digunakan untuk pembentukan tim. Mintalah persetujuan terpisah dari setiap mahasiswa untuk penggunaan lain, termasuk penelitian.
 
-## 2. Apa yang perlu ditanyakan?
+### 2. Apa yang perlu ditanyakan?
 
-### Motivasi (`motivation`)
+#### Motivasi (`motivation`)
 
 Sebutkan kegiatan yang dimaksud dan minta mahasiswa memilih jawaban yang paling sesuai dengan perasaan mereka saat ini. Untuk mendorong keterbukaan, ingatkan di dekat pertanyaan bahwa jawaban tidak memengaruhi nilai.
 
 > **Contoh praktikum anatomi**  
 > Sejauh mana Anda setuju dengan pernyataan “Saya menantikan praktikum anatomi dan ingin berusaha sebaik mungkin”?
 
-### Ketersediaan waktu (`time`)
+#### Ketersediaan waktu (`time`)
 
 Mahasiswa yang sangat termotivasi pun mungkin sulit tinggal lebih lama karena perjalanan pulang atau pekerjaan paruh waktu. Tanyakan ketersediaan waktu secara terpisah. Mahasiswa tidak perlu menjelaskan alasan pribadi.
 
@@ -44,7 +52,7 @@ Jika tim menentukan sendiri waktu selesai, gunakan jam selesai resmi sebagai acu
 > **Contoh praktikum anatomi**  
 > Praktikum dijadwalkan selesai pukul 17.30, tetapi waktu selesai dapat berbeda menurut tim dan hari. Sampai pukul berapa Anda bisa mengikuti praktikum?
 
-### Preferensi untuk bekerja dalam satu tim
+#### Preferensi untuk bekerja dalam satu tim
 
 Mintalah mahasiswa membayangkan bekerja bersama setiap orang dalam daftar. Jelaskan arti “baik” dan “buruk” tepat sebelum menampilkan daftar.
 
@@ -52,11 +60,11 @@ Mintalah mahasiswa membayangkan bekerja bersama setiap orang dalam daftar. Jelas
 
 Setiap mahasiswa menjawab secara mandiri untuk semua mahasiswa lainnya. Misalnya, A menjawab tentang pengalaman yang ia bayangkan jika bekerja bersama B, dan B menjawab tentang bekerja bersama A. Yukari menggunakan kedua jawaban untuk menghitung kecocokan pasangan tersebut.
 
-## 3. Membuat formulir yang mudah diisi dan mengurangi kesalahan
+### 3. Membuat formulir yang mudah diisi dan mengurangi kesalahan
 
 Kuesioner ini menerapkan prinsip desain perilaku (behavioral design) berdasarkan pengalaman praktik selama lebih dari satu dekade. Petunjuk visual, termasuk emoji, sengaja digunakan untuk membantu responden mengisi kuesioner secara intuitif dan mengurangi kesalahan dalam memberikan jawaban, bukan sekadar sebagai hiasan.
 
-### Sertakan emoji wajah di samping angka
+#### Sertakan emoji wajah di samping angka
 
 Jika mahasiswa menukar arti 5 dan 1, program akan menerima informasi yang berlawanan dengan maksudnya. Tambahkan emoji wajah pada setiap angka dan pertahankan urutan pilihan di semua halaman.
 
@@ -69,19 +77,23 @@ Jika mahasiswa menukar arti 5 dan 1, program akan menerima informasi yang berlaw
 
 Sebelum formulir dikirim, minta mahasiswa memeriksa kembali arti 5 dan 1. Jelaskan cara kembali ke halaman sebelumnya untuk memperbaiki jawaban.
 
-### Izinkan mahasiswa mengosongkan jawaban
+#### Izinkan mahasiswa mengosongkan jawaban
 
 Jelaskan bahwa pilihan yang kosong untuk seorang teman dihitung sebagai 3 (netral). Mahasiswa boleh melewati orang yang kurang mereka kenal. Pastikan setiap baris dalam daftar boleh dikosongkan.
 
 Terlalu banyak skor 1 dan 2 dapat menyulitkan optimisasi. Sebagai pedoman, Anda dapat menyarankan agar jumlah skor 1 dan 2 secara keseluruhan dibatasi hingga sekitar 10–20% dari seluruh nama dalam daftar. Jika proporsinya lebih besar, tetap coba jalankan optimisasi dengan jawaban asli terlebih dahulu.
 
-### Jika daftar panjang
+#### Jika daftar panjang
 
 Urutkan nama agar mudah ditemukan, misalnya berdasarkan nomor induk mahasiswa. Untuk 100 mahasiswa, buat empat halaman berisi masing-masing 25 nama. Tandai rentang setiap halaman, misalnya “Mahasiswa ke-1 hingga ke-25”. Ulangi secara singkat arti pilihan dan jawaban kosong pada awal setiap halaman.
 
 Uji formulir di ponsel sebelum membagikannya. Pastikan kedua ujung skala terlihat, mahasiswa dapat melanjutkan meskipun ada baris kosong, dan mereka dapat kembali untuk memperbaiki jawaban.
 
-## 4. Menyiapkan CSV untuk Yukari
+<a name="application-guide"></a>
+
+## Bagian praktik — Yukari 3
+
+### 4. Menyiapkan CSV untuk Yukari
 
 Sebelum membagikan formulir, uji seluruh proses dengan daftar fiktif, mulai dari pengisian hingga impor data.
 
@@ -91,7 +103,7 @@ Sebelum membagikan formulir, uji seluruh proses dengan daftar fiktif, mulai dari
 4. Tempatkan responden pada baris dan teman sekelas pada kolom. Keluarkan nama, alamat email, waktu pengiriman, dan pertanyaan konfirmasi terakhir dari CSV untuk perhitungan.
 5. Simpan sebagai CSV dengan pengodean UTF-8 dan impor melalui **Siapkan Data** di Yukari.
 
-### Contoh untuk empat mahasiswa
+#### Contoh untuk empat mahasiswa
 
 ```csv
 Questionnaire Data
@@ -108,11 +120,11 @@ Angka 5 pada baris S01 kolom S02 menunjukkan jawaban S01 tentang bekerja bersama
 
 ---
 
-## Lampiran. Contoh kuesioner mahasiswa untuk pembentukan tim praktikum anatomi
+### Lampiran. Contoh kuesioner mahasiswa untuk pembentukan tim praktikum anatomi
 
 Contoh ini mengasumsikan bahwa satu koordinator mengelola jawaban dan mahasiswa boleh mengirim ulang hingga batas waktu. Lengkapi bagian dalam kurung siku dan pastikan pengaturan formulir sesuai dengan petunjuk.
 
-### Pengantar
+#### Pengantar
 
 Selama beberapa bulan, Anda akan mengikuti praktikum anatomi dalam tim yang biasanya beranggotakan empat mahasiswa. Agar semua dapat bekerja dengan nyaman, kami ingin mengetahui preferensi Anda.
 
@@ -128,7 +140,7 @@ Program komputer akan menggunakan jawaban Anda untuk mencari susunan tim yang se
 
 Jika memerlukan bantuan dalam mengisi formulir, hubungi [nama dan kontak].
 
-### 1. Motivasi mengikuti praktikum
+#### 1. Motivasi mengikuti praktikum
 
 Sejauh mana Anda setuju dengan pernyataan “Saya menantikan praktikum anatomi dan ingin berusaha sebaik mungkin”? Pilih jawaban yang paling sesuai dengan perasaan Anda saat ini.
 
@@ -138,7 +150,7 @@ Sejauh mana Anda setuju dengan pernyataan “Saya menantikan praktikum anatomi d
 - 😰 Agak tidak setuju
 - 😱 Tidak setuju
 
-### 2. Ketersediaan waktu
+#### 2. Ketersediaan waktu
 
 Praktikum dijadwalkan selesai pukul 17.30. Tergantung pada tim dan jadwal hari itu, praktikum terkadang berlangsung hingga lewat pukul 20.00. Dengan mempertimbangkan perjalanan pulang, pekerjaan, kegiatan organisasi, dan kesibukan lain, sampai pukul berapa Anda bisa mengikuti praktikum?
 
@@ -148,7 +160,7 @@ Praktikum dijadwalkan selesai pukul 17.30. Tergantung pada tim dan jadwal hari i
 - 🐰 Saya ingin selesai sedikit lebih awal, sekitar pukul 16.45.
 - 🐔 Saya ingin selesai lebih awal, sekitar pukul 16.00.
 
-### 3. Bagaimana jika Anda satu tim dalam praktikum anatomi?
+#### 3. Bagaimana jika Anda satu tim dalam praktikum anatomi?
 
 Untuk setiap nama dalam daftar, bayangkan **seberapa nyaman dan efektif Anda dapat belajar jika berada dalam satu tim dengan orang tersebut**. Jawaban Anda tidak harus mencerminkan seberapa dekat persahabatan Anda.
 
@@ -162,7 +174,7 @@ Kosongkan baris nama Anda sendiri. Anda juga boleh melewati orang yang kurang An
 
 Jika tidak semua pilihan terlihat di ponsel, putar ponsel ke posisi mendatar atau geser tabel ke kiri atau ke kanan.
 
-### 4. Sebelum mengirim
+#### 4. Sebelum mengirim
 
 **Pastikan Anda menggunakan 5 😀 untuk “baik” dan 1 😱 untuk “buruk”. Apakah Anda sudah memeriksanya?**
 
