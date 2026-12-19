@@ -1,3 +1,7 @@
+![Yukari 3](../Images/yukari-v3-banner.png)
+
+*Tohru Murakami was responsible for the banner concept, revision instructions, and final image selection. [Image production record (Japanese)](../Images/README.md)*
+
 # Yukari 3
 
 [日本語](../README.md) · [English](README_EN.md) · [Bahasa Indonesia](README_ID.md)
