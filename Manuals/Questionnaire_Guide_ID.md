@@ -54,6 +54,8 @@ Setiap mahasiswa menjawab secara mandiri untuk semua mahasiswa lainnya. Misalnya
 
 ## 3. Membuat formulir yang mudah diisi dan mengurangi kesalahan
 
+Kuesioner ini menerapkan prinsip desain perilaku (behavioral design) berdasarkan pengalaman praktik selama lebih dari satu dekade. Petunjuk visual, termasuk emoji, sengaja digunakan untuk membantu responden mengisi kuesioner secara intuitif dan mengurangi kesalahan dalam memberikan jawaban, bukan sekadar sebagai hiasan.
+
 ### Sertakan emoji wajah di samping angka
 
 Jika mahasiswa menukar arti 5 dan 1, program akan menerima informasi yang berlawanan dengan maksudnya. Tambahkan emoji wajah pada setiap angka dan pertahankan urutan pilihan di semua halaman.

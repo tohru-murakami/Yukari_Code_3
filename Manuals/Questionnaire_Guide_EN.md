@@ -54,6 +54,8 @@ Ask each student independently about every other student. For example, A answers
 
 ## 3. Make the form easy to complete
 
+The questionnaire incorporates principles of behavioral design informed by more than a decade of practical experience. Visual cues, including emojis, are deliberately used to guide respondents intuitively and reduce response errors, rather than as decoration.
+
 ### Pair numbers with facial expressions
 
 Reversing 5 and 1 gives the program the opposite of the student’s intended response. Add an emoji to each number and keep the order consistent on every page.
