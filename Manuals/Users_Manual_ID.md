@@ -8,6 +8,25 @@ Misalnya, Anda perlu membagi sepuluh mahasiswa menjadi tiga tim. Mungkin sulit m
 
 Skor kecocokan berkisar dari 1 hingga 10 dan dihitung dari jawaban dua mahasiswa. Gunakan skor ini untuk membandingkan susunan tim. Hindari menilai kemampuan individu atau hasil belajar hanya dari skor ini. Sebelum memutuskan susunan akhir, pertimbangkan juga kebutuhan pembelajaran.
 
+### 1.1 Menggunakan Yukari 3 bersama Yukari Data Tools
+
+Yukari 3 menghitung kecocokan dan mengoptimalkan pembagian tim. Yukari Data Tools (YDT), sebuah aplikasi terpisah, mendukung langkah sebelum dan sesudah optimisasi: persiapan kuesioner, konversi jawaban, dan penyusunan daftar tim.
+
+| Langkah | Aplikasi | Tugas dan data yang diteruskan ke langkah berikutnya |
+|---|---|---|
+| 1 | YDT: Daftar mahasiswa | Muat CSV daftar awal dan simpan CSV daftar berkode dengan kode untuk setiap mahasiswa. |
+| 2 | YDT: Persiapan formulir | Siapkan kuesioner dari daftar berkode, lalu ekspor skrip Google Forms atau draf untuk pembuatan formulir secara manual. |
+| 3 | Google Forms atau layanan lain yang sesuai | Kumpulkan jawaban dengan autentikasi dan unduh CSV jawaban. |
+| 4 | YDT: Konversi jawaban | Cocokkan jawaban dengan daftar berkode dan simpan CSV kuesioner untuk Yukari 3 tanpa nama, nomor induk mahasiswa, atau alamat surel. |
+| 5 | Yukari 3 | Muat CSV kuesioner di **Siapkan Data**, sesuaikan kecocokan jika diperlukan, lalu optimalkan pembagian tim. Simpan kandidat yang dipilih dengan **Ekspor hasil (CSV)** (Bagian 4–6). |
+| 6 | YDT: Pemulihan hasil | Cocokkan CSV hasil Yukari 3 dengan daftar berkode yang semula digunakan, lalu simpan CSV daftar tim dengan nomor induk dan nama mahasiswa. |
+
+Kode mahasiswa (`code`) yang diberikan YDT sesuai dengan identitas untuk perhitungan (`ID`) di Yukari 3. Jika tim dibentuk di dalam kelompok yang sudah ada, simpan CSV kuesioner terpisah pada langkah 4 dan ulangi langkah 5 dan 6 untuk setiap kelompok.
+
+Jika petugas pengelola jawaban dan petugas pembagian tim berbeda, berikan kepada petugas pembagian tim hanya CSV untuk perhitungan, bukan tabel pemetaan kode atau jawaban asli. Gunakan daftar berkode yang sama selama seluruh proses tanpa menetapkan ulang kode. Bagikan hanya daftar tim kepada mahasiswa; jaga kerahasiaan jawaban individu dan skor kecocokan.
+
+YDT merupakan aplikasi terpisah yang sedang dipersiapkan untuk rilis publik. Yukari 3 juga dapat digunakan secara mandiri. Jika YDT belum tersedia, siapkan CSV kuesioner sesuai Bagian 3.3.
+
 ## 2. Mencoba contoh sepuluh mahasiswa
 
 1. Ekstrak berkas ZIP dan buka **Yukari.html** di peramban komputer. Pilih bahasa di bagian atas halaman.
@@ -60,6 +79,8 @@ Gunakan formulir dengan autentikasi universitas atau cara lain untuk memastikan 
 Yukari memproses berkas dan hasil di peramban tanpa mengirimkannya ke luar. Periksa juga lokasi penyimpanan jawaban formulir, folder unduhan, dan pengaturan sinkronisasi penyimpanan awan.
 
 ### 3.3 Menyiapkan CSV kuesioner
+
+Jika menggunakan YDT, muat langsung CSV kuesioner yang diekspor melalui **Konversi jawaban**. Untuk membuat CSV secara manual, gunakan format berikut.
 
 Simpan sebagai CSV dengan pengodean UTF-8. Tiga kolom pertama memuat ID responden, motivasi, dan ketersediaan waktu. Judul setiap kolom berikutnya adalah ID seorang mahasiswa dalam daftar. Berikut contoh untuk empat mahasiswa.
 
@@ -159,7 +180,7 @@ Skor minimum adalah skor terendah dari semua pasangan dalam tim. Rata-rata diper
 - Tombol merah **Ekspor hasil (CSV)** di kanan menyimpan kandidat yang dipilih.
 - **Ekspor semua hasil (CSV)** di kiri menyimpan seluruh kandidat yang dipertahankan. Tombol ini dinonaktifkan jika hanya ada satu kandidat.
 
-Setiap baris CSV mewakili satu tim. Berkas gabungan memuat nomor `Candidate`. Kolom `Pair Scores` memuat ID pasangan dan skornya. Untuk membagikan daftar tim kepada mahasiswa, salin hanya kolom `Team` dan `Members` dari kandidat terpilih ke berkas terpisah. Simpan hasil sebelum mengubah data atau pengaturan.
+Setiap baris CSV mewakili satu tim. Berkas gabungan memuat nomor `Candidate`. Kolom `Pair Scores` memuat ID pasangan dan skornya. Jika menggunakan YDT, muat CSV hasil langsung di **Pemulihan hasil** untuk membuat daftar tim bagi mahasiswa. Jika membuat daftar tim secara manual, salin hanya kolom `Team` dan `Members` dari kandidat terpilih ke berkas terpisah. Simpan hasil sebelum mengubah data atau pengaturan.
 
 ## 7. Pengaturan
 

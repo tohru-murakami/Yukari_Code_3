@@ -8,6 +8,25 @@ Suppose you need to divide ten students into three teams. You may be unable to a
 
 Compatibility is a score from 1 to 10 derived from two students’ responses. Use it to compare assignments. Avoid drawing conclusions about individual ability or learning outcomes from this score alone. Review the proposed teams against your teaching requirements before making the final decision.
 
+### 1.1 Use Yukari 3 with Yukari Data Tools
+
+Yukari 3 calculates compatibility and optimizes team assignments. Yukari Data Tools (YDT), a separate application, supports the steps before and after optimization: questionnaire preparation, response conversion, and team roster preparation.
+
+| Step | Application | Task and data passed to the next step |
+|---|---|---|
+| 1 | YDT: Student roster | Load the original roster CSV and save a coded roster CSV with a code for each student. |
+| 2 | YDT: Form setup | Prepare a questionnaire from the coded roster and export a Google Forms script or a draft for manual form creation. |
+| 3 | Google Forms or another suitable service | Collect authenticated responses and download the response CSV. |
+| 4 | YDT: Convert responses | Match the responses to the coded roster and save a Yukari 3 questionnaire CSV without names, institutional student IDs, or email addresses. |
+| 5 | Yukari 3 | Load the questionnaire CSV in **Prepare Data**, adjust compatibility if necessary, and optimize the assignment. Save the chosen candidate with **Export results (CSV)** (Sections 4–6). |
+| 6 | YDT: Restore results | Match the Yukari 3 result CSV to the original coded roster and save a team roster CSV with institutional student IDs and names. |
+
+The student code (`code`) assigned by YDT corresponds to the calculation identifier (`ID`) in Yukari 3. When forming teams within existing groups, save separate questionnaire CSVs in step 4 and repeat steps 5 and 6 for each group.
+
+If different staff handle questionnaire responses and team assignment, give the assignment operator only the calculation CSV, not the code mapping or original responses. Use the same coded roster throughout the process without reassigning codes. Distribute only the team roster to students; keep individual responses and compatibility scores private.
+
+YDT is a separate application being prepared for public release. Yukari 3 can also be used on its own. If YDT is unavailable, prepare the questionnaire CSV as described in Section 3.3.
+
 ## 2. Try the ten-student example
 
 1. Extract the ZIP archive and open **Yukari.html** in a desktop browser. Choose your language at the top of the page.
@@ -60,6 +79,8 @@ Use an authenticated university form or another way to verify respondents. Colle
 Yukari processes files and results in your browser without transmitting them. Check where your form stores responses, where your browser saves downloads and whether those folders sync to a cloud service.
 
 ### 3.3 Prepare the questionnaire CSV
+
+If you use YDT, load the questionnaire CSV exported by **Convert responses** directly. To prepare a CSV manually, use the following format.
 
 Save as UTF-8 CSV. The first three columns give the respondent’s ID, motivation, and available time. Each remaining column is headed by the ID of a student in the roster. This example shows four students.
 
@@ -159,7 +180,7 @@ The minimum is the lowest score among all pairs sharing a team. The mean is the 
 - The red **Export results (CSV)** button on the right saves the selected assignment.
 - **Export all results (CSV)** on the left saves all retained candidates. It is disabled when there is only one.
 
-Each CSV row represents one team. The combined export adds a `Candidate` number. The `Pair Scores` column identifies pairs and their scores. To prepare a roster for students, copy only `Team` and `Members` from the chosen assignment into a separate file. Save any results you need before changing inputs or settings.
+Each CSV row represents one team. The combined export adds a `Candidate` number. The `Pair Scores` column identifies pairs and their scores. If you use YDT, load the result CSV directly into **Restore results** to prepare the roster for students. To prepare a roster manually, copy only `Team` and `Members` from the chosen assignment into a separate file. Save any results you need before changing inputs or settings.
 
 ## 7. Settings
 
