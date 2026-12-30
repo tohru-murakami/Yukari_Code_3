@@ -6,6 +6,7 @@ message: >-
 type: software
 title: Yukari 3
 version: "3.1.0+261230.0"
+doi: "10.5281/zenodo.25783017"
 date-released: 2026-12-30
 authors:
   - family-names: Murakami

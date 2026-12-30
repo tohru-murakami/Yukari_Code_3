@@ -41,6 +41,8 @@ Open the local HTML file in a desktop browser. Yukari works offline and processe
 
 The Yukari method was studied in anatomy dissection teams. Cite the paper for the method and record the Yukari 3 version or commit and settings for your analysis. If you also use YDT, record its version or commit and settings as well.
 
+Archived software (version 3.1.0+261230.0): [DOI: 10.5281/zenodo.25783017](https://doi.org/10.5281/zenodo.25783017).
+
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
 Yukari 3 is distributed under the MIT License. See `LICENSE` in the folder extracted from the distribution ZIP or `Developer/LICENSE` in the GitHub repository.

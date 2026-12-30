@@ -42,6 +42,8 @@ Windows 10／11では更新済みのEdgeまたはChrome、MacではSafari 15.4�
 
 Yukari methodは、解剖実習の班編成を対象に研究された方法です。方法を引用する際は次の原著を、使用したソフトウェアを記録する際はYukari 3の版またはコミットと設定を明記してください。YDTも使用した場合は、その版またはコミットと設定も記録してください。
 
+ソフトウェアのアーカイブ（バージョン 3.1.0+261230.0）：[DOI: 10.5281/zenodo.25783017](https://doi.org/10.5281/zenodo.25783017)。
+
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
 Yukari 3はMITライセンスで配布しています。ライセンス全文は、配布ZIPを展開したフォルダー内の `LICENSE`、またはGitHubリポジトリ内の `Developer/LICENSE` をご覧ください。

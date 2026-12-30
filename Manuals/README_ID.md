@@ -41,6 +41,8 @@ Buka berkas HTML lokal di peramban komputer. Yukari dapat digunakan secara lurin
 
 Metode Yukari telah diteliti dalam pembentukan tim praktikum diseksi anatomi. Kutip artikel berikut untuk menjelaskan metode tersebut. Catat versi atau commit Yukari 3 beserta pengaturan yang digunakan. Jika menggunakan YDT, catat pula versi atau commit dan pengaturannya.
 
+Arsip perangkat lunak (versi 3.1.0+261230.0): [DOI: 10.5281/zenodo.25783017](https://doi.org/10.5281/zenodo.25783017).
+
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
 
 Yukari 3 didistribusikan dengan lisensi MIT. Lihat `LICENSE` di folder hasil ekstraksi ZIP distribusi atau `Developer/LICENSE` di repositori GitHub.
