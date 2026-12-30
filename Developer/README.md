@@ -20,15 +20,13 @@ See [Quality and release procedure](QUALITY.md) for browser setup, the independe
 
 ## Integration with Yukari Data Tools
 
-[Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools) is the companion application for preparing questionnaires, converting responses, and restoring student IDs and names to team assignments. Its calculation CSV uses `ID` for the student code; the institutional identifier `studentID` is kept separately. See [YDT quality assurance](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Developer/QUALITY.md) for the cross-application regression test against the published Yukari 3 HTML. The [detailed test run](https://github.com/tohru-murakami/Yukari_Data_Tools/actions/runs/50492669923) passed with the Y3 release v3.261216.0 as its reference. Use synthetic data to verify this workflow whenever the CSV interface changes.
+[Yukari Data Tools (YDT)](https://github.com/tohru-murakami/Yukari_Data_Tools) is the companion application for preparing questionnaires, converting responses, and restoring student IDs and names to team assignments. Its calculation CSV uses `ID` for the student code; the institutional identifier `studentID` is kept separately. See [YDT quality assurance](https://github.com/tohru-murakami/Yukari_Data_Tools/blob/main/Developer/QUALITY.md) for the cross-application regression test against the published Yukari 3 HTML. The [AssignmentID integration test](https://github.com/tohru-murakami/Yukari_Data_Tools/actions/runs/52690853263) passed on Linux, macOS and Windows against the coordinated Yukari 3 candidate. Use synthetic data to verify this workflow whenever the CSV interface changes.
 
 ## Release numbering
 
-Yukari uses `G.YYMMDD.R` for public releases. `G` is the software generation (currently 3). `YYMMDD` is the release date in Japan Standard Time, with two digits each for year, month and day. `R` starts at 0 for the first release of the day and increases by one for each subsequent release that day. Reset it to 0 on a new release date.
+Both Yukari 3 and Yukari Data Tools use [Semantic Versioning 2.0.0](https://semver.org/) with a Japanese Standard Time release-date build identifier: `MAJOR.MINOR.PATCH+YYMMDD.R`. Increase MAJOR for incompatible public-interface changes, MINOR for backward-compatible features, and PATCH for backward-compatible fixes. Change the core version when the released functionality changes; the date and same-day build counter are metadata, not SemVer precedence. The counter starts at zero on each release date.
 
-For example, the first release on 16 December 2026 would be `3.261216.0`, followed by `3.261216.1` for a same-day revision. The first release on 5 January 2027 would be `3.270105.0`.
-
-At release time, set `version` in [CITATION.cff](../CITATION.cff) to the version without a prefix and `date-released` to the full date (`YYYY-MM-DD`). Use the same version for the Git tag (`vG.YYMMDD.R`) and the distribution archive (`Yukari-G.YYMMDD.R.zip`).
+The legacy Yukari 3 release `3.261216.0` is the generation-3 baseline under the previous date-based scheme; it is not retroactively renamed or compared numerically to the new scheme. The first release under this policy is `3.1.0+261230.0`. Keep the two applications' versions aligned for coordinated releases. Use the same version in `CITATION.cff`, Git tags (with a leading `v`), and distribution ZIP filenames.
 
 ## Verify the distribution
 

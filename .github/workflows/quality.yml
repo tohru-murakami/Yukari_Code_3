@@ -67,8 +67,7 @@ jobs:
           retention-days: 14
 
   browser-release:
-    # Run the full browser matrix on this review branch without creating a release tag.
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release' || github.ref == 'refs/heads/review/assignment-id-261230'
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release' || startsWith(github.ref, 'refs/heads/review/')
     strategy:
       fail-fast: false
       matrix:
@@ -105,7 +104,7 @@ jobs:
           retention-days: 14
 
   performance:
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release'
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release' || startsWith(github.ref, 'refs/heads/review/')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -122,7 +121,7 @@ jobs:
           retention-days: 14
 
   release-candidate:
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release'
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release' || startsWith(github.ref, 'refs/heads/review/')
     needs: [core, smoke, browser-release, performance]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -131,9 +130,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node build.mjs && git diff --exit-code -- ../Yukari.html && node package-release.mjs
+      - name: Build and package the distribution
+        run: |
+          node build.mjs && git diff --exit-code -- ../Yukari.html && node package-release.mjs
+          version=$(sed -n 's/^version: "\(.*\)"$/\1/p' ../CITATION.cff)
+          test -n "$version"
+          cd release-output
+          zip -qr "../Yukari-$version.zip" .
       - uses: actions/upload-artifact@v4
         with:
           name: Yukari-${{ github.sha }}
-          path: Developer/release-output/
+          path: Developer/Yukari-*.zip
           retention-days: 14

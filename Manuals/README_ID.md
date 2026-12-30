@@ -6,6 +6,8 @@
 
 [日本語](../README.md) · [English](README_EN.md) · [Bahasa Indonesia](README_ID.md)
 
+**Versi: 3.1.0+261230.0** — [Riwayat perubahan](../CHANGELOG.md). Gunakan versi Yukari 3 dan Yukari Data Tools yang sesuai untuk mencegah tertukarnya daftar mahasiswa melalui AssignmentID.
+
 Yukari membantu pengajar membentuk tim untuk praktikum dan pembelajaran kelompok. Berdasarkan jawaban kuesioner tentang preferensi mahasiswa, motivasi, dan waktu yang tersedia, Yukari menghitung skor kecocokan setiap pasangan mahasiswa pada skala 1–10. Setelah pengajar menentukan ukuran tim, Yukari mencari susunan terbaik berdasarkan skor pasangan dalam setiap tim.
 
 ## Coba dengan sepuluh mahasiswa

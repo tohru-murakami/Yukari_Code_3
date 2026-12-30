@@ -6,6 +6,8 @@
 
 [日本語](../README.md) · [English](README_EN.md) · [Bahasa Indonesia](README_ID.md)
 
+**Version: 3.1.0+261230.0** — [Changelog](../CHANGELOG.md). Use matching versions of Yukari 3 and Yukari Data Tools for AssignmentID-based roster mix-up prevention.
+
 Yukari helps instructors form teams for practical classes and group learning. It uses questionnaire responses about students’ preferences, motivation, and available time to calculate a compatibility score from 1 to 10 for each pair. Once you set the team sizes, Yukari searches for the best assignments based on the scores of pairs within each team.
 
 ## Try a class of ten

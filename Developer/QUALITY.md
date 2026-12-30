@@ -36,7 +36,7 @@ npm run test:performance
 | --- | --- |
 | Branch push or pull request | Linux type check, core/oracle tests, build consistency, and Chromium smoke tests |
 | Manual `smoke` | Same checks |
-| Manual `release` or push of a `v*` tag | Regular checks plus macOS, Windows and Linux browser matrices, tablet emulation, and the performance run |
+| Manual `release`, push of a `v*` tag, or push to a `review/*` branch | Regular checks plus macOS, Windows and Linux browser matrices, tablet emulation, and the performance run |
 
 The full matrix runs bundled Chromium, Firefox and WebKit on all three hosted OS families. On Windows it also runs the Chrome and Edge channels. Playwright WebKit and simulated devices are separate from Safari and iPadOS on physical hardware.
 
