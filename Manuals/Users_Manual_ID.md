@@ -212,3 +212,7 @@ Di **Matriks acuan dan pengaturan**, Anda dapat mengubah dua matriks dan tiga ni
 ## 9. Referensi
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
+
+## Mencegah tertukarnya daftar mahasiswa dengan AssignmentID
+
+Saat Yukari Data Tools (YDT) menetapkan kode anonim, aplikasi menghasilkan pengenal penetapan acak (`AssignmentID`) yang tidak berasal dari nama atau nomor induk mahasiswa. Pengenal ini diteruskan dari daftar final ke CSV masukan Yukari 3, matriks kompatibilitas, dan CSV hasil pembagian kelompok. Untuk memulihkan nama, gunakan daftar final yang sama dengan yang disimpan saat penetapan kode. Jika pengenal berbeda, YDT memblokir pratinjau dan ekspor. Jika salah satu berkas menggunakan format lama tanpa pengenal, YDT menampilkan peringatan bahwa kecocokan belum diverifikasi. AssignmentID mencegah kesalahan pertukaran yang tidak disengaja; pengenal ini bukan tanda tangan digital. Gunakan versi kedua aplikasi yang kompatibel dan jangan mengubah pengenal secara manual.

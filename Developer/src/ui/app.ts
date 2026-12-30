@@ -435,7 +435,7 @@ function renderOptimize() {
     visible("threshold-field", relaxed);
     activeSearch = readSearch(activeData, plan);
     if (plan?.sizes.length && !activeSearch) invalidOptions = ["invalidSearch"];
-    if (activeSearch) calculationKey = JSON.stringify([activeData.ids, activeSearch]);
+    if (activeSearch) calculationKey = JSON.stringify([activeData.ids, activeData.assignmentId, activeSearch]);
   }
   if (runKey !== calculationKey && (runKey || job || output)) {
     const wasRunning = Boolean(job);

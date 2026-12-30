@@ -67,7 +67,8 @@ jobs:
           retention-days: 14
 
   browser-release:
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release'
+    # Run the full browser matrix on this review branch without creating a release tag.
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.suite == 'release' || github.ref == 'refs/heads/review/assignment-id-261230'
     strategy:
       fail-fast: false
       matrix:

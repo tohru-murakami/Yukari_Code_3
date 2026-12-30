@@ -245,3 +245,27 @@ test("after finding the threshold, maximize total without dropping it", async ()
   assert.ok(core.scoreGroups(values, result.candidates[0]).total > result.relaxation.firstTotal);
 });
 
+
+test("AssignmentID passes through questionnaire, matrix and both result exports; legacy stays unchanged", () => {
+  const id = "b530c5b3-28c5-4158-91b2-9f8e1478ab67";
+  const legacy = sample("Questionnaire and Grades/questionnaire_10.csv");
+  const rows = core.parseCSV(legacy);
+  assert.equal(rows[0].length, 1);
+  const text = ["Questionnaire Data | AssignmentID=" + id, ...rows.slice(1).map(r => r.join(","))].join("\n");
+  const questionnaire = core.readQuestionnaire(text);
+  assert.equal(questionnaire.assignmentId, id);
+  const matrix = core.buildMatrix(questionnaire, defaults, []);
+  const restored = core.readMatrix(core.matrixCSV(matrix));
+  assert.equal(restored.assignmentId, id);
+  assert.deepEqual(restored, matrix);
+  assert.throws(() => core.readQuestionnaire(text.replace(id, "")), /assignmentIdInvalid/);
+  assert.throws(() => core.readMatrix(core.matrixCSV(matrix).replace(id, "")), /assignmentIdInvalid/);
+  const groups = [[0,1,2],[3,4,5],[6,7,8,9]];
+  for (const all of [false,true]) {
+    const result = core.parseCSV(core.resultCSV(restored, [groups, groups], "MAXIMIN", all));
+    assert.equal(result[0].at(-1), "AssignmentID");
+    assert(result.slice(1).every(row => row.at(-1) === id));
+  }
+  assert.equal(core.readQuestionnaire(legacy).assignmentId, undefined);
+  assert(!core.matrixCSV(core.buildMatrix(core.readQuestionnaire(legacy), defaults, [])).includes("AssignmentID"));
+});

@@ -1,7 +1,7 @@
 // [Yukari] Input and scoring. Student IDs connect files; integer indices connect the matrix to the solver.
 type Matrix = number[][];
-type Dataset = {ids: string[]; values: Matrix};
-type Questionnaire = {ids: string[]; ratings: Map<string, number[]>; columns: Map<string, number>};
+type Dataset = {ids: string[]; values: Matrix; assignmentId?: string};
+type Questionnaire = {ids: string[]; ratings: Map<string, number[]>; columns: Map<string, number>; assignmentId?: string};
 type Settings = {preference: Matrix; adjustment: Matrix; grade_points: number; suppression_points: number; promotion_points: number};
 type Adjustment = {ids: Set<string>; points: number};
 type Plan = {counts: [number, number][]; sizes: number[]; teams: number; issues: string[][]; above: boolean};
@@ -47,9 +47,20 @@ function csvText(rows: (number | string)[][], newline = "\r\n"): string {
 }
 
 /** [Yukari] Map directional responses by ID. A blank cell contributes 3, but a missing student row is invalid. */
+// Metadata is a single-cell preamble, never a student or a score column.
+function assignmentMetadata(value: string): string {
+  const match = /^(?:Questionnaire Data \| )?AssignmentID=([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.exec(value);
+  if (!match) fail("assignmentIdInvalid");
+  return match[1].toLowerCase();
+}
+
 function readQuestionnaire(text: string): Questionnaire {
   const rows = parseCSV(text).filter(row => row.some(Boolean));
-  if (rows[0]?.length === 1) rows.shift();
+  let assignmentId: string | undefined;
+  if (rows[0]?.[0] && /assignmentid/i.test(rows[0][0])) {
+    if (rows[0].length !== 1) fail("assignmentIdInvalid");
+    assignmentId = assignmentMetadata(rows.shift()![0]);
+  } else if (rows[0]?.length === 1) rows.shift();
   const header = rows.shift();
   if (!header || header.length < 4 || header[1].toLowerCase() !== "motivation" ||
       header[2].toLowerCase() !== "time") fail("questionnaireHeader");
@@ -63,12 +74,17 @@ function readQuestionnaire(text: string): Questionnaire {
     ratings.set(id, cells.map(cell => cell ? Number(cell) : 3));
   });
   if (ratings.size !== peers.length || peers.some(id => !ratings.has(id))) fail("questionnaireIds");
-  return {ids: [...ratings.keys()], ratings, columns: new Map(peers.map((id, i) => [id, i + 2]))};
+  return {ids: [...ratings.keys()], ratings, columns: new Map(peers.map((id, i) => [id, i + 2])), ...(assignmentId ? {assignmentId} : {})};
 }
 
 /** [Yukari] Accept a precomputed symmetric matrix as final scores. No questionnaire adjustments are reapplied. */
 function readMatrix(text: string): Dataset {
   const rows = parseCSV(text);
+  let assignmentId: string | undefined;
+  if (rows[0]?.[0] && /assignmentid/i.test(rows[0][0])) {
+    if (rows[0].length !== 1) fail("assignmentIdInvalid");
+    assignmentId = assignmentMetadata(rows.shift()![0]);
+  }
   const header = rows.shift();
   if (header?.[0]?.toUpperCase() !== "ID") fail("matrixHeader");
   const ids = header.slice(1);
@@ -88,7 +104,7 @@ function readMatrix(text: string): Dataset {
   values.forEach((row, i) => row.forEach((value, j) => {
     if (value !== values[j][i]) fail("matrixSymmetry", ids[i], ids[j]);
   }));
-  return {ids, values};
+  return {ids, values, ...(assignmentId ? {assignmentId} : {})};
 }
 
 /** [Yukari] Fix team sizes before scoring. A null team count requests automatic sizing. */
@@ -208,9 +224,9 @@ function buildMatrix(questionnaire: Questionnaire, settings: Settings, adjustmen
     // [Yukari] Combining the two clipping steps would change results near 1 and 10.
     values[i][j] = values[j][i] = clip(Number(BigInt(clip(base + Math.min(motivation, time))) + adjusted));
   }
-  return {ids, values};
+  return {ids, values, ...(questionnaire.assignmentId ? {assignmentId: questionnaire.assignmentId} : {})};
 }
 
-function matrixCSV({ids, values}: Dataset): string {
-  return csvText([["ID", ...ids], ...values.map((row, i) => [ids[i], ...row])]);
+function matrixCSV({ids, values, assignmentId}: Dataset): string {
+  return csvText([...(assignmentId ? [["AssignmentID=" + assignmentId]] : []), ["ID", ...ids], ...values.map((row, i) => [ids[i], ...row])]);
 }

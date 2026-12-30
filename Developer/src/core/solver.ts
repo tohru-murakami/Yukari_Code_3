@@ -343,7 +343,7 @@ function formattedMean({total, pairs}: Score): string {
 function resultCSV(data: Dataset, candidates: Groups[], mode: Mode, all: boolean): string {
   const rows: (string | number)[][] = [[...(all ? ["Candidate"] : []),
     "Team", "Team Size", "Members", "Pair Scores", "Team Total", "Team Mean", "Team Minimum",
-    "Overall Total", "Overall Mean", "Overall Minimum", "Mode"]];
+    "Overall Total", "Overall Mean", "Overall Minimum", "Mode", ...(data.assignmentId ? ["AssignmentID"] : [])]];
   candidates.forEach((groups, rank) => {
     const overall = scoreGroups(data.values, groups);
     groups.forEach((group, index) => {
@@ -352,7 +352,7 @@ function resultCSV(data: Dataset, candidates: Groups[], mode: Mode, all: boolean
       rows.push([...(all ? [rank + 1] : []), index + 1, group.length,
         group.map(i => data.ids[i]).join("; "), labels.join("; "), score.total,
         formattedMean(score), score.minimum, overall.total,
-        formattedMean(overall), overall.minimum, mode]);
+        formattedMean(overall), overall.minimum, mode, ...(data.assignmentId ? [data.assignmentId] : [])]);
     });
   });
   return csvText(rows, "\n");

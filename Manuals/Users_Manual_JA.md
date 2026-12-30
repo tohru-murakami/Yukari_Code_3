@@ -222,3 +222,7 @@ CSVは1班1行です。一括出力には候補番号 `Candidate` が付きま�
 ## 9. 参考文献
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
+
+## 割付IDによる名簿の取り違え防止
+
+Yukari Data Tools（YDT）で匿名コードを割り付けると、氏名や学籍番号に由来しないランダムな割付ID（`AssignmentID`）が発行されます。このIDは確定名簿からYukari 3入力CSV、相性行列、班編成結果CSVへ引き継がれます。氏名復元には、割付時に保存した同じ確定名簿を使用してください。IDが不一致の場合、YDTはプレビューと出力を停止します。どちらかにIDがない旧形式では未照合の警告が表示されます。IDは偶発的な取り違えを防ぐためのもので、改ざん検出のための署名ではありません。両アプリの対応版を組み合わせて使用し、CSVのIDを手作業で変更しないでください。

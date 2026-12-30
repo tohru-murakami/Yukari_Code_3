@@ -1,6 +1,7 @@
 // [Yukari] Message tuples use English, Japanese and Indonesian in that order. Keep placeholders aligned across locales.
 type Locale = "en" | "ja" | "id";
 const messages: Record<string, [string, string, string]> = {
+  assignmentIdInvalid: ["Invalid AssignmentID metadata.", "割付ID（AssignmentID）の形式が正しくありません。", "Metadata AssignmentID tidak valid."],
   local: ["Offline · files stay on this device", "オフライン・データはこの端末内で処理", "Luring · berkas tetap di perangkat ini"],
   language: ["Language", "表示言語", "Bahasa"],
   prepare: ["Prepare Data", "データ準備", "Siapkan Data"],

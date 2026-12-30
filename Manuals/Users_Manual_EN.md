@@ -212,3 +212,7 @@ Under **Reference matrices and saved settings**, edit the two matrices and three
 ## 9. Reference
 
 Murakami T, Araki T, Tajika Y, Ueno H, Ichinose S, Iwasaki H, Yorifuji H. [Optimizing anatomy dissection teams using the Yukari method: A peer compatibility-based approach](https://doi.org/10.1002/ase.70124). *Anatomical Sciences Education*. 2025;18(11):1262–1277.
+
+## Preventing roster mix-ups with AssignmentID
+
+When Yukari Data Tools (YDT) assigns anonymous codes, it generates a random assignment identifier (`AssignmentID`) that is not derived from names or student numbers. The identifier is carried from the finalized roster to the Yukari 3 input CSV, compatibility matrix, and assignment results CSV. For name restoration, use the same finalized roster saved at the time of code assignment. If the identifiers differ, YDT blocks preview and export. If either file uses an older format without the identifier, YDT warns that the match has not been verified. AssignmentID detects accidental mismatches; it is not a digital signature. Use compatible versions of both applications and do not edit the identifier manually.

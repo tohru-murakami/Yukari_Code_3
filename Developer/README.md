@@ -80,3 +80,9 @@ Scores are permuted without changing their distribution to model a weak positive
 About one in five respondents leaves most neutral peer ratings blank (read as 3). Some respondents tend toward 1–2 and others toward 4–5. Several groups of two or three consecutive IDs rate one another 4–5. These patterns are synthetic.
 
 The examples use shuffled study circles and one student whose best compatibility is 6. They illustrate what optimization can do under favorable conditions. They do not estimate performance on real classes. The frozen matrices in benchmarks/fixtures retain the inputs used for older timing and regression checks.
+
+## Assignment identity (Yukari Data Tools interoperability)
+
+YDT may include a random, non-personal UUID v4 in the optional single-cell questionnaire title `Questionnaire Data | AssignmentID=<uuid>`. Yukari 3 preserves it as dataset metadata, never as a student identifier or score. If present, the saved compatibility matrix begins with a single metadata cell `AssignmentID=<uuid>` before the normal `ID,...` header; re-import preserves the value. Both selected-candidate and all-candidates result exports append an `AssignmentID` column with the same ID on every row. Changing the input ID invalidates prior optimization results even when the numeric data match.
+
+Legacy questionnaire and matrix files without IDs still load and retain their original output schema. Older Yukari 3 versions can read the new questionnaire title but may lose its ID, and older matrix readers may not accept the new preamble. Use both updated applications for verified restoration. Invalid metadata is rejected rather than silently treated as a legacy file.
